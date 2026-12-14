@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voltage dividers · Electronic Components · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/workbook.css">
+</head>
+<body data-root="../../" data-course="electronic-components" data-page="dividers">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="intro">
+        <div>
+          <div class="eyebrow"><span>01</span><span>Topic</span></div>
+          <h1>Voltage dividers</h1>
+          <p class="lede">Two resistors in series carry the same current, so the voltage splits in proportion to resistance. Every divider problem is about what disturbs that ratio: a load in parallel, current drawn out, or temperature.</p>
+        </div>
+        <div class="key">
+          <h4>Core formulas</h4>
+            <div class="eq">U<sub>R2</sub> = V<sub>in</sub>·<span class=fr><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span></div>
+            <div class="eq">Loaded: replace R<sub>2</sub> by R<sub>2</sub>∥R<sub>L</sub></div>
+            <div class="eq">Thévenin of divider: V<sub>th</sub> = V<sub>in</sub>·<span class=fr><span>R<sub>2</sub></span><span>R<sub>1</sub>+R<sub>2</sub></span></span> , R<sub>th</sub> = R<sub>1</sub>∥R<sub>2</sub></div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Exercises <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div id="exercises" data-topic="div"></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/schematics.js"></script>
+<script src="js/exercises/dividers.js"></script>
+<script src="js/topic-page.js"></script>
+</body>
+</html>

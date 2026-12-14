@@ -1,0 +1,8 @@
+/* =========================================================
+   Uni Hub · hub.css
+   Only for the hub home page (index.html at the top level).
+   ========================================================= */
+.course-card .course-icon { width: 60px; height: 44px; margin: 6px 0 4px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.course-card .course-icon .ax { stroke: var(--line-2); }
+.course-card .course-icon circle { fill: var(--accent); stroke: none; }
+.card-grid.big { grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); }

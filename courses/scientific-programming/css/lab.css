@@ -1,0 +1,146 @@
+/* =========================================================
+   Scientific & Engineering Programming · lab guide styles
+   Step sections, checkpoints, self-tests, code blocks with a
+   copy button, and the command reference cards.
+   ========================================================= */
+
+/* ---------- sticky step chips ---------- */
+.step-nav {
+  position: sticky;
+  top: var(--topbar-h);
+  z-index: 5;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 10px 0;
+  margin: 26px 0 0;
+  background: rgba(5, 5, 6, .9);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.step-nav::-webkit-scrollbar { display: none; }
+.step-nav a {
+  flex: none;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13.5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.step-nav a:hover { color: var(--ink); border-color: var(--line-2); }
+.step-nav a.done { color: var(--ok); }
+.step-nav .progress { flex: none; margin-left: auto; padding: 0 4px 0 12px; font: 12px var(--mono); color: var(--dim); white-space: nowrap; }
+
+/* ---------- one step ---------- */
+.lab-step { border-top: 1px solid var(--line); padding: 48px 0; scroll-margin-top: calc(var(--topbar-h) + 60px); }
+.lab-step:first-of-type { border-top: 0; }
+.step-head { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; margin-bottom: 14px; }
+.step-head h2 { margin: 0; font-size: clamp(26px, 3vw, 32px); }
+.step-head .num { font: 500 12px var(--mono); color: var(--accent); border: 1px solid var(--accent-line); border-radius: 999px; padding: 3px 12px; white-space: nowrap; }
+.step-head .task { font-size: 14px; color: var(--muted); }
+.lab-step p { max-width: 72ch; }
+.lab-step ul { margin: 10px 0 0; padding-left: 20px; }
+.lab-step .note { border-left-color: var(--line-2); background: none; padding: 0 0 0 14px; color: var(--muted); }
+
+.math-box { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 18px; margin: 14px 0; overflow-x: auto; }
+
+/* ---------- code blocks ---------- */
+.code { margin-top: 14px; }
+.code-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 8px 6px 14px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+  font: 500 12px var(--mono);
+  letter-spacing: .08em;
+  color: var(--dim);
+  text-transform: uppercase;
+}
+.code-head + pre { margin-top: 0; border-radius: 0 0 12px 12px; }
+.copy {
+  margin-left: auto;
+  font: 500 12.5px var(--sans);
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--muted);
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 5px 10px;
+  min-height: 30px;
+  cursor: pointer;
+}
+.copy:hover { color: var(--ink); border-color: var(--accent-line); }
+
+.out-label { font-size: 14px; color: var(--muted); margin: 14px 0 0; }
+.out-label + pre { margin-top: 6px; }
+pre.output { background: #070708; color: #e9dccf; }
+
+/* ---------- checkpoint and self-test ---------- */
+.checkpoint {
+  margin-top: 22px;
+  border: 1px solid var(--accent-line);
+  background: linear-gradient(180deg, #120d0a, #08080a);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+}
+.checkpoint-label { font: 500 14px var(--sans); color: var(--accent); display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.checkpoint pre { background: #060607; }
+label.tick { display: inline-flex; gap: 8px; align-items: center; font: 500 14px var(--sans); color: var(--muted); cursor: pointer; min-height: 40px; }
+label.tick input { width: 20px; height: 20px; accent-color: var(--ok); cursor: pointer; }
+label.tick:has(input:checked) { color: var(--ok); }
+
+.selftest { margin-top: 18px; padding-top: 16px; border-top: 1px dashed var(--accent-line); }
+.selftest h3 { margin: 0; color: var(--accent); font-size: 15.5px; }
+.selftest p { font-size: 15px; color: var(--text); }
+pre.selfout { background: #060607; }
+pre.selfout .ok { color: var(--ok); font-weight: 500; }
+pre.selfout .bad { color: var(--bad); font-weight: 500; }
+
+/* ---------- command table (stacks on phones) ---------- */
+table.commands { border-collapse: collapse; width: 100%; margin-top: 14px; font-size: 15px; }
+table.commands th, table.commands td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.commands th { color: var(--muted); font-weight: 500; font-size: 14px; }
+@media (max-width: 600px) {
+  pre { font-size: 13px; padding: 14px; }
+  table.commands thead { display: none; }
+  table.commands tr { display: grid; padding-block: 10px; border-bottom: 1px solid var(--line); }
+  table.commands td { border: 0; padding: 3px 0; }
+  table.commands td::before { content: attr(data-label); display: block; color: var(--dim); font-size: 12px; }
+}
+
+/* ---------- hero figure ---------- */
+.lab-figure { background: radial-gradient(120% 90% at 70% 20%, #15110e 0%, #070708 70%); border: 1px solid var(--line); border-radius: 18px; padding: 8px; }
+.lab-figure svg { display: block; width: 100%; height: auto; }
+.lab-figure text { font-family: var(--sans); fill: var(--ink); font-size: 15px; }
+.lab-figure .m { fill: var(--muted); font-size: 13px; }
+.lab-figure .a { fill: var(--accent); }
+.lab-figure .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); padding: 6px 10px 4px; }
+
+/* ---------- command reference ---------- */
+.ref-tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 22px 0 10px; }
+.ref-tools input { flex: 1 1 260px; }
+.ref-cat { margin-top: 34px; }
+.ref-cat h2 { font-size: 26px; margin: 0 0 12px; }
+.ref-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 860px) { .ref-cards { grid-template-columns: minmax(0, 1fr); } }
+.ref-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 18px 16px; display: flex; flex-direction: column; }
+.ref-card h3 { font: 500 16px var(--mono); color: var(--accent); }
+.ref-card .what { margin: 8px 0 0; color: var(--text); font-size: 15px; }
+.ref-card .syntax { white-space: pre-wrap; margin-top: 10px; font: 13.5px var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.ref-card .k { font-size: 12.5px; color: var(--muted); margin: 14px 0 6px; }
+.ref-card pre { margin: 0; font-size: 13.5px; padding: 12px 14px; border-radius: 10px; }
+.ref-card pre.output { color: #e9dccf; }
+.ref-card .watch { margin: 0; font-size: 14px; color: var(--mid); }
+.ref-card .used { margin-top: auto; padding-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+.ref-card .used a { text-decoration: none; border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; }
+.ref-card .used a:hover { border-color: var(--accent); color: var(--ink); }
+.ref-empty { color: var(--muted); padding: 30px 0; }

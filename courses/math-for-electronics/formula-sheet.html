@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula sheet · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="formula-sheet">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>Reference</span><span>All topics</span></div>
+        <h1>Formula <em>sheet</em></h1>
+        <p class="lede">Every formula from every topic, on one page, for last-minute review.</p>
+      </header>
+      <h2 class="section-title"><a href="functions.html">Functions</a> <span class="count">List 0 · Ex 1–3</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Composition</h3><div class="eq">\[(f\circ g)(x)=f\big(g(x)\big)\]</div><p>Work inside-out: evaluate \(g\) first, then feed the result into \(f\). In general \(f\circ g\neq g\circ f\).</p></div>
+          <div class="formula"><h3>Bijective</h3><div class="eq">\[\text{injective}+\text{surjective}\]</div><p>Injective: \(f(a)=f(b)\Rightarrow a=b\) (passes the horizontal line test). Surjective: every value of the codomain is hit. Only bijections have inverses.</p></div>
+          <div class="formula"><h3>Finding an inverse</h3><div class="eq">\[y=f(x)\;\longrightarrow\;x=f^{-1}(y)\]</div><p>Write \(y=f(x)\), solve for \(x\), then swap the letters. Check: \(f(f^{-1}(x))=x\).</p></div>
+          <div class="formula"><h3>Exp & log are inverses</h3><div class="eq">\[\ln(e^{x})=x,\qquad e^{\ln x}=x\;(x\gt 0)\]</div><p>Use this to "undo" an exponential: \(e^{kx}=c\Rightarrow x=\tfrac{\ln c}{k}\).</p></div>
+          <div class="formula wide"><h3>Log rules (for \(a,b\gt 0\))</h3><div class="eq">\[\ln(ab)=\ln a+\ln b\qquad \ln\!\frac{a}{b}=\ln a-\ln b\qquad \ln(a^{n})=n\ln a\]</div><p>Logs turn products into sums and powers into multipliers.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="derivatives.html">Derivatives</a> <span class="count">List 0 · Ex 4, 5, 7</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Power rule</h3><div class="eq">\[\frac{d}{dx}x^n=nx^{n-1}\]</div><p>Constants vanish; derivatives are linear, so differentiate term by term.</p></div>
+          <div class="formula"><h3>Exp & log</h3><div class="eq">\[(e^x)'=e^x,\qquad(\ln x)'=\frac1x\]</div><p>\(e^x\) is its own derivative, which is why it shows up in every growth/decay model.</p></div>
+          <div class="formula"><h3>Product rule</h3><div class="eq">\[(uv)'=u'v+uv'\]</div><p>For a product of two functions of \(x\), e.g. \(4x\cdot e^x\).</p></div>
+          <div class="formula"><h3>Chain rule</h3><div class="eq">\[\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\]</div><p>Derivative of the outside (inside left alone) times derivative of the inside.</p></div>
+          <div class="formula"><h3>Fundamental Theorem (part 1)</h3><div class="eq">\[\frac{d}{dx}\int_a^x f(t)\,dt=f(x)\]</div><p>Differentiating an integral with variable upper limit just returns the integrand at \(x\).</p></div>
+          <div class="formula"><h3>Critical points</h3><div class="eq">\[f'(c)=0\ \text{ or undefined}\]</div><p>Candidates for local max/min: where the tangent is horizontal.</p></div>
+          <div class="formula wide"><h3>Second-derivative test</h3><div class="eq">\[f'(c)=0:\quad f''(c)\lt 0\Rightarrow\text{local max},\qquad f''(c)\gt 0\Rightarrow\text{local min}\]</div><p>Concave down (∩) at the top of a hill, concave up (∪) at the bottom of a valley. If \(f''(c)=0\) the test is inconclusive, so check the sign of \(f'\) on either side.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="integrals.html">Integrals</a> <span class="count">List 0 · Ex 6–9</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Basic antiderivatives</h3><div class="eq">\[\int x^n dx=\frac{x^{n+1}}{n+1}+C\;(n\neq-1)\]</div><p>Raise the power by one, divide by the new power. Never forget \(+C\).</p></div>
+          <div class="formula"><h3>The special cases</h3><div class="eq">\[\int\frac1x\,dx=\ln|x|+C,\qquad\int e^x dx=e^x+C\]</div><p>\(n=-1\) is where the power rule breaks; the log takes over.</p></div>
+          <div class="formula"><h3>Fundamental Theorem (part 2)</h3><div class="eq">\[\int_a^b f(x)\,dx=F(b)-F(a)\]</div><p>\(F\) is any antiderivative of \(f\). Also: \(\int F'(x)dx=F(x)+C\).</p></div>
+          <div class="formula"><h3>Integration by parts</h3><div class="eq">\[\int u\,dv=uv-\int v\,du\]</div><p>Choose \(u\) to be the part that gets simpler when differentiated (polynomials), \(dv\) the part easy to integrate (\(e^x\)).</p></div>
+          <div class="formula"><h3>Iterated integral (rectangle)</h3><div class="eq">\[\iint_R f\,dA=\int_a^b\!\!\int_c^d f(x,y)\,dy\,dx\]</div><p>Do the inner integral first, treating the outer variable as a constant.</p></div>
+          <div class="formula"><h3>Fubini's theorem</h3><div class="eq">\[\int_a^b\!\!\int_c^d f\,dy\,dx=\int_c^d\!\!\int_a^b f\,dx\,dy\]</div><p>For a continuous \(f\) on a rectangle, the order of integration doesn't matter.</p></div>
+          <div class="formula wide"><h3>Non-rectangular region</h3><div class="eq">\[D=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\ \Rightarrow\ \iint_D f\,dA=\int_a^b\!\!\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx\]</div><p>Inner limits can depend on the outer variable; outer limits must be constants.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="statistics.html">Descriptive statistics</a> <span class="count">List 0 · Ex 10</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Arithmetic mean</h3><div class="eq">\[\bar x=\frac1n\sum_{i=1}^n x_i\]</div><p>The balance point of the data. Sensitive to extreme values.</p></div>
+          <div class="formula"><h3>Median</h3><div class="eq">\[\tilde x=\begin{cases}x_{((n+1)/2)} & n\text{ odd}\\[2pt] \tfrac12\big(x_{(n/2)}+x_{(n/2+1)}\big)& n\text{ even}\end{cases}\]</div><p>The middle value of the <em>sorted</em> data. Robust to outliers.</p></div>
+          <div class="formula"><h3>Range</h3><div class="eq">\[R=x_{\max}-x_{\min}\]</div><p>The total spread. Determined entirely by the two extremes.</p></div>
+          <div class="formula"><h3>Quartiles</h3><div class="eq">\[Q_1=\text{median of lower half},\quad Q_3=\text{median of upper half}\]</div><p>With \(n\) odd, leave the median out of both halves. \(Q_3-Q_1\) is the interquartile range (IQR).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="events.html">Sample spaces & events</a> <span class="count">List 1 · Ex 1–6</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Sample space</h3><div class="eq">\[S=\{\text{all possible outcomes}\}\]</div><p>Can be finite (coin flips), countable, or continuous (an interval like \([0,100]\)).</p></div>
+          <div class="formula"><h3>Size of a product space</h3><div class="eq">\[|\{a,b\}^n|=2^n\]</div><p>\(n\) independent two-state items (W/F, C/E, H/T) give \(2^n\) outcomes.</p></div>
+          <div class="formula"><h3>Intersection & union</h3><div class="eq">\[A\cap B=\text{"A and B"},\quad A\cup B=\text{"A or B"}\]</div><p>If \(B\subseteq A\) then \(A\cap B=B\) and \(A\cup B=A\).</p></div>
+          <div class="formula"><h3>Complement</h3><div class="eq">\[A^c=S\setminus A\]</div><p>"At least one…" is the complement of "none…". Often the quickest route.</p></div>
+          <div class="formula"><h3>Mutually exclusive</h3><div class="eq">\[A\cap B=\varnothing\]</div><p>The events cannot happen together.</p></div>
+          <div class="formula"><h3>Series vs parallel</h3><div class="eq">\[\text{series}=\bigcap_i W_i,\qquad\text{parallel}=\bigcup_i W_i\]</div><p>Series works only if <em>all</em> parts work; parallel works if <em>any</em> part works.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="counting.html">Counting</a> <span class="count">List 1 · Ex 6–12</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Multiplication rule</h3><div class="eq">\[n_1\cdot n_2\cdots n_k\]</div><p>If a task is done in \(k\) stages with \(n_i\) choices at stage \(i\), multiply.</p></div>
+          <div class="formula"><h3>Ordered, with repetition</h3><div class="eq">\[n^k\]</div><p>\(k\) slots, each filled from \(n\) options (words, PINs, IDs).</p></div>
+          <div class="formula"><h3>Permutations (ordered, no repetition)</h3><div class="eq">\[P(n,k)=\frac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1)\]</div><p>Arranging \(k\) of \(n\) distinct objects in order. \(P(n,n)=n!\).</p></div>
+          <div class="formula"><h3>Combinations (unordered, no repetition)</h3><div class="eq">\[\binom nk=\frac{n!}{k!\,(n-k)!}\]</div><p>Choosing a subset of size \(k\): teams, samples, hands of cards.</p></div>
+          <div class="formula"><h3>Choosing from groups</h3><div class="eq">\[\binom{n_1}{k_1}\binom{n_2}{k_2}\]</div><p>"Exactly \(k_1\) from group 1 and \(k_2\) from group 2": choose each part, then multiply.</p></div>
+          <div class="formula"><h3>Complement counting</h3><div class="eq">\[\#\{\text{at least one}\}=\#\{\text{all}\}-\#\{\text{none}\}\]</div><p>Much easier than adding up "exactly 1, exactly 2, …".</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="probability.html">Probability rules</a> <span class="count">List 1 · Ex 13–19</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Axioms</h3><div class="eq">\[0\le P(A)\le1,\quad P(S)=1\]</div><p>Plus: for disjoint events, \(P(A\cup B)=P(A)+P(B)\). Everything else follows from these.</p></div>
+          <div class="formula"><h3>Complement rule</h3><div class="eq">\[P(A^c)=1-P(A)\]</div><p>Use it for every "at least one" question.</p></div>
+          <div class="formula"><h3>Inclusion–exclusion (2 events)</h3><div class="eq">\[P(A\cup B)=P(A)+P(B)-P(A\cap B)\]</div><p>Since \(P(A\cup B)\le1\), this forces \(P(A\cap B)\ge P(A)+P(B)-1\).</p></div>
+          <div class="formula"><h3>Bounds on an intersection</h3><div class="eq">\[\max(0,\,P(A)+P(B)-1)\le P(A\cap B)\le\min(P(A),P(B))\]</div><p>Any value in between is achievable.</p></div>
+          <div class="formula wide"><h3>Inclusion–exclusion (3 events)</h3><div class="eq">\[P(A\cup B\cup C)=P(A)+P(B)+P(C)-P(A\cap B)-P(A\cap C)-P(B\cap C)+P(A\cap B\cap C)\]</div><p>For Venn problems, fill in from the centre outward: triple overlap first, then the pairwise-only regions, then the single-only regions.</p></div>
+          <div class="formula"><h3>Classical (equally likely)</h3><div class="eq">\[P(A)=\frac{|A|}{|S|}\]</div><p>Only valid when every outcome is equally likely.</p></div>
+          <div class="formula"><h3>Geometric probability</h3><div class="eq">\[P(A)=\frac{\text{area}(A)}{\text{area}(S)}\]</div><p>For a point chosen uniformly in a region.</p></div>
+          <div class="formula wide"><h3>Birthday problem</h3><div class="eq">\[P(\text{shared birthday})=1-\frac{365\cdot364\cdots(365-n+1)}{365^n}=1-\frac{P(365,n)}{365^n}\]</div><p>Complement: compute the probability that all \(n\) birthdays are different.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="conditional.html">Conditional probability & independence</a> <span class="count">List 1 · Ex 20–25</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Conditional probability</h3><div class="eq">\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\quad P(B)\gt 0\]</div><p>Restrict the sample space to \(B\), then ask how much of it is also \(A\). In general \(P(A\mid B)\ne P(B\mid A)\).</p></div>
+          <div class="formula"><h3>Multiplication rule</h3><div class="eq">\[P(A\cap B)=P(A\mid B)\,P(B)\]</div><p>Rearranged definition. Useful in tree diagrams.</p></div>
+          <div class="formula wide"><h3>Law of total probability</h3><div class="eq">\[P(A)=\sum_i P(A\mid B_i)\,P(B_i)\qquad(B_1,B_2,\dots\text{ a partition of }S)\]</div><p>Split by the "source" (production line, has disease / doesn't), then add up the branches.</p></div>
+          <div class="formula wide"><h3>Bayes' theorem</h3><div class="eq">\[P(B_j\mid A)=\frac{P(A\mid B_j)\,P(B_j)}{\sum_i P(A\mid B_i)\,P(B_i)}\]</div><p>Flips the conditioning: from "P(defect | line)" to "P(line | defect)". The denominator is total probability.</p></div>
+          <div class="formula wide"><h3>Independence</h3><div class="eq">\[A,B\text{ independent}\iff P(A\cap B)=P(A)\,P(B)\iff P(A\mid B)=P(A)\]</div><p>Knowing \(B\) happened tells you nothing about \(A\). Always verify with numbers; don't rely on intuition.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="discrete.html">Discrete random variables</a> <span class="count">List 2 · Ex 1–9</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>PMF</h3><div class="eq">\[p_X(x)=P(X=x)\]</div><p>Usually written as a table of values and probabilities.</p></div>
+          <div class="formula"><h3>Validity</h3><div class="eq">\[p_X(x)\ge0,\qquad\sum_x p_X(x)=1\]</div><p>Both must hold. Use the second to find an unknown constant.</p></div>
+          <div class="formula wide"><h3>Probability of a set of values</h3><div class="eq">\[P(X\in A)=\sum_{x\in A}p_X(x)\]</div><p>Watch the inequalities: for integer-valued \(X\), \(P(1\lt X\lt 4)=p(2)+p(3)\) while \(P(1\le X\le4)\) includes the endpoints.</p></div>
+          <div class="formula"><h3>Binomial pattern</h3><div class="eq">\[P(X=k)=\binom nk p^k(1-p)^{n-k}\]</div><p>\(n\) independent trials, each a "success" with probability \(p\); \(X\) counts the successes.</p></div>
+          <div class="formula"><h3>Hypergeometric pattern</h3><div class="eq">\[P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}\]</div><p>Draw \(n\) <em>without replacement</em> from \(N\) items, \(K\) of them "special".</p></div>
+          <div class="formula wide"><h3>Derangements (no item in its own place)</h3><div class="eq">\[D_n=n!\sum_{i=0}^n\frac{(-1)^i}{i!},\qquad D_1=0,\ D_2=1,\ D_3=2,\ D_4=9\]</div><p>Number of arrangements with exactly \(k\) fixed points: \(\binom nk D_{n-k}\).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="continuous.html">Continuous random variables</a> <span class="count">List 2 · Ex 10–13</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Probability = area</h3><div class="eq">\[P(a\le X\le b)=\int_a^b f_X(x)\,dx\]</div><p>The density itself is <em>not</em> a probability and can exceed 1.</p></div>
+          <div class="formula"><h3>Valid PDF</h3><div class="eq">\[f_X(x)\ge0,\qquad\int_{-\infty}^{\infty}f_X(x)\,dx=1\]</div><p>Use the second condition to find an unknown constant \(c\).</p></div>
+          <div class="formula"><h3>Points have zero probability</h3><div class="eq">\[P(X=a)=0\]</div><p>So \(\lt \) and \(\le\) give the same answer: \(P(X\lt a)=P(X\le a)\).</p></div>
+          <div class="formula"><h3>Uniform on \([a,b]\)</h3><div class="eq">\[f_X(x)=\frac{1}{b-a},\quad P(c\le X\le d)=\frac{d-c}{b-a}\]</div><p>Probability is just length divided by total length.</p></div>
+          <div class="formula"><h3>Triangle area shortcut</h3><div class="eq">\[\text{area}=\tfrac12\cdot\text{base}\cdot\text{height}\]</div><p>For piecewise-linear densities, skip the integrals and use geometry.</p></div>
+          <div class="formula"><h3>Standard normal</h3><div class="eq">\[f_X(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\]</div><p>Symmetric about 0, so \(P(X\lt 0)=\tfrac12\). Normalised using \(\int e^{-u^2}du=\sqrt\pi\).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="cdf.html">Cumulative distribution functions</a> <span class="count">List 2 · Ex 14–17</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Definition</h3><div class="eq">\[F_X(x)=P(X\le x)\]</div><p>Non-decreasing, right-continuous, from 0 at \(-\infty\) to 1 at \(+\infty\).</p></div>
+          <div class="formula"><h3>Interval probability</h3><div class="eq">\[P(a\lt X\le b)=F_X(b)-F_X(a)\]</div><p>The single most-used CDF identity. Note the endpoints: open at \(a\), closed at \(b\).</p></div>
+          <div class="formula"><h3>Jumps are point masses</h3><div class="eq">\[P(X=a)=F_X(a)-F_X(a^-)\]</div><p>\(F_X(a^-)\) is the limit from the left. Where \(F\) is continuous, \(P(X=a)=0\).</p></div>
+          <div class="formula"><h3>Strict inequality</h3><div class="eq">\[P(X\lt a)=F_X(a^-),\qquad P(X\gt a)=1-F_X(a)\]</div><p>Matters only where \(F\) jumps.</p></div>
+          <div class="formula"><h3>Discrete → CDF</h3><div class="eq">\[F_X(x)=\sum_{k\le x}p_X(k)\]</div><p>A staircase: flat between values, jumping by \(p_X(k)\) at each \(k\).</p></div>
+          <div class="formula"><h3>Continuous ↔ CDF</h3><div class="eq">\[F_X(x)=\int_{-\infty}^{x}f_X(t)\,dt,\qquad f_X=F_X'\]</div><p>Quantile: solve \(F_X(a)=q\) for \(a\).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="expectation.html">Expected value</a> <span class="count">List 3 · Ex 1–4</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Discrete expectation</h3><div class="eq">\[E[X]=\sum_x x\,P(X=x)\]</div><p>Multiply each value by its probability and add. Units are the same as \(X\).</p></div>
+          <div class="formula"><h3>Continuous expectation</h3><div class="eq">\[E[X]=\int_{-\infty}^{\infty}x\,f_X(x)\,dx\]</div><p>Same idea, with the sum replaced by an integral against the density.</p></div>
+          <div class="formula"><h3>Linearity</h3><div class="eq">\[E[aX+bY+c]=aE[X]+bE[Y]+c\]</div><p>Holds <em>always</em>. \(X\) and \(Y\) do not need to be independent.</p></div>
+          <div class="formula"><h3>Repeated runs</h3><div class="eq">\[E[X_1+\dots+X_n]=n\,E[X]\]</div><p>Expected total over \(n\) identical runs is \(n\) times the expected value of one.</p></div>
+          <div class="formula wide"><h3>Mean vs mode</h3><div class="eq">\[E[X]\ \neq\ \text{most likely value (in general)}\]</div><p>The expected value is a balance point. It need not be the most probable value, or even a value \(X\) can take.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="variance.html">Variance &amp; quantiles</a> <span class="count">List 3 · Ex 5–10</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Variance</h3><div class="eq">\[\operatorname{Var}(X)=E\big[(X-\mu)^2\big]=E[X^2]-\big(E[X]\big)^2\]</div><p>The shortcut on the right is almost always faster. Units are the square of \(X\)'s units.</p></div>
+          <div class="formula"><h3>Standard deviation</h3><div class="eq">\[\sigma_X=\sqrt{\operatorname{Var}(X)}\]</div><p>Back in the original units, so it's the number to interpret.</p></div>
+          <div class="formula"><h3>Second moment</h3><div class="eq">\[E[X^2]=\sum_x x^2P(X=x)\quad\text{or}\quad\int x^2f_X(x)\,dx\]</div><p>Square the values, not the probabilities.</p></div>
+          <div class="formula"><h3>Linear transformation</h3><div class="eq">\[\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X),\qquad\sigma_{aX+b}=|a|\,\sigma_X\]</div><p>Scaling multiplies the spread; a shift \(b\) changes nothing. (Compare: \(E[aX+b]=aE[X]+b\).)</p></div>
+          <div class="formula wide"><h3>Quantile (p-quantile)</h3><div class="eq">\[q_p=\min\{x:\ F_X(x)\ge p\}\qquad\text{continuous: solve }F_X(q_p)=p\]</div><p>Median \(=q_{0.5}\), first quartile \(=q_{0.25}\). For a discrete variable, walk up the cumulative probabilities until you first reach \(p\).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="chebyshev.html">Chebyshev's inequality</a> <span class="count">List 3 · Ex 11–12</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Chebyshev (distance form)</h3><div class="eq">\[P\big(|X-\mu|\ge c\big)\le\frac{\sigma^2}{c^2}\]</div><p>Upper bound on the chance of landing at least \(c\) away from the mean.</p></div>
+          <div class="formula"><h3>Complement (lower bound)</h3><div class="eq">\[P\big(|X-\mu|\lt c\big)\ge1-\frac{\sigma^2}{c^2}\]</div><p>"Between \(\mu-c\) and \(\mu+c\)" is at least this likely.</p></div>
+          <div class="formula wide"><h3>In standard deviations (\(c=k\sigma\))</h3><div class="eq">\[P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}\qquad\Longrightarrow\qquad k=2:\ \ge75\%\ \text{within},\quad k=3:\ \ge88.9\%\ \text{within}\]</div><p>It's only a bound and often very conservative: for a normal distribution the true values are 95% and 99.7%.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="discrete-dist.html">Bernoulli, binomial &amp; Poisson</a> <span class="count">List 3 · Ex 13–15, 19–21</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Bernoulli \((p)\)</h3><div class="eq">\[P(X=1)=p,\ P(X=0)=1-p\]\[E[X]=p,\quad\operatorname{Var}(X)=p(1-p)\]</div><p>One trial, success = 1. Note \(X\) never equals its mean (unless \(p\) is 0 or 1).</p></div>
+          <div class="formula"><h3>Binomial \((n,p)\)</h3><div class="eq">\[P(X=k)=\binom nk p^k(1-p)^{n-k}\]\[E[X]=np,\quad\operatorname{Var}(X)=np(1-p)\]</div><p>Number of successes in \(n\) independent trials with the same \(p\). It's a sum of \(n\) Bernoullis.</p></div>
+          <div class="formula"><h3>Poisson \((\lambda)\)</h3><div class="eq">\[P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\ k=0,1,2,\dots\]\[E[X]=\operatorname{Var}(X)=\lambda\]</div><p>Count of events in a fixed interval, occurring independently at a constant average rate \(\lambda\).</p></div>
+          <div class="formula"><h3>Rescaling the Poisson rate</h3><div class="eq">\[\lambda_{\text{new}}=\text{rate}\times\text{interval length}\]</div><p>6 per minute over 30 s gives \(\lambda=6\cdot0.5=3\). Always match \(\lambda\) to the interval asked about.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="continuous-dist.html">Uniform, normal &amp; exponential</a> <span class="count">List 3 · Ex 16–18, 22–24</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Uniform \(U(a,b)\)</h3><div class="eq">\[f(x)=\frac{1}{b-a},\ a\le x\le b\]\[E[X]=\frac{a+b}{2},\quad\operatorname{Var}(X)=\frac{(b-a)^2}{12}\]</div><p>Probabilities are lengths: \(P(c\lt X\lt d)=\tfrac{d-c}{b-a}\).</p></div>
+          <div class="formula"><h3>Normal \(N(\mu,\sigma^2)\)</h3><div class="eq">\[f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\]</div><p>Symmetric bell centred at \(\mu\) with spread \(\sigma\). No closed-form CDF, so use a z-table.</p></div>
+          <div class="formula"><h3>Standardising</h3><div class="eq">\[Z=\frac{X-\mu}{\sigma}\sim N(0,1),\qquad P(X\le x)=\Phi\!\Big(\frac{x-\mu}{\sigma}\Big)\]</div><p>Convert to \(z\), then read \(\Phi(z)\). Use \(\Phi(-z)=1-\Phi(z)\) for negatives.</p></div>
+          <div class="formula"><h3>Key normal values</h3><div class="eq">\[P(|Z|\lt1)\approx0.683,\ \ P(|Z|\lt1.96)=0.95,\ \ P(|Z|\lt3)\approx0.997\]</div><p>Also \(\Phi(1.5)\approx0.9332\), \(\Phi(1.28)\approx0.90\), \(\Phi(1.645)\approx0.95\).</p></div>
+          <div class="formula"><h3>Exponential \(\text{Exp}(\lambda)\)</h3><div class="eq">\[f(x)=\lambda e^{-\lambda x},\ x\ge0\]\[E[X]=\frac1\lambda,\quad\operatorname{Var}(X)=\frac1{\lambda^2}\]</div><p>Waiting time between Poisson events. Mean lifetime \(m\Rightarrow\lambda=1/m\).</p></div>
+          <div class="formula"><h3>Exponential tail</h3><div class="eq">\[P(X\le x)=1-e^{-\lambda x},\qquad P(X\gt x)=e^{-\lambda x}\]</div><p>No integration needed; memorise these two.</p></div>
+          <div class="formula wide"><h3>Memoryless property</h3><div class="eq">\[P(X\gt s+t\mid X\gt s)=P(X\gt t)\]</div><p>A component that has survived \(s\) hours is "as good as new". The time already waited doesn't matter. Only the exponential (among continuous distributions) has this property.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="choosing.html">Choosing a distribution</a> <span class="count">List 4 · Ex 1–2</span></h2>
+      <div class="formula-grid">
+          <div class="formula wide"><h3>Decision guide</h3>
+            <div class="table-wrap"><table class="data text" style="margin:12px 0"><tr><th>Situation</th><th>Model</th><th>Key words</th></tr>
+            <tr><td>one yes/no trial</td><td>Bernoulli\((p)\)</td><td>"whether", defective or not</td></tr>
+            <tr><td>successes in \(n\) independent trials</td><td>Binomial\((n,p)\)</td><td>"out of 20", "in a batch of 15"</td></tr>
+            <tr><td>count of events in an interval</td><td>Poisson\((\lambda)\)</td><td>"per day", "per minute", rate</td></tr>
+            <tr><td>any value in \([a,b]\) equally likely</td><td>Uniform\((a,b)\)</td><td>"equally likely", random point</td></tr>
+            <tr><td>symmetric, bell-shaped, sum of many small effects</td><td>Normal\((\mu,\sigma^2)\)</td><td>measurement error, around a target</td></tr>
+            <tr><td>time until the next event, constant rate</td><td>Exponential\((\lambda)\)</td><td>"time between", lifetime, failure rate</td></tr></table></div>
+            <p>Discrete models count; continuous models measure. Poisson counts events and exponential measures the time between them: they describe the same process.</p></div>
+          <div class="formula"><h3>Exponential PDF</h3><div class="eq">\[f_X(x)=\begin{cases}\lambda e^{-\lambda x},&x\ge0\\0,&x\lt 0\end{cases}\]</div><p>\(\lambda\) is the rate (failures per unit time); the mean is \(1/\lambda\).</p></div>
+          <div class="formula"><h3>Exponential CDF</h3><div class="eq">\[F_X(x)=\begin{cases}0,&x\lt 0\\1-e^{-\lambda x},&x\ge0\end{cases}\]</div><p>Integrate the PDF from 0 to \(x\).</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="joint.html">Joint distributions &amp; independence</a> <span class="count">List 4 · Ex 3–9</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Valid joint PMF</h3><div class="eq">\[p(x,y)\ge0,\qquad\sum_x\sum_y p(x,y)=1\]</div><p>Use the sum-to-1 condition to find an unknown constant \(c\).</p></div>
+          <div class="formula"><h3>Valid joint PDF</h3><div class="eq">\[f(x,y)\ge0,\qquad\iint_{\mathbb R^2}f(x,y)\,dx\,dy=1\]</div><p>The volume under the surface is 1.</p></div>
+          <div class="formula wide"><h3>Probability of a region</h3><div class="eq">\[P\big((X,Y)\in A\big)=\sum_{(x,y)\in A}p(x,y)\quad\text{or}\quad\iint_A f(x,y)\,dA\]</div><p>Sketch the region \(A\) intersected with the support first. For \(X\gt Y\), integrate \(y\) from 0 up to \(x\). For a constant density, probability = constant × area.</p></div>
+          <div class="formula"><h3>Marginals</h3><div class="eq">\[p_X(x)=\sum_y p(x,y),\qquad f_X(x)=\int f(x,y)\,dy\]</div><p>"Sum or integrate out" the other variable. Watch the limits when the support isn't a rectangle.</p></div>
+          <div class="formula"><h3>Independence</h3><div class="eq">\[X\perp Y\iff f(x,y)=f_X(x)\,f_Y(y)\ \text{ for all }x,y\]</div><p>Must hold everywhere. A single failing point (e.g. a 0 in the joint table) proves dependence.</p></div>
+          <div class="formula wide"><h3>Factorisation shortcut</h3><div class="eq">\[f(x,y)=g(x)\,h(y)\ \text{ on a rectangle }\Longrightarrow\ X,\ Y\text{ independent}\]</div><p>If the formula splits into an \(x\)-part times a \(y\)-part <em>and</em> the support is a rectangle, the variables are independent. A triangular support like \(0\le y\le x\le1\) always makes them dependent.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="covariance.html">Covariance &amp; correlation</a> <span class="count">List 4 · Ex 10–16</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Expectation of a function</h3><div class="eq">\[E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y)\]\[\text{or }\iint g(x,y)f(x,y)\,dx\,dy\]</div><p>For \(E[XY]\), take \(g(x,y)=xy\).</p></div>
+          <div class="formula"><h3>Covariance</h3><div class="eq">\[\operatorname{Cov}(X,Y)=E[XY]-E[X]\,E[Y]\]</div><p>Positive: they tend to be large together. Negative: one large, the other small. Note \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\).</p></div>
+          <div class="formula wide"><h3>Variance of a sum</h3><div class="eq">\[\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)\]</div><p>If \(X\) and \(Y\) are independent, the covariance term vanishes and variances simply add. Standard deviations <em>never</em> simply add.</p></div>
+          <div class="formula"><h3>Correlation coefficient</h3><div class="eq">\[\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y},\qquad-1\le\rho\le1\]</div><p>Unit-free. \(\rho=\pm1\) exactly when \(Y\) is a linear function of \(X\).</p></div>
+          <div class="formula"><h3>Linear transformations</h3><div class="eq">\[\rho_{aX+b,\;cY+d}=\operatorname{sign}(ac)\,\rho_{X,Y}\]</div><p>Shifts don't matter; scaling only can flip the sign.</p></div>
+          <div class="formula wide"><h3>Independence vs zero covariance</h3><div class="eq">\[X\perp Y\ \Longrightarrow\ \operatorname{Cov}(X,Y)=0,\qquad\text{but}\qquad\operatorname{Cov}(X,Y)=0\ \not\Longrightarrow\ X\perp Y\]</div><p>Covariance only detects <em>linear</em> dependence. Exercise 12 is a case with zero covariance where \(X\) and \(Y\) are still dependent.</p></div>
+        </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

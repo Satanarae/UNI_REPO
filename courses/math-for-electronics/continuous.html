@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continuous random variables · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="continuous">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>10</span><span>Random variables</span><span>List 2 · Ex 10–13</span></div>
+        <h1>Continuous random variables</h1>
+        <p class="lede">When \(X\) can take any value in an interval, probabilities are <strong>areas</strong> under a density curve \(f_X\), and single points have probability zero.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">06</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Probability = area</h3><div class="eq">\[P(a\le X\le b)=\int_a^b f_X(x)\,dx\]</div><p>The density itself is <em>not</em> a probability and can exceed 1.</p></div>
+          <div class="formula"><h3>Valid PDF</h3><div class="eq">\[f_X(x)\ge0,\qquad\int_{-\infty}^{\infty}f_X(x)\,dx=1\]</div><p>Use the second condition to find an unknown constant \(c\).</p></div>
+          <div class="formula"><h3>Points have zero probability</h3><div class="eq">\[P(X=a)=0\]</div><p>So \(\lt \) and \(\le\) give the same answer: \(P(X\lt a)=P(X\le a)\).</p></div>
+          <div class="formula"><h3>Uniform on \([a,b]\)</h3><div class="eq">\[f_X(x)=\frac{1}{b-a},\quad P(c\le X\le d)=\frac{d-c}{b-a}\]</div><p>Probability is just length divided by total length.</p></div>
+          <div class="formula"><h3>Triangle area shortcut</h3><div class="eq">\[\text{area}=\tfrac12\cdot\text{base}\cdot\text{height}\]</div><p>For piecewise-linear densities, skip the integrals and use geometry.</p></div>
+          <div class="formula"><h3>Standard normal</h3><div class="eq">\[f_X(x)=\frac{1}{\sqrt{2\pi}}e^{-x^2/2}\]</div><p>Symmetric about 0, so \(P(X\lt 0)=\tfrac12\). Normalised using \(\int e^{-u^2}du=\sqrt\pi\).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">04</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·10</span><h3>Uniform machine time</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac16\) on \([2,8]\). Find \(P(3\le X\le6)\) and \(P(X\gt 5)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(P(3\le X\le6)=\tfrac{6-3}{6}=\) <span class="ans">1/2</span></div>
+            <div class="step">\(P(X\gt 5)=\tfrac{8-5}{6}=\) <span class="ans">1/2</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·11</span><h3>Triangular density, find \(c\)</h3></div>
+          <div class="exercise-body">\(f_X(x)=cx\) on \([0,2]\), \(c(4-x)\) on \((2,4]\), 0 otherwise. Find \(c\), \(P(1\le X\le3)\), \(P(X\gt 3)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="plot" data-plot="tri"></div>
+            <div class="step"><strong>a)</strong> It's a triangle with base 4 and height \(2c\): area \(=\tfrac12\cdot4\cdot2c=4c=1\Rightarrow\) <span class="ans">\(c=\tfrac14\)</span></div>
+            <div class="step"><strong>c)</strong> \(P(X\gt 3)=\int_3^4\tfrac{4-x}{4}dx=\tfrac12\cdot1\cdot\tfrac14=\) <span class="ans">1/8</span>. By symmetry \(P(X\lt 1)=\tfrac18\) too.</div>
+            <div class="step"><strong>b)</strong> \(P(1\le X\le3)=1-\tfrac18-\tfrac18=\) <span class="ans">3/4</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·12</span><h3>Lifetime density: verify it</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac x8\) on \([0,2]\), \(\tfrac{4-x}{8}\) on \((2,4]\). (a) Valid? (b) \(P(X\lt 1),\ P(X\gt 3)\). (c) Which is more likely? (d) \(P(1\le X\le3)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(f\ge0\) ✓. But \(\int_0^2\tfrac x8dx=\tfrac14\) and \(\int_2^4\tfrac{4-x}8dx=\tfrac14\), so the total is \(\tfrac12\neq1\). <span class="ans">As printed, it is not a valid PDF.</span></div>
+            <div class="note"><b>Worth checking with your lecturer</b>This is the same shape as L2·11, which needs constant \(\tfrac14\), not \(\tfrac18\). Either it's a typo or the point is to spot that it fails. Below are results with the normalised density \(\tfrac x4,\ \tfrac{4-x}{4}\); with the printed \(\tfrac18\), every probability is halved.</div>
+            <div class="step"><strong>b)</strong> \(P(X\lt 1)=\int_0^1\tfrac x4dx=\tfrac18\); \(P(X\gt 3)=\tfrac18\) (printed version: \(\tfrac1{16}\) each).</div>
+            <div class="step"><strong>c)</strong> Equally likely: the density is symmetric about \(x=2\).</div>
+            <div class="step"><strong>d)</strong> \(1-\tfrac18-\tfrac18=\tfrac34\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·13</span><h3>The normal density</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac1{\sqrt{2\pi}}e^{-x^2/2}\). Given \(\int_{-\infty}^\infty e^{-u^2}du=\sqrt\pi\): (a) show \(f_X\) is valid, (b) find \(P(X\lt 0)\) and \(P(X=0)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(f_X\gt 0\) everywhere. Substitute \(u=x/\sqrt2,\ dx=\sqrt2\,du\):
+            \[\int_{-\infty}^{\infty}\frac{1}{\sqrt{2\pi}}e^{-x^2/2}dx=\frac{\sqrt2}{\sqrt{2\pi}}\int_{-\infty}^{\infty}e^{-u^2}du=\frac{1}{\sqrt\pi}\cdot\sqrt\pi=1\ ✓\]</div>
+            <div class="step"><strong>b)</strong> \(f_X\) is even (symmetric about 0), so <span class="ans">\(P(X\lt 0)=\tfrac12\)</span>. And <span class="ans">\(P(X=0)=0\)</span>, as for any single point of a continuous variable.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

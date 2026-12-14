@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scientific &amp; Engineering Programming · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/lab.css">
+</head>
+<body data-root="../../" data-course="scientific-programming" data-page="index">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="hero">
+        <div>
+          <div class="eyebrow"><span>MATLAB</span><span>Lab 2</span></div>
+          <h1>Scientific &amp; Engineering <em>Programming</em></h1>
+          <p class="lede">All twelve tasks of Lab 2, step by step: the commands, the output you should see, and a self-test that prints PASS or FAIL. A searchable command reference sits next to it.</p>
+          <div class="stats"><div><b>12</b><span>tasks</span></div><div><b>20</b><span>points</span></div><div><b>34</b><span>reference cards</span></div></div>
+        </div>
+        <figure class="lab-figure" role="img" aria-label="Task 8: cos x + 2 and x e^(-x/2) sin x + 1 evaluated at x = 0, 0.1, ..., 10">
+          <svg viewBox="0 0 560 380">
+            <g stroke="#1f1f26" stroke-width="1"><line x1="46.0" y1="24" x2="46.0" y2="340" /><line x1="144.8" y1="24" x2="144.8" y2="340" /><line x1="243.6" y1="24" x2="243.6" y2="340" /><line x1="342.4" y1="24" x2="342.4" y2="340" /><line x1="441.2" y1="24" x2="441.2" y2="340" /><line x1="540.0" y1="24" x2="540.0" y2="340" /><line x1="46" y1="255.7" x2="540" y2="255.7" /><line x1="46" y1="150.4" x2="540" y2="150.4" /><line x1="46" y1="45.1" x2="540" y2="45.1" /></g>
+            <line x1="46" y1="340" x2="540" y2="340" stroke="#3a3a44"/>
+            <polyline points="46.0,45.1 50.9,45.6 55.9,47.2 60.8,49.8 65.8,53.4 70.7,58.0 75.6,63.5 80.6,69.8 85.5,77.0 90.5,84.9 95.4,93.5 100.3,102.6 105.3,112.2 110.2,122.2 115.2,132.5 120.1,142.9 125.0,153.5 130.0,164.0 134.9,174.3 139.9,184.5 144.8,194.2 149.7,203.6 154.7,212.4 159.6,220.6 164.6,228.1 169.5,234.8 174.4,240.7 179.4,245.6 184.3,249.6 189.3,252.7 194.2,254.7 199.1,255.6 204.1,255.6 209.0,254.4 214.0,252.2 218.9,249.0 223.8,244.9 228.8,239.7 233.7,233.7 238.7,226.9 243.6,219.3 248.5,210.9 253.5,202.0 258.4,192.6 263.4,182.8 268.3,172.6 273.2,162.2 278.2,151.7 283.1,141.2 288.1,130.8 293.0,120.5 297.9,110.6 302.9,101.0 307.8,92.0 312.8,83.5 317.7,75.8 322.6,68.7 327.6,62.5 332.5,57.1 337.5,52.7 342.4,49.3 347.3,46.8 352.3,45.4 357.2,45.1 362.2,45.8 367.1,47.5 372.0,50.3 377.0,54.1 381.9,58.8 386.9,64.5 391.8,71.0 396.7,78.3 401.7,86.3 406.6,95.0 411.6,104.2 416.5,113.9 421.4,123.9 426.4,134.2 431.3,144.7 436.3,155.2 441.2,165.7 446.1,176.1 451.1,186.1 456.0,195.8 461.0,205.1 465.9,213.8 470.8,221.9 475.8,229.3 480.7,235.8 485.7,241.6 490.6,246.4 495.5,250.2 500.5,253.1 505.4,254.9 510.4,255.7 515.3,255.4 520.2,254.1 525.2,251.8 530.1,248.4 535.1,244.1 540.0,238.8" fill="none" stroke="#ececef" stroke-width="1.2" stroke-opacity="0.5"/>
+            <polyline points="46.0,255.7 50.9,254.7 55.9,251.9 60.8,247.7 65.8,242.3 70.7,236.1 75.6,229.3 80.6,222.3 85.5,215.2 90.5,208.4 95.4,202.0 100.3,196.2 105.3,191.1 110.2,186.9 115.2,183.6 120.1,181.3 125.0,180.0 130.0,179.8 134.9,180.7 139.9,182.5 144.8,185.3 149.7,188.9 154.7,193.4 159.6,198.5 164.6,204.3 169.5,210.6 174.4,217.3 179.4,224.2 184.3,231.4 189.3,238.6 194.2,245.8 199.1,252.9 204.1,259.7 209.0,266.3 214.0,272.5 218.9,278.2 223.8,283.5 228.8,288.2 233.7,292.4 238.7,295.9 243.6,298.9 248.5,301.2 253.5,303.0 258.4,304.1 263.4,304.6 268.3,304.6 273.2,304.0 278.2,302.9 283.1,301.4 288.1,299.5 293.0,297.2 297.9,294.6 302.9,291.7 307.8,288.6 312.8,285.3 317.7,281.9 322.6,278.4 327.6,274.9 332.5,271.4 337.5,267.9 342.4,264.5 347.3,261.3 352.3,258.2 357.2,255.3 362.2,252.5 367.1,250.0 372.0,247.7 377.0,245.7 381.9,243.9 386.9,242.4 391.8,241.1 396.7,240.1 401.7,239.3 406.6,238.7 411.6,238.4 416.5,238.3 421.4,238.4 426.4,238.7 431.3,239.1 436.3,239.7 441.2,240.5 446.1,241.3 451.1,242.3 456.0,243.3 461.0,244.4 465.9,245.5 470.8,246.7 475.8,247.9 480.7,249.1 485.7,250.2 490.6,251.4 495.5,252.5 500.5,253.6 505.4,254.6 510.4,255.5 515.3,256.4 520.2,257.2 525.2,257.9 530.1,258.6 535.1,259.1 540.0,259.6" fill="none" stroke="#e8875b" stroke-width="1.2" stroke-opacity="0.5"/>
+            <g fill="#ececef"><circle cx="46.0" cy="45.1" r="1.7"/><circle cx="50.9" cy="45.6" r="1.7"/><circle cx="55.9" cy="47.2" r="1.7"/><circle cx="60.8" cy="49.8" r="1.7"/><circle cx="65.8" cy="53.4" r="1.7"/><circle cx="70.7" cy="58.0" r="1.7"/><circle cx="75.6" cy="63.5" r="1.7"/><circle cx="80.6" cy="69.8" r="1.7"/><circle cx="85.5" cy="77.0" r="1.7"/><circle cx="90.5" cy="84.9" r="1.7"/><circle cx="95.4" cy="93.5" r="1.7"/><circle cx="100.3" cy="102.6" r="1.7"/><circle cx="105.3" cy="112.2" r="1.7"/><circle cx="110.2" cy="122.2" r="1.7"/><circle cx="115.2" cy="132.5" r="1.7"/><circle cx="120.1" cy="142.9" r="1.7"/><circle cx="125.0" cy="153.5" r="1.7"/><circle cx="130.0" cy="164.0" r="1.7"/><circle cx="134.9" cy="174.3" r="1.7"/><circle cx="139.9" cy="184.5" r="1.7"/><circle cx="144.8" cy="194.2" r="1.7"/><circle cx="149.7" cy="203.6" r="1.7"/><circle cx="154.7" cy="212.4" r="1.7"/><circle cx="159.6" cy="220.6" r="1.7"/><circle cx="164.6" cy="228.1" r="1.7"/><circle cx="169.5" cy="234.8" r="1.7"/><circle cx="174.4" cy="240.7" r="1.7"/><circle cx="179.4" cy="245.6" r="1.7"/><circle cx="184.3" cy="249.6" r="1.7"/><circle cx="189.3" cy="252.7" r="1.7"/><circle cx="194.2" cy="254.7" r="1.7"/><circle cx="199.1" cy="255.6" r="1.7"/><circle cx="204.1" cy="255.6" r="1.7"/><circle cx="209.0" cy="254.4" r="1.7"/><circle cx="214.0" cy="252.2" r="1.7"/><circle cx="218.9" cy="249.0" r="1.7"/><circle cx="223.8" cy="244.9" r="1.7"/><circle cx="228.8" cy="239.7" r="1.7"/><circle cx="233.7" cy="233.7" r="1.7"/><circle cx="238.7" cy="226.9" r="1.7"/><circle cx="243.6" cy="219.3" r="1.7"/><circle cx="248.5" cy="210.9" r="1.7"/><circle cx="253.5" cy="202.0" r="1.7"/><circle cx="258.4" cy="192.6" r="1.7"/><circle cx="263.4" cy="182.8" r="1.7"/><circle cx="268.3" cy="172.6" r="1.7"/><circle cx="273.2" cy="162.2" r="1.7"/><circle cx="278.2" cy="151.7" r="1.7"/><circle cx="283.1" cy="141.2" r="1.7"/><circle cx="288.1" cy="130.8" r="1.7"/><circle cx="293.0" cy="120.5" r="1.7"/><circle cx="297.9" cy="110.6" r="1.7"/><circle cx="302.9" cy="101.0" r="1.7"/><circle cx="307.8" cy="92.0" r="1.7"/><circle cx="312.8" cy="83.5" r="1.7"/><circle cx="317.7" cy="75.8" r="1.7"/><circle cx="322.6" cy="68.7" r="1.7"/><circle cx="327.6" cy="62.5" r="1.7"/><circle cx="332.5" cy="57.1" r="1.7"/><circle cx="337.5" cy="52.7" r="1.7"/><circle cx="342.4" cy="49.3" r="1.7"/><circle cx="347.3" cy="46.8" r="1.7"/><circle cx="352.3" cy="45.4" r="1.7"/><circle cx="357.2" cy="45.1" r="1.7"/><circle cx="362.2" cy="45.8" r="1.7"/><circle cx="367.1" cy="47.5" r="1.7"/><circle cx="372.0" cy="50.3" r="1.7"/><circle cx="377.0" cy="54.1" r="1.7"/><circle cx="381.9" cy="58.8" r="1.7"/><circle cx="386.9" cy="64.5" r="1.7"/><circle cx="391.8" cy="71.0" r="1.7"/><circle cx="396.7" cy="78.3" r="1.7"/><circle cx="401.7" cy="86.3" r="1.7"/><circle cx="406.6" cy="95.0" r="1.7"/><circle cx="411.6" cy="104.2" r="1.7"/><circle cx="416.5" cy="113.9" r="1.7"/><circle cx="421.4" cy="123.9" r="1.7"/><circle cx="426.4" cy="134.2" r="1.7"/><circle cx="431.3" cy="144.7" r="1.7"/><circle cx="436.3" cy="155.2" r="1.7"/><circle cx="441.2" cy="165.7" r="1.7"/><circle cx="446.1" cy="176.1" r="1.7"/><circle cx="451.1" cy="186.1" r="1.7"/><circle cx="456.0" cy="195.8" r="1.7"/><circle cx="461.0" cy="205.1" r="1.7"/><circle cx="465.9" cy="213.8" r="1.7"/><circle cx="470.8" cy="221.9" r="1.7"/><circle cx="475.8" cy="229.3" r="1.7"/><circle cx="480.7" cy="235.8" r="1.7"/><circle cx="485.7" cy="241.6" r="1.7"/><circle cx="490.6" cy="246.4" r="1.7"/><circle cx="495.5" cy="250.2" r="1.7"/><circle cx="500.5" cy="253.1" r="1.7"/><circle cx="505.4" cy="254.9" r="1.7"/><circle cx="510.4" cy="255.7" r="1.7"/><circle cx="515.3" cy="255.4" r="1.7"/><circle cx="520.2" cy="254.1" r="1.7"/><circle cx="525.2" cy="251.8" r="1.7"/><circle cx="530.1" cy="248.4" r="1.7"/><circle cx="535.1" cy="244.1" r="1.7"/><circle cx="540.0" cy="238.8" r="1.7"/></g><g fill="#e8875b"><circle cx="46.0" cy="255.7" r="1.7"/><circle cx="50.9" cy="254.7" r="1.7"/><circle cx="55.9" cy="251.9" r="1.7"/><circle cx="60.8" cy="247.7" r="1.7"/><circle cx="65.8" cy="242.3" r="1.7"/><circle cx="70.7" cy="236.1" r="1.7"/><circle cx="75.6" cy="229.3" r="1.7"/><circle cx="80.6" cy="222.3" r="1.7"/><circle cx="85.5" cy="215.2" r="1.7"/><circle cx="90.5" cy="208.4" r="1.7"/><circle cx="95.4" cy="202.0" r="1.7"/><circle cx="100.3" cy="196.2" r="1.7"/><circle cx="105.3" cy="191.1" r="1.7"/><circle cx="110.2" cy="186.9" r="1.7"/><circle cx="115.2" cy="183.6" r="1.7"/><circle cx="120.1" cy="181.3" r="1.7"/><circle cx="125.0" cy="180.0" r="1.7"/><circle cx="130.0" cy="179.8" r="1.7"/><circle cx="134.9" cy="180.7" r="1.7"/><circle cx="139.9" cy="182.5" r="1.7"/><circle cx="144.8" cy="185.3" r="1.7"/><circle cx="149.7" cy="188.9" r="1.7"/><circle cx="154.7" cy="193.4" r="1.7"/><circle cx="159.6" cy="198.5" r="1.7"/><circle cx="164.6" cy="204.3" r="1.7"/><circle cx="169.5" cy="210.6" r="1.7"/><circle cx="174.4" cy="217.3" r="1.7"/><circle cx="179.4" cy="224.2" r="1.7"/><circle cx="184.3" cy="231.4" r="1.7"/><circle cx="189.3" cy="238.6" r="1.7"/><circle cx="194.2" cy="245.8" r="1.7"/><circle cx="199.1" cy="252.9" r="1.7"/><circle cx="204.1" cy="259.7" r="1.7"/><circle cx="209.0" cy="266.3" r="1.7"/><circle cx="214.0" cy="272.5" r="1.7"/><circle cx="218.9" cy="278.2" r="1.7"/><circle cx="223.8" cy="283.5" r="1.7"/><circle cx="228.8" cy="288.2" r="1.7"/><circle cx="233.7" cy="292.4" r="1.7"/><circle cx="238.7" cy="295.9" r="1.7"/><circle cx="243.6" cy="298.9" r="1.7"/><circle cx="248.5" cy="301.2" r="1.7"/><circle cx="253.5" cy="303.0" r="1.7"/><circle cx="258.4" cy="304.1" r="1.7"/><circle cx="263.4" cy="304.6" r="1.7"/><circle cx="268.3" cy="304.6" r="1.7"/><circle cx="273.2" cy="304.0" r="1.7"/><circle cx="278.2" cy="302.9" r="1.7"/><circle cx="283.1" cy="301.4" r="1.7"/><circle cx="288.1" cy="299.5" r="1.7"/><circle cx="293.0" cy="297.2" r="1.7"/><circle cx="297.9" cy="294.6" r="1.7"/><circle cx="302.9" cy="291.7" r="1.7"/><circle cx="307.8" cy="288.6" r="1.7"/><circle cx="312.8" cy="285.3" r="1.7"/><circle cx="317.7" cy="281.9" r="1.7"/><circle cx="322.6" cy="278.4" r="1.7"/><circle cx="327.6" cy="274.9" r="1.7"/><circle cx="332.5" cy="271.4" r="1.7"/><circle cx="337.5" cy="267.9" r="1.7"/><circle cx="342.4" cy="264.5" r="1.7"/><circle cx="347.3" cy="261.3" r="1.7"/><circle cx="352.3" cy="258.2" r="1.7"/><circle cx="357.2" cy="255.3" r="1.7"/><circle cx="362.2" cy="252.5" r="1.7"/><circle cx="367.1" cy="250.0" r="1.7"/><circle cx="372.0" cy="247.7" r="1.7"/><circle cx="377.0" cy="245.7" r="1.7"/><circle cx="381.9" cy="243.9" r="1.7"/><circle cx="386.9" cy="242.4" r="1.7"/><circle cx="391.8" cy="241.1" r="1.7"/><circle cx="396.7" cy="240.1" r="1.7"/><circle cx="401.7" cy="239.3" r="1.7"/><circle cx="406.6" cy="238.7" r="1.7"/><circle cx="411.6" cy="238.4" r="1.7"/><circle cx="416.5" cy="238.3" r="1.7"/><circle cx="421.4" cy="238.4" r="1.7"/><circle cx="426.4" cy="238.7" r="1.7"/><circle cx="431.3" cy="239.1" r="1.7"/><circle cx="436.3" cy="239.7" r="1.7"/><circle cx="441.2" cy="240.5" r="1.7"/><circle cx="446.1" cy="241.3" r="1.7"/><circle cx="451.1" cy="242.3" r="1.7"/><circle cx="456.0" cy="243.3" r="1.7"/><circle cx="461.0" cy="244.4" r="1.7"/><circle cx="465.9" cy="245.5" r="1.7"/><circle cx="470.8" cy="246.7" r="1.7"/><circle cx="475.8" cy="247.9" r="1.7"/><circle cx="480.7" cy="249.1" r="1.7"/><circle cx="485.7" cy="250.2" r="1.7"/><circle cx="490.6" cy="251.4" r="1.7"/><circle cx="495.5" cy="252.5" r="1.7"/><circle cx="500.5" cy="253.6" r="1.7"/><circle cx="505.4" cy="254.6" r="1.7"/><circle cx="510.4" cy="255.5" r="1.7"/><circle cx="515.3" cy="256.4" r="1.7"/><circle cx="520.2" cy="257.2" r="1.7"/><circle cx="525.2" cy="257.9" r="1.7"/><circle cx="530.1" cy="258.6" r="1.7"/><circle cx="535.1" cy="259.1" r="1.7"/><circle cx="540.0" cy="259.6" r="1.7"/></g>
+            <text x="46.0" y="360" class="m" text-anchor="middle">0</text><text x="144.8" y="360" class="m" text-anchor="middle">2</text><text x="243.6" y="360" class="m" text-anchor="middle">4</text><text x="342.4" y="360" class="m" text-anchor="middle">6</text><text x="441.2" y="360" class="m" text-anchor="middle">8</text><text x="540.0" y="360" class="m" text-anchor="middle">10</text><text x="36" y="260.7" class="m" text-anchor="end">1</text><text x="36" y="155.4" class="m" text-anchor="end">2</text><text x="36" y="50.1" class="m" text-anchor="end">3</text>
+            <text x="369.6" y="32.4">cos x + 2</text>
+            <text x="154.7" y="165.1" class="a">x e⁻ˣᐟ² sin x + 1</text>
+            <text x="540" y="374" class="m" text-anchor="end">x</text>
+          </svg>
+          <div class="legend"><span>Task 8: one array, 101 points</span><span>x = 0:0.1:10</span><span>every dot is one element of y</span></div>
+        </figure>
+      </header>
+
+      <h2 class="section-title">Start here</h2>
+      <div class="card-grid">
+      <a class="card" href="lab-2.html">
+        <span class="card-num"><span>Lab 2 guide</span><span class="arr">→</span></span>
+        <span class="card-title">All twelve tasks</span>
+        <span class="card-desc">One page, thirteen steps, each ending in a checkpoint and a self-test. Tick steps off as you finish them.</span>
+      </a>
+      <a class="card" href="reference.html">
+        <span class="card-num"><span>Reference</span><span class="arr">→</span></span>
+        <span class="card-title">Command reference</span>
+        <span class="card-desc">zeros, randi, any, fprintf and every other command the guide uses, with an example, its output and the usual mistake.</span>
+      </a>
+      </div>
+
+      <h2 class="section-title">The steps <span class="count">13</span></h2>
+      <div class="card-grid">
+      <a class="card" href="lab-2.html#s0">
+        <span class="card-num"><span>Step 0 · Before you start</span><span class="arr">→</span></span>
+        <span class="card-title">Setup</span>
+        <span class="card-desc">Live Editor basics and a self-tester</span>
+      </a>
+      <a class="card" href="lab-2.html#s1">
+        <span class="card-num"><span>Step 1 · Task 1 · 1p</span><span class="arr">→</span></span>
+        <span class="card-title">Folders</span>
+        <span class="card-desc">Operations on files and folders</span>
+      </a>
+      <a class="card" href="lab-2.html#s2">
+        <span class="card-num"><span>Step 2 · Task 2 · 1p</span><span class="arr">→</span></span>
+        <span class="card-title">save / load</span>
+        <span class="card-desc">Save the workspace to a file and load it back</span>
+      </a>
+      <a class="card" href="lab-2.html#s3">
+        <span class="card-num"><span>Step 3 · Task 3 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">Matrices</span>
+        <span class="card-desc">Build matrices from built-ins and blocks</span>
+      </a>
+      <a class="card" href="lab-2.html#s4">
+        <span class="card-num"><span>Step 4 · Task 4 · 1p</span><span class="arr">→</span></span>
+        <span class="card-title">char &amp; logical</span>
+        <span class="card-desc">Character and logical arrays</span>
+      </a>
+      <a class="card" href="lab-2.html#s5">
+        <span class="card-num"><span>Step 5 · Task 5 · 1p</span><span class="arr">→</span></span>
+        <span class="card-title">real / imag</span>
+        <span class="card-desc">Split a complex matrix into real and imaginary parts</span>
+      </a>
+      <a class="card" href="lab-2.html#s6">
+        <span class="card-num"><span>Step 6 · Task 6 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">Logical indexing</span>
+        <span class="card-desc">Random integers and logical indexing</span>
+      </a>
+      <a class="card" href="lab-2.html#s7">
+        <span class="card-num"><span>Step 7 · Task 7 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">de Morgan</span>
+        <span class="card-desc">Verify de Morgan's law</span>
+      </a>
+      <a class="card" href="lab-2.html#s8">
+        <span class="card-num"><span>Step 8 · Task 8 · 1p</span><span class="arr">→</span></span>
+        <span class="card-title">Arrays &amp; plots</span>
+        <span class="card-desc">Evaluate a function on an array and plot it</span>
+      </a>
+      <a class="card" href="lab-2.html#s9">
+        <span class="card-num"><span>Step 9 · Task 9 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">Rotations</span>
+        <span class="card-desc">Elementary matrix operations on rotation matrices</span>
+      </a>
+      <a class="card" href="lab-2.html#s10">
+        <span class="card-num"><span>Step 10 · Task 10 · 3p</span><span class="arr">→</span></span>
+        <span class="card-title">for loop</span>
+        <span class="card-desc">A difference equation with a for loop</span>
+      </a>
+      <a class="card" href="lab-2.html#s11">
+        <span class="card-num"><span>Step 11 · Task 11 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">while loop</span>
+        <span class="card-desc">Draw until you get a 5</span>
+      </a>
+      <a class="card" href="lab-2.html#s12">
+        <span class="card-num"><span>Step 12 · Task 12 · 2p</span><span class="arr">→</span></span>
+        <span class="card-title">Rank–nullity</span>
+        <span class="card-desc">dim ker A + dim im A = n</span>
+      </a>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

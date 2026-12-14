@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transformers &amp; rectifiers · Electronic Components · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/workbook.css">
+</head>
+<body data-root="../../" data-course="electronic-components" data-page="power-supplies">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="intro">
+        <div>
+          <div class="eyebrow"><span>07</span><span>Topic</span></div>
+          <h1>Transformers & rectifiers</h1>
+          <p class="lede">Mains passes through a transformer, then diodes, then a smoothing capacitor, and on to a regulator. Each stage costs volts or watts, and the worst case is always at low or high mains.</p>
+        </div>
+        <div class="key">
+          <h4>Core formulas</h4>
+            <div class="eq">V<sub>1</sub>/V<sub>2</sub> = N<sub>1</sub>/N<sub>2</sub> , V<sub>rms</sub> = 4.44·f·N·B<sub>max</sub>·A</div>
+            <div class="eq">V<sub>p</sub> = √2·V<sub>rms</sub> − n·V<sub>F</sub></div>
+            <div class="eq">ΔV ≈ I/(2fC) full-wave , T<sub>j</sub> = T<sub>a</sub> + P·R<sub>th</sub></div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Exercises <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div id="exercises" data-topic="pwr"></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/schematics.js"></script>
+<script src="js/exercises/power-supplies.js"></script>
+<script src="js/topic-page.js"></script>
+</body>
+</html>

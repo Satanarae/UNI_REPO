@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bernoulli, binomial &amp; Poisson · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="discrete-dist">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>15</span><span>Distributions</span><span>List 3 · Ex 13–15, 19–21</span></div>
+        <h1>Bernoulli, binomial <em>&amp; Poisson</em></h1>
+        <p class="lede">Three discrete models cover most counting situations: a single yes/no trial, a fixed number of independent trials, and events arriving at a constant rate.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">04</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Bernoulli \((p)\)</h3><div class="eq">\[P(X=1)=p,\ P(X=0)=1-p\]\[E[X]=p,\quad\operatorname{Var}(X)=p(1-p)\]</div><p>One trial, success = 1. Note \(X\) never equals its mean (unless \(p\) is 0 or 1).</p></div>
+          <div class="formula"><h3>Binomial \((n,p)\)</h3><div class="eq">\[P(X=k)=\binom nk p^k(1-p)^{n-k}\]\[E[X]=np,\quad\operatorname{Var}(X)=np(1-p)\]</div><p>Number of successes in \(n\) independent trials with the same \(p\). It's a sum of \(n\) Bernoullis.</p></div>
+          <div class="formula"><h3>Poisson \((\lambda)\)</h3><div class="eq">\[P(X=k)=e^{-\lambda}\frac{\lambda^k}{k!},\ k=0,1,2,\dots\]\[E[X]=\operatorname{Var}(X)=\lambda\]</div><p>Count of events in a fixed interval, occurring independently at a constant average rate \(\lambda\).</p></div>
+          <div class="formula"><h3>Rescaling the Poisson rate</h3><div class="eq">\[\lambda_{\text{new}}=\text{rate}\times\text{interval length}\]</div><p>6 per minute over 30 s gives \(\lambda=6\cdot0.5=3\). Always match \(\lambda\) to the interval asked about.</p></div>
+        </div>
+        <div class="note"><b>Which one?</b>Fixed number of trials, counting successes → <strong>binomial</strong>. No fixed number of trials, just a rate per unit time → <strong>Poisson</strong>. A single trial → <strong>Bernoulli</strong>. "At least" questions: use \(1-P(\text{the few small values})\).</div>
+
+        <h2 class="section-title">Worked examples <span class="count">06</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·13</span><h3>Defective indicator (Bernoulli)</h3></div>
+          <div class="exercise-body">\(X=1\) if defective (prob. 0.08), else 0. Distribution, \(E[X]\), variance/SD, \(P(X\neq E[X])\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Bernoulli}(0.08)\): \(P(X=1)=0.08,\ P(X=0)=0.92\)</div>
+            <div class="step"><strong>b)</strong> \(E[X]=\) <span class="ans">0.08</span></div>
+            <div class="step"><strong>c)</strong> \(\operatorname{Var}=0.08\cdot0.92=\) <span class="ans">0.0736</span>; \(\sigma\approx\) <span class="ans">0.271</span></div>
+            <div class="step"><strong>d)</strong> \(X\) is always 0 or 1, never 0.08, so <span class="ans">\(P(X\neq E[X])=1\)</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·14</span><h3>Defectives in a sample of 20</h3></div>
+          <div class="exercise-body">Defect probability 0.05, independent; \(X\) = number defective among 20.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Bin}(n=20,\ p=0.05)\)</div>
+            <div class="step"><strong>b)</strong> \(P(X=0)=0.95^{20}\approx\) <span class="ans">0.3585</span></div>
+            <div class="step"><strong>c)</strong> \(P(X\le2)=0.95^{20}+20(0.05)(0.95)^{19}+\binom{20}{2}(0.05)^2(0.95)^{18}\)<br>\(=0.3585+0.3774+0.1887\approx\) <span class="ans">0.9245</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=20(0.05)=\) <span class="ans">1</span>; \(\operatorname{Var}=20(0.05)(0.95)=\) <span class="ans">0.95</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·15</span><h3>Calls to a service centre</h3></div>
+          <div class="exercise-body">Average 4 calls per 10 minutes, Poisson. \(X\) = calls in 10 minutes.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Poisson}(\lambda=4)\)</div>
+            <div class="step"><strong>b)</strong> \(P(X=3)=e^{-4}\tfrac{4^3}{3!}=\tfrac{64}{6}e^{-4}\approx\) <span class="ans">0.1954</span></div>
+            <div class="step"><strong>c)</strong> \(P(X\ge2)=1-e^{-4}(1+4)=1-5e^{-4}\approx\) <span class="ans">0.9084</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=\operatorname{Var}(X)=\) <span class="ans">4</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·19</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Test correctly identifies a positive</h3></div>
+          <div class="exercise-body">\(X=1\) if the test is correct (prob. 0.95), else 0.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Bernoulli}(0.95)\): \(P(X=1)=0.95,\ P(X=0)=0.05\)</div>
+            <div class="step"><strong>b)</strong> \(E[X]=\) <span class="ans">0.95</span>; \(\operatorname{Var}=0.95\cdot0.05=\) <span class="ans">0.0475</span></div>
+            <div class="step"><strong>c)</strong> \(X\in\{0,1\}\) never equals 0.95, so <span class="ans">1</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·20</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Free throws</h3></div>
+          <div class="exercise-body">\(p=0.7\) per shot, independent; \(X\) = successes in 10 attempts.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Bin}(10,\ 0.7)\)</div>
+            <div class="step"><strong>b)</strong> \(\binom{10}{7}0.7^7\,0.3^3=120\cdot0.08235\cdot0.027\approx\) <span class="ans">0.2668</span></div>
+            <div class="step"><strong>c)</strong> \(P(8)+P(9)+P(10)=0.2335+0.1211+0.0282\approx\) <span class="ans">0.3828</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=7\); \(\sigma=\sqrt{10\cdot0.7\cdot0.3}=\sqrt{2.1}\approx\) <span class="ans">1.449</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·21</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Website requests in 30 seconds</h3></div>
+          <div class="exercise-body">Average 6 requests per minute; \(X\) = requests in 30 s.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Rescale: \(\lambda=6\cdot0.5=3\), so \(X\sim\text{Poisson}(3)\)</div>
+            <div class="step"><strong>b)</strong> \(P(X=2)=e^{-3}\tfrac{9}{2}\approx\) <span class="ans">0.2240</span></div>
+            <div class="step"><strong>c)</strong> \(P(X=0)=e^{-3}\approx\) <span class="ans">0.0498</span></div>
+            <div class="step"><strong>d)</strong> \(P(X\gt 3)=1-e^{-3}\big(1+3+\tfrac92+\tfrac{27}{6}\big)=1-13e^{-3}\approx\) <span class="ans">0.3528</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

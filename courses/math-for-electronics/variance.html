@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variance &amp; quantiles · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="variance">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>13</span><span>Expectation</span><span>List 3 · Ex 5–10</span></div>
+        <h1>Variance <em>&amp; quantiles</em></h1>
+        <p class="lede">Variance measures how far \(X\) typically strays from its mean. Quantiles mark the values below which a given share of the probability lies.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">05</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Variance</h3><div class="eq">\[\operatorname{Var}(X)=E\big[(X-\mu)^2\big]=E[X^2]-\big(E[X]\big)^2\]</div><p>The shortcut on the right is almost always faster. Units are the square of \(X\)'s units.</p></div>
+          <div class="formula"><h3>Standard deviation</h3><div class="eq">\[\sigma_X=\sqrt{\operatorname{Var}(X)}\]</div><p>Back in the original units, so it's the number to interpret.</p></div>
+          <div class="formula"><h3>Second moment</h3><div class="eq">\[E[X^2]=\sum_x x^2P(X=x)\quad\text{or}\quad\int x^2f_X(x)\,dx\]</div><p>Square the values, not the probabilities.</p></div>
+          <div class="formula"><h3>Linear transformation</h3><div class="eq">\[\operatorname{Var}(aX+b)=a^2\operatorname{Var}(X),\qquad\sigma_{aX+b}=|a|\,\sigma_X\]</div><p>Scaling multiplies the spread; a shift \(b\) changes nothing. (Compare: \(E[aX+b]=aE[X]+b\).)</p></div>
+          <div class="formula wide"><h3>Quantile (p-quantile)</h3><div class="eq">\[q_p=\min\{x:\ F_X(x)\ge p\}\qquad\text{continuous: solve }F_X(q_p)=p\]</div><p>Median \(=q_{0.5}\), first quartile \(=q_{0.25}\). For a discrete variable, walk up the cumulative probabilities until you first reach \(p\).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">06</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·5</span><h3>Measurement error</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th>x (mm)</th><td>−2</td><td>−1</td><td>0</td><td>1</td><td>2</td></tr><tr><th>P</th><td>0.1</td><td>0.2</td><td>0.4</td><td>0.2</td><td>0.1</td></tr></table></div>(a) \(E[X]\). (b) Variance and SD. (c) 30% quantile.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Symmetric about 0, so \(E[X]=\) <span class="ans">0</span></div>
+            <div class="step"><strong>b)</strong> \(E[X^2]=4(0.1)+1(0.2)+0+1(0.2)+4(0.1)=1.2\), so \(\operatorname{Var}(X)=1.2-0^2=\) <span class="ans">1.2 mm²</span>, \(\sigma=\sqrt{1.2}\approx\) <span class="ans">1.095 mm</span></div>
+            <div class="step"><strong>c)</strong> CDF: \(F(-2)=0.1,\ F(-1)=0.3\). The first value where \(F\ge0.3\) is <span class="ans">\(q_{0.3}=-1\)</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·6</span><h3>Component lifetime</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th>x (10³ h)</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr><tr><th>P</th><td>0.1</td><td>0.2</td><td>0.3</td><td>0.3</td><td>0.1</td></tr></table></div>(a) \(E[X]\). (b) Variance and SD. (c) 90% quantile.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(0.1+0.4+0.9+1.2+0.5=\) <span class="ans">3.1</span> (thousand hours)</div>
+            <div class="step"><strong>b)</strong> \(E[X^2]=0.1+0.8+2.7+4.8+2.5=10.9\); \(\operatorname{Var}=10.9-3.1^2=\) <span class="ans">1.29</span>; \(\sigma\approx\) <span class="ans">1.136</span></div>
+            <div class="step"><strong>c)</strong> Cumulative: \(0.1,\,0.3,\,0.6,\,0.9,\,1\). First reaches 0.9 at <span class="ans">\(q_{0.9}=4\)</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·7</span><h3>Celsius to Fahrenheit</h3></div>
+          <div class="exercise-body">\(E[X]=20\) °C, \(\operatorname{Var}(X)=4\). \(Y=1.8X+32\). Find \(E[Y]\), \(\operatorname{Var}(Y)\), \(\sigma_Y\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[Y]=1.8(20)+32=\) <span class="ans">68 °F</span></div>
+            <div class="step"><strong>b)</strong> \(\operatorname{Var}(Y)=1.8^2\cdot4=\) <span class="ans">12.96 (°F)²</span>. The \(+32\) disappears.</div>
+            <div class="step"><strong>c)</strong> \(\sigma_Y=1.8\cdot2=\) <span class="ans">3.6 °F</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·8</span><h3>Grams to milligrams, plus an offset</h3></div>
+          <div class="exercise-body">\(\operatorname{Var}(X)=2.5\) g². \(Y=1000X\), \(Z=1000X+50\). Find \(\operatorname{Var}(Y),\sigma_Y,\operatorname{Var}(Z)\) and compare.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\operatorname{Var}(Y)=1000^2\cdot2.5=\) <span class="ans">2.5×10⁶ mg²</span></div>
+            <div class="step"><strong>b)</strong> \(\sigma_Y=1000\sqrt{2.5}\approx\) <span class="ans">1581 mg</span></div>
+            <div class="step"><strong>c)</strong> \(\operatorname{Var}(Z)=1000^2\cdot2.5=\) <span class="ans">2.5×10⁶ mg²</span></div>
+            <div class="step"><strong>d)</strong> They're identical: a fixed offset shifts every value by the same amount, so the spread is unchanged.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·9</span><h3>Uniform sensor error</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac14\) on \([-2,2]\). Find \(E[X]\), \(\operatorname{Var}(X)\), \(\sigma\), \(P(-1\le X\le1)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X]=\int_{-2}^2\tfrac x4dx=\) <span class="ans">0</span> (odd integrand on a symmetric interval)</div>
+            <div class="step"><strong>b)</strong> \(E[X^2]=\int_{-2}^2\tfrac{x^2}{4}dx=\tfrac{1}{4}\cdot\tfrac{16}{3}=\tfrac43\), so \(\operatorname{Var}=\) <span class="ans">4/3 mm²</span>. (Check with \(\tfrac{(b-a)^2}{12}=\tfrac{16}{12}\).)</div>
+            <div class="step"><strong>c)</strong> \(\sigma=\tfrac{2}{\sqrt3}\approx\) <span class="ans">1.155 mm</span></div>
+            <div class="step"><strong>d)</strong> \(\tfrac{2}{4}=\) <span class="ans">0.5</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·10</span><h3>Linear density on \([0,3]\)</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac{2x}{9}\) on \([0,3]\). Find \(E[X]\), \(\operatorname{Var}\), \(\sigma\), \(P(X\gt 2)\), the median and \(Q_1\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="plot" data-plot="lin10"></div>
+            <div class="step"><strong>a)</strong> \(E[X]=\int_0^3x\cdot\tfrac{2x}{9}dx=\tfrac{2}{9}\cdot\tfrac{27}{3}=\) <span class="ans">2 h</span></div>
+            <div class="step"><strong>b)</strong> \(E[X^2]=\int_0^3\tfrac{2x^3}{9}dx=\tfrac{2}{9}\cdot\tfrac{81}{4}=4.5\); \(\operatorname{Var}=4.5-4=\) <span class="ans">0.5 h²</span></div>
+            <div class="step"><strong>c)</strong> \(\sigma=\sqrt{0.5}\approx\) <span class="ans">0.707 h</span></div>
+            <div class="step"><strong>d)</strong> CDF \(F(x)=\tfrac{x^2}{9}\) on \([0,3]\). \(P(X\gt 2)=1-\tfrac49=\) <span class="ans">5/9 ≈ 0.556</span></div>
+            <div class="step"><strong>e)</strong> Median: \(\tfrac{m^2}{9}=\tfrac12\Rightarrow m=\tfrac{3}{\sqrt2}\approx\) <span class="ans">2.121 h</span>. \(Q_1\): \(\tfrac{q^2}{9}=\tfrac14\Rightarrow\) <span class="ans">\(q=1.5\) h</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

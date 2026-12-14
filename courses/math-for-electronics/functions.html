@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Functions · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="functions">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>01</span><span>Calculus</span><span>List 0 · Ex 1–3</span></div>
+        <h1>Functions</h1>
+        <p class="lede">Composing functions, checking whether they can be inverted, and the exponential–log toolkit you'll need everywhere else.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">05</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Composition</h3><div class="eq">\[(f\circ g)(x)=f\big(g(x)\big)\]</div><p>Work inside-out: evaluate \(g\) first, then feed the result into \(f\). In general \(f\circ g\neq g\circ f\).</p></div>
+          <div class="formula"><h3>Bijective</h3><div class="eq">\[\text{injective}+\text{surjective}\]</div><p>Injective: \(f(a)=f(b)\Rightarrow a=b\) (passes the horizontal line test). Surjective: every value of the codomain is hit. Only bijections have inverses.</p></div>
+          <div class="formula"><h3>Finding an inverse</h3><div class="eq">\[y=f(x)\;\longrightarrow\;x=f^{-1}(y)\]</div><p>Write \(y=f(x)\), solve for \(x\), then swap the letters. Check: \(f(f^{-1}(x))=x\).</p></div>
+          <div class="formula"><h3>Exp & log are inverses</h3><div class="eq">\[\ln(e^{x})=x,\qquad e^{\ln x}=x\;(x\gt 0)\]</div><p>Use this to "undo" an exponential: \(e^{kx}=c\Rightarrow x=\tfrac{\ln c}{k}\).</p></div>
+          <div class="formula wide"><h3>Log rules (for \(a,b\gt 0\))</h3><div class="eq">\[\ln(ab)=\ln a+\ln b\qquad \ln\!\frac{a}{b}=\ln a-\ln b\qquad \ln(a^{n})=n\ln a\]</div><p>Logs turn products into sums and powers into multipliers.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">03</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·1</span><h3>Composition & inverses</h3></div>
+          <div class="exercise-body">Let \(f(x)=2x+1,\; g(x)=x^2-3,\; h(x)=\tfrac12(x-1),\; j(x)=\sqrt{x+3}\). Calculate \(f(g(x)),\, g(f(x)),\, g(h(3)),\, f(f(1)),\, g(j(45+\pi)),\, j(g(-13.451))\). Are \(f\) and \(g\) bijective? If so, find their inverses.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(f(g(x))=2(x^2-3)+1=2x^2-5\)</div>
+            <div class="step">\(g(f(x))=(2x+1)^2-3=4x^2+4x-2\)</div>
+            <div class="step">\(h(3)=\tfrac12(2)=1\Rightarrow g(1)=1-3=-2\)</div>
+            <div class="step">\(f(1)=3\Rightarrow f(3)=7\)</div>
+            <div class="step">\(g(j(x))=(\sqrt{x+3})^2-3=x\) for \(x\ge-3\), so \(g(j(45+\pi))=45+\pi\). No calculator needed.</div>
+            <div class="step">\(j(g(x))=\sqrt{x^2}=|x|\), so \(j(g(-13.451))=13.451\). Note it's \(|x|\), not \(x\).</div>
+            <div class="step"><strong>\(f\)</strong> is a non-horizontal line, so it is bijective \(\mathbb R\to\mathbb R\). From \(y=2x+1\): <span class="ans">\(f^{-1}(x)=\tfrac{x-1}{2}\)</span> (this is exactly \(h\)).</div>
+            <div class="step"><strong>\(g\)</strong> is not bijective on \(\mathbb R\): \(g(-1)=g(1)=-2\) (not injective), and \(g(x)\ge-3\) (not surjective). Restricted to \(g:[0,\infty)\to[-3,\infty)\) it is bijective, with \(g^{-1}(x)=\sqrt{x+3}=j(x)\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·2</span><h3>Exponentials & logarithms</h3></div>
+          <div class="exercise-body">Simplify \(\ln(e^3),\; e^{\ln 5},\; \ln(ab),\; \ln(a^2)\;(a\gt 0)\) and solve \(e^{2x}=7\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(\ln(e^3)=3,\quad e^{\ln5}=5,\quad \ln(ab)=\ln a+\ln b\;(a,b\gt 0),\quad \ln(a^2)=2\ln a\)</div>
+            <div class="step">Take \(\ln\) of both sides: \(2x=\ln 7\Rightarrow\) <span class="ans">\(x=\tfrac{\ln 7}{2}\approx0.973\)</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·3</span><h3>Reading a graph</h3></div>
+          <div class="exercise-body">From the graph, approximately determine: (a) domain and range shown, (b) zeros, (c) \(f(0)\), (d) local max/min, (e) where \(f\) increases/decreases, (f) solutions of \(f(x)=2\).
+            <div class="plot" data-plot="graph3"></div>
+          </div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="note"><b>Tip</b>The curve matches \(f(x)=-\tfrac14x^3+\tfrac32x+1\) exactly, which is why the readings below come out so clean. On the exam, reading values off the grid is enough.</div>
+            <div class="step"><strong>a)</strong> Domain shown \(\approx[-3.25,\,3.4]\); range shown \(\approx[-3.5,\,5]\) (the curve leaves the box at both ends).</div>
+            <div class="step"><strong>b)</strong> Zeros at \(x\approx-2,\;-0.73,\;2.73\) (exactly \(-2,\,1\pm\sqrt3\)).</div>
+            <div class="step"><strong>c)</strong> \(f(0)=1\) (the y-intercept).</div>
+            <div class="step"><strong>d)</strong> Local min \(\approx(-1.41,\,-0.41)\); local max \(\approx(1.41,\,2.41)\).</div>
+            <div class="step"><strong>e)</strong> Increasing on \((-1.41,\,1.41)\); decreasing on \((-3.25,\,-1.41)\) and \((1.41,\,3.4)\).</div>
+            <div class="step"><strong>f)</strong> Draw the horizontal line \(y=2\): it crosses at <span class="ans">\(x\approx-2.73,\;0.73,\;2\)</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

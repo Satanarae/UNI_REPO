@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sample spaces &amp; events · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="events">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>05</span><span>Probability</span><span>List 1 · Ex 1–6</span></div>
+        <h1>Sample spaces <em>&amp;</em> events</h1>
+        <p class="lede">Before computing any probability, write down what can happen (the sample space) and which outcomes you care about (events, which are just subsets).</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">06</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Sample space</h3><div class="eq">\[S=\{\text{all possible outcomes}\}\]</div><p>Can be finite (coin flips), countable, or continuous (an interval like \([0,100]\)).</p></div>
+          <div class="formula"><h3>Size of a product space</h3><div class="eq">\[|\{a,b\}^n|=2^n\]</div><p>\(n\) independent two-state items (W/F, C/E, H/T) give \(2^n\) outcomes.</p></div>
+          <div class="formula"><h3>Intersection & union</h3><div class="eq">\[A\cap B=\text{"A and B"},\quad A\cup B=\text{"A or B"}\]</div><p>If \(B\subseteq A\) then \(A\cap B=B\) and \(A\cup B=A\).</p></div>
+          <div class="formula"><h3>Complement</h3><div class="eq">\[A^c=S\setminus A\]</div><p>"At least one…" is the complement of "none…". Often the quickest route.</p></div>
+          <div class="formula"><h3>Mutually exclusive</h3><div class="eq">\[A\cap B=\varnothing\]</div><p>The events cannot happen together.</p></div>
+          <div class="formula"><h3>Series vs parallel</h3><div class="eq">\[\text{series}=\bigcap_i W_i,\qquad\text{parallel}=\bigcup_i W_i\]</div><p>Series works only if <em>all</em> parts work; parallel works if <em>any</em> part works.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">05</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·1</span><h3>Three components</h3></div>
+          <div class="exercise-body">Each of 3 components is W or F. (a) Sample space. (b) \(A\): at least one fails; \(B\): exactly two work; \(C\): first works and third fails. (c) \(A\cap B,\ A\cup B\). (d) \(A^c\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(S=\{WWW,WWF,WFW,WFF,FWW,FWF,FFW,FFF\}\), 8 outcomes.</div>
+            <div class="step"><strong>b)</strong> \(A=S\setminus\{WWW\}\) (7 outcomes); \(B=\{WWF,WFW,FWW\}\); \(C=\{WWF,WFF\}\).</div>
+            <div class="step"><strong>c)</strong> Every outcome in \(B\) has a failure, so \(B\subseteq A\): \(A\cap B=B,\ A\cup B=A\).</div>
+            <div class="step"><strong>d)</strong> \(A^c=\{WWW\}\): all components work.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·2</span><h3>Four transmitted bits</h3></div>
+          <div class="exercise-body">Each bit is received correctly (C) or with an error (E). (a)–(b) Sample space and its size. (c) \(A\): at least one error. (d) \(B\): first and last correct. (e) \(A^c\). (f) An event neither \(\subseteq A\) nor \(\subseteq A^c\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a,b)</strong> \(S=\{C,E\}^4\) = all strings like CECC; \(|S|=2^4=16\).</div>
+            <div class="step"><strong>c)</strong> \(A=S\setminus\{CCCC\}\), 15 outcomes.</div>
+            <div class="step"><strong>d)</strong> \(B=\{CCCC,\,CCEC,\,CECC,\,CEEC\}\)</div>
+            <div class="step"><strong>e)</strong> \(A^c=\{CCCC\}\): every bit arrives correctly.</div>
+            <div class="step"><strong>f)</strong> \(B\) works: it contains CCCC (in \(A^c\)) and CEEC (in \(A\)). Any event containing CCCC and at least one other outcome works.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·3</span><h3>Temperature sensor</h3></div>
+          <div class="exercise-body">Readings between 0 °C and 100 °C at different resolutions. Suitable sample spaces? For continuous readings with \(A=\{20\le T\le50\}\), describe \(A^c\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Nearest degree: \(\{0,1,2,\dots,100\}\), 101 outcomes.</div>
+            <div class="step"><strong>b)</strong> Nearest 0.1 °C: \(\{0.0,0.1,\dots,100.0\}\), 1001 outcomes.</div>
+            <div class="step"><strong>c)</strong> Any real value: the interval \([0,100]\), which is uncountable.</div>
+            <div class="step"><strong>d)</strong> \(A^c=\{0\le T\lt 20\}\cup\{50\lt T\le100\}\): the temperature is below 20 °C or above 50 °C.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·4</span><h3>Series and parallel systems</h3></div>
+          <div class="exercise-body">Two components A, B, each W or F. Write the sample space, then the "system works" and "system fails" events for series and parallel connections.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(S=\{WW,WF,FW,FF\}\)</div>
+            <div class="step"><strong>b)</strong> Series works: \(\{WW\}\). <strong>c)</strong> Series fails: \(\{WF,FW,FF\}\).</div>
+            <div class="step"><strong>d)</strong> Parallel works: \(\{WW,WF,FW\}\). It fails only on \(\{FF\}\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·5</span><h3>Design your own experiment</h3></div>
+          <div class="exercise-body">Build an experiment with exactly 8 outcomes; define three events, two mutually exclusive ones, two that overlap, and a complement.</div>
+          <details class="solution"><summary>Show a model answer</summary><div class="solution-body">
+            <div class="step">Toss a coin three times: \(S=\{HHH,HHT,HTH,HTT,THH,THT,TTH,TTT\}\).</div>
+            <div class="step">\(E_1\) = first toss H \(=\{HHH,HHT,HTH,HTT\}\); \(E_2\) = exactly two H \(=\{HHT,HTH,THH\}\); \(E_3\) = all the same \(=\{HHH,TTT\}\).</div>
+            <div class="step">Mutually exclusive: \(E_2\cap E_3=\varnothing\). Overlapping: \(E_1\cap E_2=\{HHT,HTH\}\).</div>
+            <div class="step">Complement: \(E_1^c\) = first toss T \(=\{THH,THT,TTH,TTT\}\).</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

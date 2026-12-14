@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Integrals · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="integrals">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>03</span><span>Calculus</span><span>List 0 · Ex 6–9</span></div>
+        <h1>Integrals</h1>
+        <p class="lede">Antiderivatives, areas under curves, and double integrals over regions. These are the tools behind every continuous probability on the later pages.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">07</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Basic antiderivatives</h3><div class="eq">\[\int x^n dx=\frac{x^{n+1}}{n+1}+C\;(n\neq-1)\]</div><p>Raise the power by one, divide by the new power. Never forget \(+C\).</p></div>
+          <div class="formula"><h3>The special cases</h3><div class="eq">\[\int\frac1x\,dx=\ln|x|+C,\qquad\int e^x dx=e^x+C\]</div><p>\(n=-1\) is where the power rule breaks; the log takes over.</p></div>
+          <div class="formula"><h3>Fundamental Theorem (part 2)</h3><div class="eq">\[\int_a^b f(x)\,dx=F(b)-F(a)\]</div><p>\(F\) is any antiderivative of \(f\). Also: \(\int F'(x)dx=F(x)+C\).</p></div>
+          <div class="formula"><h3>Integration by parts</h3><div class="eq">\[\int u\,dv=uv-\int v\,du\]</div><p>Choose \(u\) to be the part that gets simpler when differentiated (polynomials), \(dv\) the part easy to integrate (\(e^x\)).</p></div>
+          <div class="formula"><h3>Iterated integral (rectangle)</h3><div class="eq">\[\iint_R f\,dA=\int_a^b\!\!\int_c^d f(x,y)\,dy\,dx\]</div><p>Do the inner integral first, treating the outer variable as a constant.</p></div>
+          <div class="formula"><h3>Fubini's theorem</h3><div class="eq">\[\int_a^b\!\!\int_c^d f\,dy\,dx=\int_c^d\!\!\int_a^b f\,dx\,dy\]</div><p>For a continuous \(f\) on a rectangle, the order of integration doesn't matter.</p></div>
+          <div class="formula wide"><h3>Non-rectangular region</h3><div class="eq">\[D=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}\ \Rightarrow\ \iint_D f\,dA=\int_a^b\!\!\int_{g_1(x)}^{g_2(x)}f(x,y)\,dy\,dx\]</div><p>Inner limits can depend on the outer variable; outer limits must be constants.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">04</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·6</span><h3>Six integrals</h3></div>
+          <div class="exercise-body"><ol type="a"><li>\(\int(3x^2-4x+1)dx\)</li><li>\(\int e^xdx\)</li><li>\(\int\frac1x dx\)</li><li>\(\int_0^2(3x^2+1)dx\)</li><li>\(\int xe^{-x}dx\)</li><li>\(\int(e^{-x^2})'dx\)</li></ol></div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(x^3-2x^2+x+C\)</div>
+            <div class="step"><strong>b)</strong> \(e^x+C\)</div>
+            <div class="step"><strong>c)</strong> \(\ln|x|+C\)</div>
+            <div class="step"><strong>d)</strong> \(\big[x^3+x\big]_0^2=8+2=\) <span class="ans">10</span></div>
+            <div class="step"><strong>e)</strong> By parts: \(u=x,\ dv=e^{-x}dx\Rightarrow du=dx,\ v=-e^{-x}\).<br>\(\int xe^{-x}dx=-xe^{-x}+\int e^{-x}dx=-xe^{-x}-e^{-x}+C=-(x+1)e^{-x}+C\)</div>
+            <div class="step"><strong>f)</strong> Integral of a derivative: \(e^{-x^2}+C\)</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·7d</span><h3>A definite integral by parts</h3></div>
+          <div class="exercise-body">Calculate \(\int_0^1xe^{-x}dx\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Using (e) above: \(\big[-(x+1)e^{-x}\big]_0^1=-2e^{-1}-(-1)=\) <span class="ans">\(1-\tfrac2e\approx0.264\)</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·8</span><h3>Swapping the order</h3></div>
+          <div class="exercise-body">Calculate \(\int_0^1\!\int_0^2(x+y)\,dy\,dx\), then \(\int_0^2\!\int_0^1(x+y)\,dx\,dy\). Same result?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Inner: \(\int_0^2(x+y)dy=\big[xy+\tfrac{y^2}{2}\big]_0^2=2x+2\). Outer: \(\int_0^1(2x+2)dx=1+2=3\).</div>
+            <div class="step">Inner: \(\int_0^1(x+y)dx=\tfrac12+y\). Outer: \(\int_0^2(\tfrac12+y)dy=1+2=3\).</div>
+            <div class="step"><span class="ans">Both give 3</span>, as Fubini's theorem guarantees on a rectangle.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·9</span><h3>Triangular region</h3></div>
+          <div class="exercise-body">\(D=\{0\le x\le1,\ 0\le y\le x\}\). (a) Sketch. (b) Write \(\iint_D(x+y)\,dA\) as an iterated integral. (c) Compute it.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> The triangle with vertices \((0,0),(1,0),(1,1)\), below the line \(y=x\).
+            <div class="plot" data-plot="regionD" style="max-width:300px"></div></div>
+            <div class="step"><strong>b)</strong> \(\displaystyle\int_0^1\!\int_0^{x}(x+y)\,dy\,dx\)</div>
+            <div class="step"><strong>c)</strong> Inner: \(\big[xy+\tfrac{y^2}{2}\big]_0^x=\tfrac32x^2\). Outer: \(\int_0^1\tfrac32x^2dx=\) <span class="ans">\(\tfrac12\)</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

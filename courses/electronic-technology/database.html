@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Database · Electronic Technology · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/et.css">
+</head>
+<body data-root="../../" data-course="electronic-technology" data-page="database">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>Revise</span><span>Lectures 1–5</span></div>
+        <h1>Database</h1>
+        <p class="lede">Tables and facts from lectures 1 to 5. Search filters every row; the copper tags point to the sample question each table helps with.</p>
+      </header>
+      <div class="dbtop">
+        <input type="search" id="dbq" placeholder="Search e.g. 7075, tantalum, SLS, JIS, chromium" aria-label="Search database">
+        <div class="row" id="dbchips"></div>
+      </div>
+      <div id="dbout"></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="data/lectures.js"></script>
+<script src="js/common.js"></script>
+<script src="data/glossary.js"></script>
+<script src="data/tables.js"></script>
+<script src="js/database.js"></script>
+</body>
+</html>

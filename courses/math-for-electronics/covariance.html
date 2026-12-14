@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Covariance &amp; correlation · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="covariance">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>19</span><span>Joint distributions</span><span>List 4 · Ex 10–16</span></div>
+        <h1>Covariance <em>&amp; correlation</em></h1>
+        <p class="lede">How two random variables move together. Covariance gives the direction; the correlation coefficient puts it on a fixed scale from −1 to 1.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">07</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Expectation of a function</h3><div class="eq">\[E[g(X,Y)]=\sum_x\sum_y g(x,y)\,p(x,y)\]\[\text{or }\iint g(x,y)f(x,y)\,dx\,dy\]</div><p>For \(E[XY]\), take \(g(x,y)=xy\).</p></div>
+          <div class="formula"><h3>Covariance</h3><div class="eq">\[\operatorname{Cov}(X,Y)=E[XY]-E[X]\,E[Y]\]</div><p>Positive: they tend to be large together. Negative: one large, the other small. Note \(\operatorname{Cov}(X,X)=\operatorname{Var}(X)\).</p></div>
+          <div class="formula wide"><h3>Variance of a sum</h3><div class="eq">\[\operatorname{Var}(X+Y)=\operatorname{Var}(X)+\operatorname{Var}(Y)+2\operatorname{Cov}(X,Y)\]</div><p>If \(X\) and \(Y\) are independent, the covariance term vanishes and variances simply add. Standard deviations <em>never</em> simply add.</p></div>
+          <div class="formula"><h3>Correlation coefficient</h3><div class="eq">\[\rho_{X,Y}=\frac{\operatorname{Cov}(X,Y)}{\sigma_X\,\sigma_Y},\qquad-1\le\rho\le1\]</div><p>Unit-free. \(\rho=\pm1\) exactly when \(Y\) is a linear function of \(X\).</p></div>
+          <div class="formula"><h3>Linear transformations</h3><div class="eq">\[\rho_{aX+b,\;cY+d}=\operatorname{sign}(ac)\,\rho_{X,Y}\]</div><p>Shifts don't matter; scaling only can flip the sign.</p></div>
+          <div class="formula wide"><h3>Independence vs zero covariance</h3><div class="eq">\[X\perp Y\ \Longrightarrow\ \operatorname{Cov}(X,Y)=0,\qquad\text{but}\qquad\operatorname{Cov}(X,Y)=0\ \not\Longrightarrow\ X\perp Y\]</div><p>Covariance only detects <em>linear</em> dependence. Exercise 12 is a case with zero covariance where \(X\) and \(Y\) are still dependent.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">07</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·10</span><h3>Covariance from a table</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th></th><th>Y=0</th><th>Y=1</th></tr><tr><th>X=0</th><td>1/12</td><td>2/12</td></tr><tr><th>X=1</th><td>1/12</td><td>3/12</td></tr><tr><th>X=2</th><td>2/12</td><td>3/12</td></tr></table></div>(a) \(E[X],E[Y],E[XY]\). (b) \(\operatorname{Cov}(X,Y)\). (c) Independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Marginals: \(p_X=\big(\tfrac3{12},\tfrac4{12},\tfrac5{12}\big)\); \(p_Y=\big(\tfrac4{12},\tfrac8{12}\big)\).</div>
+            <div class="step"><strong>a)</strong> \(E[X]=\tfrac{4+10}{12}=\) <span class="ans">7/6</span>; \(E[Y]=\) <span class="ans">2/3</span>; \(E[XY]\): only \(Y=1\) cells count: \(\tfrac{1\cdot3+2\cdot3}{12}=\) <span class="ans">3/4</span></div>
+            <div class="step"><strong>b)</strong> \(\tfrac34-\tfrac76\cdot\tfrac23=\tfrac{27}{36}-\tfrac{28}{36}=\) <span class="ans">−1/36</span></div>
+            <div class="step"><strong>c)</strong> <strong>Not independent</strong>: \(\operatorname{Cov}\neq0\). Directly: \(p(1,0)=\tfrac1{12}\) but \(p_X(1)p_Y(0)=\tfrac4{12}\cdot\tfrac4{12}=\tfrac19\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·11</span><h3>Continuous: \(f\propto x+y\)</h3></div>
+          <div class="exercise-body">\(f(x,y)=2(x+y)\) on the unit square. (a) \(E[X],E[Y],E[XY]\). (b) Covariance. (c) Independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="note"><b>Check the constant</b>\(\iint2(x+y)\,dA=2\big(\tfrac12+\tfrac12\big)=2\neq1\), so as printed this isn't a valid PDF. With it you'd get \(E[X]=\tfrac76\gt 1\), impossible for \(X\in[0,1]\). The normalised density is \(f=x+y\), used below.</div>
+            <div class="step"><strong>a)</strong> \(E[X]=\iint x(x+y)\,dA=\tfrac13+\tfrac14=\) <span class="ans">7/12</span>; by symmetry \(E[Y]=\) <span class="ans">7/12</span><br>\(E[XY]=\iint(x^2y+xy^2)\,dA=\tfrac13\cdot\tfrac12+\tfrac12\cdot\tfrac13=\) <span class="ans">1/3</span></div>
+            <div class="step"><strong>b)</strong> \(\tfrac13-\big(\tfrac7{12}\big)^2=\tfrac{48-49}{144}=\) <span class="ans">−1/144</span></div>
+            <div class="step"><strong>c)</strong> <strong>Not independent</strong>: \(\operatorname{Cov}\neq0\). Also \(f_X(x)=x+\tfrac12\), \(f_Y(y)=y+\tfrac12\), and their product isn't \(x+y\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·12</span><h3>Uncorrelated but dependent</h3></div>
+          <div class="exercise-body">\(f(x,y)=\tfrac32(x^2+y^2)\) on \([-1,1]^2\). (a) \(E[X],E[Y],E[XY]\). (b) Covariance. (c) Independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="note"><b>Check the constant</b>On \([-1,1]^2\), \(\iint(x^2+y^2)\,dA=\tfrac83\), so the valid constant is \(\tfrac38\), not \(\tfrac32\) (the printed one integrates to 4). The answers below don't depend on the constant.</div>
+            <div class="step"><strong>a)</strong> The density is even in \(x\) and in \(y\), while \(x\), \(y\) and \(xy\) are odd over a symmetric square, so every integral cancels: <span class="ans">\(E[X]=E[Y]=E[XY]=0\)</span></div>
+            <div class="step"><strong>b)</strong> \(\operatorname{Cov}=0-0\cdot0=\) <span class="ans">0</span></div>
+            <div class="step"><strong>c)</strong> <strong>Not independent</strong>, despite zero covariance. With \(c=\tfrac38\): \(f_X(x)=\tfrac38\big(2x^2+\tfrac23\big)=\tfrac34x^2+\tfrac14\), similarly \(f_Y\). At \((0,0)\): \(f=0\) but \(f_X(0)f_Y(0)=\tfrac1{16}\neq0\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·13</span><h3>Independent noise sources</h3></div>
+          <div class="exercise-body">\(\operatorname{Var}(X)=4\) mV², \(\operatorname{Var}(Y)=9\) mV², independent. \(Z=X+Y\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\operatorname{Var}(Z)=4+9=\) <span class="ans">13 mV²</span></div>
+            <div class="step"><strong>b)</strong> \(\sigma_Z=\sqrt{13}\approx\) <span class="ans">3.61 mV</span>, not \(2+3=5\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·14</span><h3>Correlated voltages</h3></div>
+          <div class="exercise-body">\(\operatorname{Var}(X)=4,\ \operatorname{Var}(Y)=9,\ \operatorname{Cov}(X,Y)=3\). \(Z=X+Y\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(4+9+2\cdot3=\) <span class="ans">19</span></div>
+            <div class="step"><strong>b)</strong> Independent: \(4+9=\) <span class="ans">13</span></div>
+            <div class="step"><strong>c)</strong> Positive covariance means \(X\) and \(Y\) tend to deviate in the same direction, so their fluctuations reinforce each other and the sum spreads more (by \(2\operatorname{Cov}=6\)).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·15</span><h3>Correlation coefficient</h3></div>
+          <div class="exercise-body">\(\operatorname{Var}(X)=4,\ \operatorname{Var}(Y)=16,\ \operatorname{Cov}=4\). Find and interpret \(\rho\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\rho=\dfrac{4}{2\cdot4}=\) <span class="ans">0.5</span></div>
+            <div class="step"><strong>b)</strong> A moderate positive linear relationship: higher voltage tends to come with higher current, but far from a perfect linear dependence (\(\rho=1\)).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·16</span><h3>Correlation under linear maps</h3></div>
+          <div class="exercise-body">\(Y=3X+5,\ Z=-2X+4\). Find \(\rho_{X,Y}\) and \(\rho_{X,Z}\). What do you observe?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(\operatorname{Cov}(X,3X+5)=3\operatorname{Var}(X)\) and \(\sigma_Y=3\sigma_X\): \(\rho_{X,Y}=\dfrac{3\sigma_X^2}{\sigma_X\cdot3\sigma_X}=\) <span class="ans">1</span></div>
+            <div class="step">\(\operatorname{Cov}(X,-2X+4)=-2\operatorname{Var}(X)\) and \(\sigma_Z=2\sigma_X\): \(\rho_{X,Z}=\) <span class="ans">−1</span></div>
+            <div class="step"><strong>b)</strong> An exact linear relationship gives \(|\rho|=1\). The added constant has no effect; the sign of \(\rho\) follows the sign of the multiplier.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conditional probability &amp; independence · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="conditional">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>08</span><span>Probability</span><span>List 1 · Ex 20–25</span></div>
+        <h1>Conditional probability <em>&amp; independence</em></h1>
+        <p class="lede">How probabilities update when you learn something, and how to tell whether learning it changes anything at all.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">05</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Conditional probability</h3><div class="eq">\[P(A\mid B)=\frac{P(A\cap B)}{P(B)},\quad P(B)\gt 0\]</div><p>Restrict the sample space to \(B\), then ask how much of it is also \(A\). In general \(P(A\mid B)\ne P(B\mid A)\).</p></div>
+          <div class="formula"><h3>Multiplication rule</h3><div class="eq">\[P(A\cap B)=P(A\mid B)\,P(B)\]</div><p>Rearranged definition. Useful in tree diagrams.</p></div>
+          <div class="formula wide"><h3>Law of total probability</h3><div class="eq">\[P(A)=\sum_i P(A\mid B_i)\,P(B_i)\qquad(B_1,B_2,\dots\text{ a partition of }S)\]</div><p>Split by the "source" (production line, has disease / doesn't), then add up the branches.</p></div>
+          <div class="formula wide"><h3>Bayes' theorem</h3><div class="eq">\[P(B_j\mid A)=\frac{P(A\mid B_j)\,P(B_j)}{\sum_i P(A\mid B_i)\,P(B_i)}\]</div><p>Flips the conditioning: from "P(defect | line)" to "P(line | defect)". The denominator is total probability.</p></div>
+          <div class="formula wide"><h3>Independence</h3><div class="eq">\[A,B\text{ independent}\iff P(A\cap B)=P(A)\,P(B)\iff P(A\mid B)=P(A)\]</div><p>Knowing \(B\) happened tells you nothing about \(A\). Always verify with numbers; don't rely on intuition.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">07</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·20</span><h3>Kings and face cards</h3></div>
+          <div class="exercise-body">One card from 52. (a) P(king | face card). (b) P(face card | king).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> 12 face cards, 4 are kings: <span class="ans">\(4/12=1/3\)</span></div>
+            <div class="step"><strong>b)</strong> Every king is a face card: <span class="ans">1</span>. So \(P(A\mid B)\neq P(B\mid A)\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·21</span><h3>Students' courses</h3></div>
+          <div class="exercise-body">100 students: 60 programming (P), 40 statistics (S), 25 both. Find \(P(S\mid P)\), \(P(P\mid S)\), \(P(S\mid P^c)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(25/60=5/12\approx\) <span class="ans">0.417</span></div>
+            <div class="step"><strong>b)</strong> \(25/40=\) <span class="ans">0.625</span></div>
+            <div class="step"><strong>c)</strong> 40 students don't take programming; \(40-25=15\) of them take statistics: \(15/40=\) <span class="ans">0.375</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·21′</span><h3>Two production lines</h3></div>
+          <div class="exercise-body">Line A: 60% of output, 2% defective. Line B: 40%, 5% defective. (a) P(defective). (b) P(A | defective). (c) Are "from A" and "defective" independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Total probability: \(0.6\cdot0.02+0.4\cdot0.05=0.012+0.020=\) <span class="ans">0.032</span></div>
+            <div class="step"><strong>b)</strong> Bayes: \(\dfrac{0.012}{0.032}=\) <span class="ans">0.375</span></div>
+            <div class="step"><strong>c)</strong> No. \(P(A\mid D)=0.375\neq P(A)=0.6\). Equivalently \(P(A\cap D)=0.012\neq0.6\cdot0.032=0.0192\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·22</span><h3>Medical test (Bayes)</h3></div>
+          <div class="exercise-body">Prevalence 2%. P(+ | disease) = 0.95, P(+ | healthy) = 0.10. Find P(disease), P(+), P(disease | +).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(P(D)=0.02\)</div>
+            <div class="step"><strong>b)</strong> \(P(+)=0.02\cdot0.95+0.98\cdot0.10=0.019+0.098=\) <span class="ans">0.117</span></div>
+            <div class="step"><strong>c)</strong> \(P(D\mid+)=\dfrac{0.019}{0.117}\approx\) <span class="ans">0.162</span></div>
+            <div class="note"><b>Why so low?</b>The disease is rare, so false positives from the 98% healthy people (0.098) outnumber true positives (0.019) about five to one.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·23</span><h3>Two dice, both even</h3></div>
+          <div class="exercise-body">\(A\): first die even; \(B\): second die even. Independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(P(A)=P(B)=\tfrac12\); \(P(A\cap B)=\tfrac{3\cdot3}{36}=\tfrac14=P(A)P(B)\Rightarrow\) <span class="ans">independent</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·24</span><h3>One die: even vs >3</h3></div>
+          <div class="exercise-body">\(A=\{2,4,6\},\ B=\{4,5,6\}\). Independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(P(A\cap B)=P(\{4,6\})=\tfrac13\), but \(P(A)P(B)=\tfrac14\). <span class="ans">Not independent</span>: knowing the roll is >3 makes "even" more likely (2 of 3).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·25</span><h3>Contingency table</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th></th><th>B</th><th>Bᶜ</th><th>Total</th></tr><tr><th>A</th><td>120</td><td>80</td><td>200</td></tr><tr><th>Aᶜ</th><td>180</td><td>620</td><td>800</td></tr><tr><th>Total</th><td>300</td><td>700</td><td>1000</td></tr></table></div>Are \(A\) and \(B\) independent?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(P(A)=0.2,\ P(B)=0.3,\ P(A\cap B)=0.12\). But \(P(A)P(B)=0.06\neq0.12\Rightarrow\) <span class="ans">not independent</span>. (Also \(P(A\mid B)=0.4\neq0.2\).)</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

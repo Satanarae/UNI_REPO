@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chebyshev&#x27;s inequality · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="chebyshev">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>14</span><span>Expectation</span><span>List 3 · Ex 11–12</span></div>
+        <h1>Chebyshev's <em>inequality</em></h1>
+        <p class="lede">When you know only the mean and variance, not the distribution, you can't compute exact probabilities. Chebyshev still gives a guaranteed bound that works for <strong>any</strong> distribution.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">03</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Chebyshev (distance form)</h3><div class="eq">\[P\big(|X-\mu|\ge c\big)\le\frac{\sigma^2}{c^2}\]</div><p>Upper bound on the chance of landing at least \(c\) away from the mean.</p></div>
+          <div class="formula"><h3>Complement (lower bound)</h3><div class="eq">\[P\big(|X-\mu|\lt c\big)\ge1-\frac{\sigma^2}{c^2}\]</div><p>"Between \(\mu-c\) and \(\mu+c\)" is at least this likely.</p></div>
+          <div class="formula wide"><h3>In standard deviations (\(c=k\sigma\))</h3><div class="eq">\[P\big(|X-\mu|\ge k\sigma\big)\le\frac1{k^2}\qquad\Longrightarrow\qquad k=2:\ \ge75\%\ \text{within},\quad k=3:\ \ge88.9\%\ \text{within}\]</div><p>It's only a bound and often very conservative: for a normal distribution the true values are 95% and 99.7%.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">02</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·11</span><h3>Equipment lifetime</h3></div>
+          <div class="exercise-body">\(\mu=8\), \(\sigma^2=4\) (thousand hours); distribution unknown. (a) \(\sigma\). (b) Bound \(P(|X-8|\ge4)\). (c) Lower bound for \(P(4\lt X\lt12)\). (d) Exact value?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\sigma=\sqrt4=\) <span class="ans">2</span> thousand hours</div>
+            <div class="step"><strong>b)</strong> \(P(|X-8|\ge4)\le\tfrac{4}{16}=\) <span class="ans">0.25</span></div>
+            <div class="step"><strong>c)</strong> \(P(4\lt X\lt12)=P(|X-8|\lt4)\ge1-0.25=\) <span class="ans">0.75</span></div>
+            <div class="step"><strong>d)</strong> No. Different distributions with the same mean and variance give different probabilities; Chebyshev only gives a guaranteed bound.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·12</span><h3>Chemical concentration</h3></div>
+          <div class="exercise-body">\(\mu=50\) mg/L, \(\sigma^2=9\). (a) \(\sigma\). (b) Bound \(P(|X-50|\ge6)\). (c) Lower bound for \(P(44\lt X\lt56)\). (d) What about within \(3\sigma\)?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\sigma=\) <span class="ans">3 mg/L</span></div>
+            <div class="step"><strong>b)</strong> \(\tfrac{9}{36}=\) <span class="ans">0.25</span> (here \(c=6=2\sigma\))</div>
+            <div class="step"><strong>c)</strong> \(\ge1-0.25=\) <span class="ans">0.75</span></div>
+            <div class="step"><strong>d)</strong> \(k=3\): \(P(|X-50|\lt9)\ge1-\tfrac19=\) <span class="ans">8/9 ≈ 88.9%</span>. At least about 89% of measurements lie in \((41,\,59)\) mg/L, whatever the distribution.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

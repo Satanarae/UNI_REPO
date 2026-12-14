@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expected value · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="expectation">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>12</span><span>Expectation</span><span>List 3 · Ex 1–4</span></div>
+        <h1>Expected value</h1>
+        <p class="lede">The probability-weighted average of a random variable: what you'd get on average over many repetitions. Thanks to <strong>linearity</strong>, sums and scaled versions are easy.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">05</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Discrete expectation</h3><div class="eq">\[E[X]=\sum_x x\,P(X=x)\]</div><p>Multiply each value by its probability and add. Units are the same as \(X\).</p></div>
+          <div class="formula"><h3>Continuous expectation</h3><div class="eq">\[E[X]=\int_{-\infty}^{\infty}x\,f_X(x)\,dx\]</div><p>Same idea, with the sum replaced by an integral against the density.</p></div>
+          <div class="formula"><h3>Linearity</h3><div class="eq">\[E[aX+bY+c]=aE[X]+bE[Y]+c\]</div><p>Holds <em>always</em>. \(X\) and \(Y\) do not need to be independent.</p></div>
+          <div class="formula"><h3>Repeated runs</h3><div class="eq">\[E[X_1+\dots+X_n]=n\,E[X]\]</div><p>Expected total over \(n\) identical runs is \(n\) times the expected value of one.</p></div>
+          <div class="formula wide"><h3>Mean vs mode</h3><div class="eq">\[E[X]\ \neq\ \text{most likely value (in general)}\]</div><p>The expected value is a balance point. It need not be the most probable value, or even a value \(X\) can take.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">04</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·1</span><h3>Particle displacement</h3></div>
+          <div class="exercise-body">\(X\in\{-3,-1,2,4\}\) µm with probabilities \(0.15,0.35,0.30,0.20\). (a) \(E[X]\). (b) More likely positive or negative? (c) Is \(E[X]\) the most probable displacement?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X]=-3(0.15)-1(0.35)+2(0.30)+4(0.20)=-0.45-0.35+0.6+0.8=\) <span class="ans">0.6 µm</span></div>
+            <div class="step"><strong>b)</strong> \(P(X\gt 0)=0.30+0.20=0.5\) and \(P(X\lt 0)=0.15+0.35=0.5\): <strong>equally likely</strong>. The mean is positive because the positive moves are larger, not more frequent.</div>
+            <div class="step"><strong>c)</strong> No. The most probable value is \(-1\) (prob. 0.35), while \(E[X]=0.6\) is not even a possible value. The mean is a weighted average, not a prediction of one outcome.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·2</span><h3>Lab energy consumption</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th>x (kWh)</th><td>2</td><td>3</td><td>5</td><td>8</td></tr><tr><th>P</th><td>0.20</td><td>0.40</td><td>0.25</td><td>0.15</td></tr></table></div>(a) \(E[X]\). (b) Expected total over 200 runs. (c) Is the average below 4 kWh?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(0.4+1.2+1.25+1.2=\) <span class="ans">4.05 kWh</span></div>
+            <div class="step"><strong>b)</strong> \(200\cdot4.05=\) <span class="ans">810 kWh</span></div>
+            <div class="step"><strong>c)</strong> No: \(4.05\gt 4\), so the process (just) fails the requirement.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·3</span><h3>Total power of two components</h3></div>
+          <div class="exercise-body">\(X\in\{2,4,6,8\}\) w.p. \(0.1,0.3,0.4,0.2\); \(Y\in\{1,3,5\}\) w.p. \(0.2,0.5,0.3\). \(Z=X+Y\). Find \(E[X],E[Y],E[Z]\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X]=0.2+1.2+2.4+1.6=5.4\) W; \(E[Y]=0.2+1.5+1.5=3.2\) W</div>
+            <div class="step"><strong>b)</strong> Linearity: \(E[Z]=5.4+3.2=\) <span class="ans">8.6 W</span>. No need for the joint distribution.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·4</span><h3>Two-stage manufacturing</h3></div>
+          <div class="exercise-body">\(X\in\{5,10,15\}\) w.p. \(0.2,0.5,0.3\); \(Y\in\{4,8,12,16\}\) w.p. \(0.1,0.3,0.4,0.2\). \(T=X+Y\), \(C=3X+2Y+10\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X]=1+5+4.5=10.5\) min; \(E[Y]=0.4+2.4+4.8+3.2=10.8\) min</div>
+            <div class="step"><strong>b)</strong> \(E[T]=10.5+10.8=\) <span class="ans">21.3 min</span></div>
+            <div class="step"><strong>c)</strong> \(E[C]=3(10.5)+2(10.8)+10=31.5+21.6+10=\) <span class="ans">63.1 €</span></div>
+            <div class="step"><strong>d)</strong> \(150\cdot21.3=\) <span class="ans">3195 min</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

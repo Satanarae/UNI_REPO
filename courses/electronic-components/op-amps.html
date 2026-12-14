@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Op-amps · Electronic Components · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/workbook.css">
+</head>
+<body data-root="../../" data-course="electronic-components" data-page="op-amps">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="intro">
+        <div>
+          <div class="eyebrow"><span>05</span><span>Topic</span></div>
+          <h1>Operational amplifiers</h1>
+          <p class="lede">With negative feedback the op-amp drives its output until V+ = V−. The gain then comes from resistors only, but the output can never leave its supply headroom or change faster than the slew rate.</p>
+        </div>
+        <div class="key">
+          <h4>Core formulas</h4>
+            <div class="eq">Inverting G = −R<sub>f</sub>/R<sub>1</sub></div>
+            <div class="eq">Non-inverting G = 1 + R<sub>2</sub>/R<sub>1</sub></div>
+            <div class="eq">f<sub>max</sub> = SR / (2π·V<sub>p</sub>)</div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Exercises <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+      <div id="exercises" data-topic="opa"></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/schematics.js"></script>
+<script src="js/exercises/op-amps.js"></script>
+<script src="js/topic-page.js"></script>
+</body>
+</html>

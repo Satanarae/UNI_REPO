@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Discrete random variables · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="discrete">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>09</span><span>Random variables</span><span>List 2 · Ex 1–9</span></div>
+        <h1>Discrete random variables</h1>
+        <p class="lede">A random variable assigns a number to each outcome. When it takes countably many values, its <strong>probability mass function</strong> (PMF) lists the probability of each one.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">06</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>PMF</h3><div class="eq">\[p_X(x)=P(X=x)\]</div><p>Usually written as a table of values and probabilities.</p></div>
+          <div class="formula"><h3>Validity</h3><div class="eq">\[p_X(x)\ge0,\qquad\sum_x p_X(x)=1\]</div><p>Both must hold. Use the second to find an unknown constant.</p></div>
+          <div class="formula wide"><h3>Probability of a set of values</h3><div class="eq">\[P(X\in A)=\sum_{x\in A}p_X(x)\]</div><p>Watch the inequalities: for integer-valued \(X\), \(P(1\lt X\lt 4)=p(2)+p(3)\) while \(P(1\le X\le4)\) includes the endpoints.</p></div>
+          <div class="formula"><h3>Binomial pattern</h3><div class="eq">\[P(X=k)=\binom nk p^k(1-p)^{n-k}\]</div><p>\(n\) independent trials, each a "success" with probability \(p\); \(X\) counts the successes.</p></div>
+          <div class="formula"><h3>Hypergeometric pattern</h3><div class="eq">\[P(X=k)=\frac{\binom Kk\binom{N-K}{n-k}}{\binom Nn}\]</div><p>Draw \(n\) <em>without replacement</em> from \(N\) items, \(K\) of them "special".</p></div>
+          <div class="formula wide"><h3>Derangements (no item in its own place)</h3><div class="eq">\[D_n=n!\sum_{i=0}^n\frac{(-1)^i}{i!},\qquad D_1=0,\ D_2=1,\ D_3=2,\ D_4=9\]</div><p>Number of arrangements with exactly \(k\) fixed points: \(\binom nk D_{n-k}\).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">08</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·1</span><h3>Part diameters</h3></div>
+          <div class="exercise-body">\(X\in\{9,10,11,12\}\) with probabilities \(0.1,0.2,0.5,0.2\). Find \(P(X\lt 11)\) and write the distribution.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="table-wrap"><table class="data"><tr><th>x</th><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th>P(X=x)</th><td>0.1</td><td>0.2</td><td>0.5</td><td>0.2</td></tr></table></div>
+            <div class="step">\(P(X\lt 11)=0.1+0.2=\) <span class="ans">0.3</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·2</span><h3>Server requests</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><th>P</th><td>.1</td><td>.1</td><td>.2</td><td>.3</td><td>.1</td><td>.05</td><td>.05</td><td>.1</td></tr></table></div>Find \(P(X\ge4),\ P(X\neq1),\ P(X\text{ even})\). Is it valid?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(P(X\ge4)=.1+.05+.05+.1=\) <span class="ans">0.3</span></div>
+            <div class="step">\(P(X\ne1)=1-0.1=\) <span class="ans">0.9</span></div>
+            <div class="step">\(P(\text{even})=p(0)+p(2)+p(4)+p(6)=.1+.2+.1+.05=\) <span class="ans">0.45</span></div>
+            <div class="step"><strong>Valid:</strong> all entries are \(\ge0\) and they sum to \(1.00\) ✓</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·3</span><h3>Defective components (binomial)</h3></div>
+          <div class="exercise-body">3 components tested independently, each defective with probability 0.2. \(X\) = number defective.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> 8 outcomes: FFF, FFD, FDF, DFF, FDD, DFD, DDF, DDD.</div>
+            <div class="step"><strong>b)</strong> \(X\in\{0,1,2,3\}\)</div>
+            <div class="step"><strong>c)</strong> Binomial with \(n=3,\ p=0.2\):
+              <div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P</th><td>\(0.8^3\)=0.512</td><td>\(3(0.2)(0.8)^2\)=0.384</td><td>\(3(0.2)^2(0.8)\)=0.096</td><td>\(0.2^3\)=0.008</td></tr></table></div></div>
+            <div class="step"><strong>d)</strong> \(P(X\le1)=0.512+0.384=\) <span class="ans">0.896</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·4</span><h3>Unknown probability</h3></div>
+          <div class="exercise-body"><div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr><tr><th>P</th><td>0.15</td><td>a</td><td>0.25</td><td>0.20</td><td>0.10</td></tr></table></div></div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(a=1-(0.15+0.25+0.20+0.10)=\) <span class="ans">0.30</span></div>
+            <div class="step"><strong>b)</strong> \(P(X\le2)=0.15+0.30+0.25=0.70\); \(P(1\lt X\lt 4)=p(2)+p(3)=0.45\)</div>
+            <div class="step"><strong>c)</strong> \(P(X=0\text{ or }4)=0.15+0.10=0.25\)</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·5 &amp; 8</span><h3>Sum of two dice</h3></div>
+          <div class="exercise-body">Two fair dice, \(S\) = sum. Values, PMF, \(P(S=2),P(S=7),P(S=12),P(S\le4),P(S\ge9)\); \(Y=1\) if \(S\) even, else 0.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Sample space: 36 ordered pairs \((i,j)\). \(S\in\{2,\dots,12\}\).</div>
+            <div class="table-wrap"><table class="data"><tr><th>s</th><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr><tr><th>#</th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>5</td><td>4</td><td>3</td><td>2</td><td>1</td></tr></table></div>
+            <div class="step">\(P(S=s)=\dfrac{6-|s-7|}{36}\). So \(P(S=2)=P(S=12)=\tfrac1{36}\), \(P(S=7)=\tfrac16\).</div>
+            <div class="step">\(P(S\le4)=\tfrac{1+2+3}{36}=\tfrac16\); \(P(S\ge9)=\tfrac{4+3+2+1}{36}=\tfrac{5}{18}\)</div>
+            <div class="step">Even sums: \(1+3+5+5+3+1=18\) outcomes, so \(P(Y=1)=P(Y=0)=\tfrac12\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·6</span><h3>Backup units</h3></div>
+          <div class="exercise-body">3 independent units, each works with probability 0.9. \(X\) = number working; \(Y\) = number failing.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> 8 outcomes (S/F for each unit): SSS, SSF, SFS, FSS, SFF, FSF, FFS, FFF.</div>
+            <div class="step"><strong>b,c)</strong> Binomial \(n=3,\ p=0.9\):
+              <div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P</th><td>0.001</td><td>0.027</td><td>0.243</td><td>0.729</td></tr></table></div></div>
+            <div class="step"><strong>d)</strong> \(Y=3-X\in\{0,1,2,3\}\), with \(P(Y=k)=P(X=3-k)\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·7</span><h3>Without replacement (hypergeometric)</h3></div>
+          <div class="exercise-body">8 components, 3 defective; draw 3 without replacement. \(X\) = number defective.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\in\{0,1,2,3\}\). <strong>b)</strong> \(\binom83=56\) selections.</div>
+            <div class="step"><strong>c)</strong> \(P(X=k)=\binom3k\binom5{3-k}/56\):
+              <div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><th>P</th><td>10/56</td><td>30/56</td><td>15/56</td><td>1/56</td></tr></table></div></div>
+            <div class="step"><strong>d)</strong> \(P(X\ge2)=16/56=\) <span class="ans">2/7 ≈ 0.286</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·9</span><h3>Components in their own positions</h3></div>
+          <div class="exercise-body">4 components randomly placed in 4 labelled positions. \(X\) = number in their designated position.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(4!=24\) arrangements.</div>
+            <div class="step"><strong>b)</strong> \(X\in\{0,1,2,4\}\). \(X=3\) is impossible: if three components are in place, the only remaining position is the fourth one's own.</div>
+            <div class="step"><strong>c)</strong> \(\#(X=k)=\binom4kD_{4-k}\): \(X=4\): 1; \(X=2\): \(6\cdot1=6\); \(X=1\): \(4\cdot2=8\); \(X=0\): \(D_4=9\). Total 24 ✓</div>
+            <div class="step"><strong>d)</strong>
+              <div class="table-wrap"><table class="data"><tr><th>x</th><td>0</td><td>1</td><td>2</td><td>4</td></tr><tr><th>P</th><td>9/24</td><td>8/24</td><td>6/24</td><td>1/24</td></tr></table></div></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

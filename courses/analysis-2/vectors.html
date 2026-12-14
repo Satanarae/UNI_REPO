@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vectors · Mathematical Analysis II · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/analysis.css">
+</head>
+<body data-root="../../" data-course="analysis-2" data-page="vectors">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>12</span><span>Toolbox</span><span>Toolbox</span></div>
+        <h1>Vectors & 3D geometry</h1>
+        <p class="lede">Gradients, tangent planes and the skew-lines problem all use the same handful of vector facts. Here they are in one place.</p>
+      </header>
+      <h2 class="section-title">Key formulas</h2>
+          <div class="formula-grid">
+          <article class="formula">
+            <h3>Length & unit vector</h3>
+            <div class="eqs"><span class="eq">\(\displaystyle |\vec a|=\sqrt{a_1^2+a_2^2+a_3^2},\)</span><span class="eq">\(\hat a=\dfrac{\vec a}{|\vec a|}\)</span></div>
+
+          </article>
+          <article class="formula">
+            <h3>Dot product</h3>
+            <div class="eqs"><span class="eq">\(\vec a\cdot\vec b=a_1b_1+a_2b_2+a_3b_3=|\vec a||\vec b|\cos\theta\)</span></div>
+            <p>\(\vec a\cdot\vec b=0\;\Longleftrightarrow\;\vec a\perp\vec b\). Angle: \(\cos\theta=\frac{\vec a\cdot\vec b}{|\vec a||\vec b|}\).</p>
+          </article>
+          <article class="formula">
+            <h3>Projection</h3>
+            <div class="eqs"><span class="eq">\(\operatorname{proj}_{\vec b}\vec a=\dfrac{\vec a\cdot\vec b}{|\vec b|^2}\,\vec b,\)</span><span class="eq">\(\operatorname{comp}_{\vec b}\vec a=\dfrac{\vec a\cdot\vec b}{|\vec b|}\)</span></div>
+            <p>A directional derivative is exactly \(\operatorname{comp}_{\vec u}\nabla f\).</p>
+          </article>
+          <article class="formula">
+            <h3>Cross product</h3>
+            <div class="eqs"><span class="eq">\(\vec a\times\vec b=\begin{vmatrix}\vec i&amp;\vec j&amp;\vec k\\a_1&amp;a_2&amp;a_3\\b_1&amp;b_2&amp;b_3\end{vmatrix},\)</span><span class="eq">\(|\vec a\times\vec b|=|\vec a||\vec b|\sin\theta\)</span></div>
+            <p>Perpendicular to both; length = area of the parallelogram. \(\vec a\times\vec b=\vec0\;\Longleftrightarrow\;\vec a\parallel\vec b\).</p>
+          </article>
+          <article class="formula">
+            <h3>Triple product</h3>
+            <div class="eqs"><span class="eq">\((\vec a\times\vec b)\cdot\vec c=\begin{vmatrix}a_1&amp;a_2&amp;a_3\\b_1&amp;b_2&amp;b_3\\c_1&amp;c_2&amp;c_3\end{vmatrix}\)</span></div>
+            <p>Absolute value = volume of the parallelepiped; \(0\;\Longleftrightarrow\;\) the vectors are coplanar.</p>
+          </article>
+          <article class="formula">
+            <h3>Lines</h3>
+            <div class="eqs"><span class="eq">\(\vec r=\vec r_0+t\vec d\)</span><span class="eq">\(\;\Longleftrightarrow\;\)</span><span class="eq">\(\dfrac{x-x_0}{d_1}=\dfrac{y-y_0}{d_2}=\dfrac{z-z_0}{d_3}\)</span></div>
+
+          </article>
+          <article class="formula">
+            <h3>Planes</h3>
+            <div class="eqs"><span class="eq">\(a(x-x_0)+b(y-y_0)+c(z-z_0)=0,\)</span><span class="eq">\(\vec n=(a,b,c)\)</span></div>
+            <p>Through three points \(P,Q,R\): \(\vec n=\overrightarrow{PQ}\times\overrightarrow{PR}\). Intercept form \(\frac{x}{p}+\frac{y}{q}+\frac{z}{r}=1\).</p>
+          </article>
+          <article class="formula">
+            <h3>Distances</h3>
+            <div class="eqs"><span class="eq">\(\text{point–plane: }\dfrac{|ax_0+by_0+cz_0-d|}{\sqrt{a^2+b^2+c^2}},\)</span><span class="eq">\(\text{point–line: }\dfrac{|\overrightarrow{P_0P}\times\vec d|}{|\vec d|}\)</span></div>
+            <p>Skew lines: \(\frac{|\overrightarrow{P_1P_2}\cdot(\vec d_1\times\vec d_2)|}{|\vec d_1\times\vec d_2|}\).</p>
+          </article>
+          <article class="formula">
+            <h3>Angles between planes / lines</h3>
+            <div class="eqs"><span class="eq">\(\cos\varphi=\dfrac{|\vec n_1\cdot\vec n_2|}{|\vec n_1||\vec n_2|},\)</span><span class="eq">\(\text{line–plane: }\sin\varphi=\dfrac{|\vec d\cdot\vec n|}{|\vec d||\vec n|}\)</span></div>
+
+          </article></div>
+
+          <h2 class="section-title">Graphs</h2><div class="graph-grid">
+          <figure class="graph"><h3>Plane 6x + 3y + 2z = 6 and its normal</h3><svg class="plot" viewBox="0 0 440 300" role="img" aria-label="3D surface"><defs><marker id="w70a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#888"/></marker></defs><polyline class="cv" points="215.1,267.8 251.7,210.4 161.1,54.7 215.1,267.8"/><polyline class="cv" points="209.3,177.6 242.2,171.2"/><polyline class="ax3" points="161.1,250.8 247.5,278.0" marker-end="url(#w70a)"/><polyline class="ax3" points="161.1,250.8 278.9,198.2" marker-end="url(#w70a)"/><polyline class="ax3" points="161.1,250.8 161.1,22.0" marker-end="url(#w70a)"/><text class="tk" x="253.5" y="274.0">x</text><text class="tk" x="284.9" y="194.2">y</text><text class="tk" x="167.1" y="18.0">z</text><circle class="pt" cx="209.3" cy="177.6" r="4"/><circle class="pt" cx="242.2" cy="171.2" r="4"/><text class="lb" x="250.2" y="163.2">n</text></svg><figcaption>Intercepts \((1,0,0),(0,2,0),(0,0,3)\). The normal \(\vec n=(6,3,2)\) (scaled) sticks out perpendicular to the triangle.</figcaption></figure>
+          <figure class="graph"><h3>Projection of a onto b</h3><svg class="plot" viewBox="0 0 440 300" role="img" aria-label="graph"><defs><clipPath id="c71"><rect x="34" y="14" width="392" height="260"/></clipPath><marker id="c71a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs><line class="ax" x1="34" y1="243.4" x2="426" y2="243.4"/><line class="ax" x1="77.1" y1="14" x2="77.1" y2="274"/><g clip-path="url(#c71)"><path class="dash" d="M199.4 44.6L239.0 202.9"/><line class="arr" x1="77.1" y1="243.4" x2="199.4" y2="44.6" marker-end="url(#c71a)"/><line class="arr2" x1="77.1" y1="243.4" x2="382.9" y2="166.9" marker-end="url(#c71a)"/><line class="arr" x1="77.1" y1="243.4" x2="239.0" y2="202.9" marker-end="url(#c71a)"/></g><text class="lb" x="119.1" y="109.6" text-anchor="start">a</text><text class="lb dm" x="360.0" y="151.6" text-anchor="start">b</text><text class="lb" x="184.1" y="239.6" text-anchor="start">proj</text></svg><figcaption>\(\operatorname{proj}_{\vec b}\vec a\) is the shadow of \(\vec a\) on the line of \(\vec b\); the dashed drop is perpendicular. Its signed length is \(\frac{\vec a\cdot\vec b}{|\vec b|}\).</figcaption></figure></div>
+
+
+          <h2 class="section-title">Worked examples <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+          <div class="exercise-list">
+          <article class="exercise extra">
+            <span class="tag">Extra example</span>
+            <div class="exercise-body">Angle between \(\vec a=(1,2,2)\) and \(\vec b=(2,-1,2)\); find \(\vec a\times\vec b\).</div>
+
+            <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\vec a\cdot\vec b=2-2+4=4\), \(|\vec a|=|\vec b|=3\): \(\cos\theta=\frac{4}{9}\), \(\theta\approx63.6^\circ\).</p><p>\(\vec a\times\vec b=(2\cdot2-2\cdot(-1),\ 2\cdot2-1\cdot2,\ 1\cdot(-1)-2\cdot2)=(6,2,-5)\). Parallelogram area \(\sqrt{65}\).</p></div></details>
+          </article>
+          <article class="exercise extra">
+            <span class="tag">Extra example</span>
+            <div class="exercise-body">Plane through \((1,0,0),(0,2,0),(0,0,3)\); its distance from \((1,1,1)\).</div>
+
+            <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Intercept form: \(x+\frac{y}{2}+\frac{z}{3}=1\;\Longleftrightarrow\;6x+3y+2z=6\).</p><div class="eqs"><span class="eq">\(d=\dfrac{|6+3+2-6|}{\sqrt{36+9+4}}=\dfrac{5}{7}.\)</span></div></div></details>
+          </article>
+          <article class="exercise extra">
+            <span class="tag">Extra example</span>
+            <div class="exercise-body">Line of intersection of \(x+y+z=1\) and \(x-y+2z=0\).</div>
+
+            <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>Direction \(\vec n_1\times\vec n_2=(1,1,1)\times(1,-1,2)=(3,-1,-2)\).</p><p>A point: \(z=0\Rightarrow x+y=1,\ x=y\Rightarrow(\frac{1}{2},\frac{1}{2},0)\).</p><div class="eqs"><span class="eq">\(\vec r=\big(\frac{1}{2},\frac{1}{2},0\big)+t(3,-1,-2).\)</span></div></div></details>
+          </article>
+          <article class="exercise extra">
+            <span class="tag">Extra example</span>
+            <div class="exercise-body">Distance from \(P=(1,2,3)\) to the line \(\vec r=(0,0,0)+t(1,1,1)\).</div>
+
+            <details class="solution"><summary>Show solution</summary><div class="solution-body"><p>\(\overrightarrow{P_0P}\times\vec d=(1,2,3)\times(1,1,1)=(2-3,\ 3-1,\ 1-2)=(-1,2,-1)\).</p><div class="eqs"><span class="eq">\(\displaystyle d=\frac{\sqrt 6 }{\sqrt 3 }=\sqrt 2 .\)</span></div></div></details>
+          </article></div>
+          <h2 class="section-title">Watch out</h2><ul class="traps"><li>The cross product is anti-commutative: \(\vec b\times\vec a=-\vec a\times\vec b\).</li><li>Plane distance formula needs the equation in the form \(ax+by+cz=d\) — move everything to one side carefully.</li></ul>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

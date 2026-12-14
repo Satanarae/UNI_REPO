@@ -1,0 +1,105 @@
+/* =========================================================
+   Mathematical Analysis II · course styles
+   Graph cards, worked-example figures, reference tables and
+   the line classes used inside the SVG plots.
+   Everything else comes from assets/css.
+   ========================================================= */
+
+/* ---------- graph cards ---------- */
+.graph-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
+  gap: 12px;
+}
+.graph {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 18px 16px;
+  background: var(--panel);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.graph h3 { font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.graph figcaption, .exercise-figure figcaption { color: var(--text); font-size: 15px; }
+
+/* a plot next to its explanation inside a solution */
+.exercise-figure {
+  margin: 4px 0 14px;
+  display: grid;
+  grid-template-columns: minmax(0, 440px) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+
+/* large figure with caption, on the topic page itself */
+.figure {
+  margin: 48px 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 420px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: center;
+}
+.figure svg { width: 100%; height: auto; }
+.figure .lbl { fill: var(--ink); font: 13px var(--sans); paint-order: stroke; stroke: #000; stroke-width: 5px; }
+.figure .dim { fill: var(--dim); }
+.figure figcaption { color: var(--muted); font-size: 15.5px; }
+.figure figcaption b { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 800px) {
+  .exercise-figure, .figure { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- SVG plot line styles ---------- */
+svg.plot { width: 100%; height: auto; display: block; background: #000; border-radius: 10px; margin: 0; max-width: none; }
+.plot .ax   { stroke: #3a3a3a; stroke-width: 1; }
+.plot .ax3  { stroke: #666; stroke-width: 1; fill: none; }
+.plot .tk   { fill: #7a7a80; font: 11.5px var(--sans); }
+.plot .lb   { fill: var(--ink); font: 12.5px var(--sans); paint-order: stroke; stroke: #000; stroke-width: 4px; }
+.plot .lb.dm { fill: var(--muted); }
+.plot .cv   { fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.plot .cvb  { fill: none; stroke: #fff; stroke-width: 2.6; }
+.plot .cv2  { fill: none; stroke: #aaa; stroke-width: 1.5; }
+.plot .cv3  { fill: none; stroke: #555; stroke-width: 1.1; }
+.plot .dash { fill: none; stroke: #bbb; stroke-width: 1.4; stroke-dasharray: 5 4; }
+.plot .fill  { fill: rgba(232, 135, 91, .22); stroke: none; }
+.plot .fill2 { fill: rgba(255, 255, 255, .07); stroke: none; }
+.plot .hatch { stroke: rgba(255, 255, 255, .32); stroke-width: 1; }
+.plot .ct   { fill: none; stroke: #8a8a90; stroke-width: 1.1; }
+.plot .ct2  { fill: none; stroke: #fff; stroke-width: 1.6; }
+.plot .arr  { stroke: var(--accent); stroke-width: 2; }
+.plot .arr2 { stroke: #bbb; stroke-width: 1.6; stroke-dasharray: 4 3; }
+.plot .arr3 { stroke: #cfcfcf; stroke-width: 1.2; }
+.plot .pt   { fill: var(--accent); stroke: #000; stroke-width: 1.5; }
+.plot .po   { fill: #000; stroke: #fff; stroke-width: 1.6; }
+.plot .wf   { fill: none; stroke: rgba(255, 255, 255, .55); stroke-width: .8; }
+.plot .wf2  { fill: none; stroke: rgba(255, 255, 255, .9); stroke-width: .9; stroke-dasharray: 3 3; }
+
+.hero-figure .surf text { fill: var(--muted); stroke: none; font: 13px var(--sans); }
+
+/* ---------- reference tables ---------- */
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 12px;
+  align-items: start;
+}
+.table-card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 0 6px; background: var(--panel); }
+.table-card.wide { grid-column: 1 / -1; }
+.table-card h3 { margin: 0 22px 8px; font-size: 14.5px; font-weight: 500; color: var(--muted); }
+.ref-table { width: 100%; border-collapse: collapse; }
+.ref-table th { text-align: left; font-weight: 500; font-size: 13px; color: var(--dim); padding: 6px 22px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+.ref-table td { padding: 9px 22px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+.ref-table tr:last-child td { border-bottom: 0; }
+.ref-table tbody tr:hover td { background: var(--panel-2); }
+
+@media (max-width: 600px) {
+  .ref-table th, .ref-table td { padding-inline: 14px; }
+  .table-card h3 { margin-inline: 14px; }
+}
+
+/* ---------- worked examples ---------- */
+.exercise-list { display: grid; gap: 12px; }
+.exercise-list .exercise { margin: 0; }
+.exercise-list .exercise-body { padding-top: 10px; }

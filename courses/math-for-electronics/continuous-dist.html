@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Uniform, normal &amp; exponential · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="continuous-dist">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>16</span><span>Distributions</span><span>List 3 · Ex 16–18, 22–24</span></div>
+        <h1>Uniform, normal <em>&amp; exponential</em></h1>
+        <p class="lede">The three continuous models you need: all values equally likely, the bell curve for measurements, and the memoryless waiting time.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">07</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Uniform \(U(a,b)\)</h3><div class="eq">\[f(x)=\frac{1}{b-a},\ a\le x\le b\]\[E[X]=\frac{a+b}{2},\quad\operatorname{Var}(X)=\frac{(b-a)^2}{12}\]</div><p>Probabilities are lengths: \(P(c\lt X\lt d)=\tfrac{d-c}{b-a}\).</p></div>
+          <div class="formula"><h3>Normal \(N(\mu,\sigma^2)\)</h3><div class="eq">\[f(x)=\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}\]</div><p>Symmetric bell centred at \(\mu\) with spread \(\sigma\). No closed-form CDF, so use a z-table.</p></div>
+          <div class="formula"><h3>Standardising</h3><div class="eq">\[Z=\frac{X-\mu}{\sigma}\sim N(0,1),\qquad P(X\le x)=\Phi\!\Big(\frac{x-\mu}{\sigma}\Big)\]</div><p>Convert to \(z\), then read \(\Phi(z)\). Use \(\Phi(-z)=1-\Phi(z)\) for negatives.</p></div>
+          <div class="formula"><h3>Key normal values</h3><div class="eq">\[P(|Z|\lt1)\approx0.683,\ \ P(|Z|\lt1.96)=0.95,\ \ P(|Z|\lt3)\approx0.997\]</div><p>Also \(\Phi(1.5)\approx0.9332\), \(\Phi(1.28)\approx0.90\), \(\Phi(1.645)\approx0.95\).</p></div>
+          <div class="formula"><h3>Exponential \(\text{Exp}(\lambda)\)</h3><div class="eq">\[f(x)=\lambda e^{-\lambda x},\ x\ge0\]\[E[X]=\frac1\lambda,\quad\operatorname{Var}(X)=\frac1{\lambda^2}\]</div><p>Waiting time between Poisson events. Mean lifetime \(m\Rightarrow\lambda=1/m\).</p></div>
+          <div class="formula"><h3>Exponential tail</h3><div class="eq">\[P(X\le x)=1-e^{-\lambda x},\qquad P(X\gt x)=e^{-\lambda x}\]</div><p>No integration needed; memorise these two.</p></div>
+          <div class="formula wide"><h3>Memoryless property</h3><div class="eq">\[P(X\gt s+t\mid X\gt s)=P(X\gt t)\]</div><p>A component that has survived \(s\) hours is "as good as new". The time already waited doesn't matter. Only the exponential (among continuous distributions) has this property.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">06</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·16</span><h3>Waiting for the bus</h3></div>
+          <div class="exercise-body">Buses every 15 min, arrival uniform; \(X\) = waiting time.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim U(0,15)\): \(f(x)=\tfrac1{15}\) on \([0,15]\), 0 otherwise</div>
+            <div class="step"><strong>b)</strong> \(P(X\lt5)=\tfrac5{15}=\) <span class="ans">1/3</span></div>
+            <div class="step"><strong>c)</strong> \(P(4\lt X\lt10)=\tfrac{6}{15}=\) <span class="ans">0.4</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=\) <span class="ans">7.5 min</span>; \(\operatorname{Var}=\tfrac{15^2}{12}=\) <span class="ans">18.75 min²</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·17</span><h3>Product weight (normal)</h3></div>
+          <div class="exercise-body">\(\mu=500\) g, \(\sigma=10\) g.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim N(500,\ 10^2)\)</div>
+            <div class="plot" data-plot="norm17"></div>
+            <div class="step"><strong>b)</strong> \(z=\pm1\): \(P(490\lt X\lt510)=\Phi(1)-\Phi(-1)=2(0.8413)-1\approx\) <span class="ans">0.6827</span></div>
+            <div class="step"><strong>c)</strong> \(z=\tfrac{515-500}{10}=1.5\): \(1-\Phi(1.5)=1-0.9332=\) <span class="ans">0.0668</span></div>
+            <div class="step"><strong>d)</strong> \(\mu\pm1.96\sigma=500\pm19.6\Rightarrow\) <span class="ans">[480.4, 519.6] g</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·18</span><h3>Component lifetime (exponential)</h3></div>
+          <div class="exercise-body">Mean lifetime 2000 h.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\lambda=\tfrac1{2000}\): \(f(x)=\tfrac1{2000}e^{-x/2000}\) for \(x\ge0\)</div>
+            <div class="plot" data-plot="exp18"></div>
+            <div class="step"><strong>b)</strong> \(P(X\le1000)=1-e^{-0.5}\approx\) <span class="ans">0.3935</span></div>
+            <div class="step"><strong>c)</strong> \(P(X\gt 3000)=e^{-1.5}\approx\) <span class="ans">0.2231</span></div>
+            <div class="step"><strong>d)</strong> Memoryless: \(P(X\gt 3000\mid X\gt 2000)=P(X\gt 1000)=e^{-0.5}\approx\) <span class="ans">0.6065</span></div>
+            <div class="step"><strong>e)</strong> \(E[X]=\) <span class="ans">2000 h</span>; \(\operatorname{Var}=2000^2=\) <span class="ans">4×10⁶ h²</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·22</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Random number in [2, 8]</h3></div>
+          <div class="exercise-body">\(X\) uniform on \([2,8]\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(f(x)=\tfrac16\) on \([2,8]\)</div>
+            <div class="step"><strong>b)</strong> \(P(X\lt5)=\tfrac36=\) <span class="ans">0.5</span> &nbsp; <strong>c)</strong> \(P(3\lt X\lt7)=\tfrac46=\) <span class="ans">2/3</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=\) <span class="ans">5</span>; \(\operatorname{Var}=\tfrac{36}{12}=\) <span class="ans">3</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·23</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Household electricity (normal)</h3></div>
+          <div class="exercise-body">\(\mu=20\) kWh, \(\sigma=3\) kWh.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim N(20,\ 3^2)\)</div>
+            <div class="step"><strong>b)</strong> \(z=\tfrac43\approx1.33\): \(1-\Phi(1.33)\approx\) <span class="ans">0.0912</span></div>
+            <div class="step"><strong>c)</strong> \(z=\pm1\): <span class="ans">0.6827</span></div>
+            <div class="step"><strong>d)</strong> \(\Phi(z)=0.90\Rightarrow z\approx1.2816\); \(c=20+1.2816\cdot3\approx\) <span class="ans">23.84 kWh</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L3·24</span><span class="src">EXTRA</span></div><div class="exercise-head" style="padding-top:4px"><h3>Customer inter-arrival times</h3></div>
+          <div class="exercise-body">Mean 5 min between arrivals, exponential.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\lambda=0.2\): \(f(x)=0.2e^{-0.2x}\), \(x\ge0\)</div>
+            <div class="step"><strong>b)</strong> \(1-e^{-0.6}\approx\) <span class="ans">0.4512</span></div>
+            <div class="step"><strong>c)</strong> \(e^{-1.6}\approx\) <span class="ans">0.2019</span></div>
+            <div class="step"><strong>d)</strong> \(E[X]=\) <span class="ans">5 min</span>; \(\operatorname{Var}=\) <span class="ans">25 min²</span></div>
+            <div class="step"><strong>e)</strong> Memoryless: \(P(X\le7\mid X\gt 4)=P(X\le3)\approx\) <span class="ans">0.4512</span>, the same as (b).</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

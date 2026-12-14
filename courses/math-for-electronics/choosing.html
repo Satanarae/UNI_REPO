@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Choosing a distribution · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="choosing">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>17</span><span>Modelling</span><span>List 4 · Ex 1–2</span></div>
+        <h1>Choosing a <em>distribution</em></h1>
+        <p class="lede">Before calculating anything, decide which model fits. Ask: is the variable <strong>counted or measured</strong>? Is there a <strong>fixed number of trials</strong>? Is it a <strong>waiting time</strong>?</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">03</span></h2>
+        <div class="formula-grid">
+          <div class="formula wide"><h3>Decision guide</h3>
+            <div class="table-wrap"><table class="data text" style="margin:12px 0"><tr><th>Situation</th><th>Model</th><th>Key words</th></tr>
+            <tr><td>one yes/no trial</td><td>Bernoulli\((p)\)</td><td>"whether", defective or not</td></tr>
+            <tr><td>successes in \(n\) independent trials</td><td>Binomial\((n,p)\)</td><td>"out of 20", "in a batch of 15"</td></tr>
+            <tr><td>count of events in an interval</td><td>Poisson\((\lambda)\)</td><td>"per day", "per minute", rate</td></tr>
+            <tr><td>any value in \([a,b]\) equally likely</td><td>Uniform\((a,b)\)</td><td>"equally likely", random point</td></tr>
+            <tr><td>symmetric, bell-shaped, sum of many small effects</td><td>Normal\((\mu,\sigma^2)\)</td><td>measurement error, around a target</td></tr>
+            <tr><td>time until the next event, constant rate</td><td>Exponential\((\lambda)\)</td><td>"time between", lifetime, failure rate</td></tr></table></div>
+            <p>Discrete models count; continuous models measure. Poisson counts events and exponential measures the time between them: they describe the same process.</p></div>
+          <div class="formula"><h3>Exponential PDF</h3><div class="eq">\[f_X(x)=\begin{cases}\lambda e^{-\lambda x},&x\ge0\\0,&x\lt 0\end{cases}\]</div><p>\(\lambda\) is the rate (failures per unit time); the mean is \(1/\lambda\).</p></div>
+          <div class="formula"><h3>Exponential CDF</h3><div class="eq">\[F_X(x)=\begin{cases}0,&x\lt 0\\1-e^{-\lambda x},&x\ge0\end{cases}\]</div><p>Integrate the PDF from 0 to \(x\).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">02</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·1</span><h3>Which distribution?</h3></div>
+          <div class="exercise-body">Pick Bernoulli, binomial, Poisson, uniform, normal or exponential for each of the ten situations (a)–(j) on the worksheet, and justify the choice.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="table-wrap"><table class="data text">
+              <tr><th></th><th>Situation</th><th>Model</th><th>Why</th></tr>
+              <tr><td>a</td><td>one component: defective or not</td><td>Bernoulli</td><td>a single trial with two outcomes</td></tr>
+              <tr><td>b</td><td>defectives among 20 components</td><td>Binomial(20, p)</td><td>fixed \(n\), independent, counting successes</td></tr>
+              <tr><td>c</td><td>machine failures in one day</td><td>Poisson</td><td>events counted over a time interval, no fixed \(n\)</td></tr>
+              <tr><td>d</td><td>diameter equally likely in an interval</td><td>Uniform</td><td>"equally likely any value"</td></tr>
+              <tr><td>e</td><td>symmetric bell-shaped error</td><td>Normal</td><td>bell shape, centred at 0</td></tr>
+              <tr><td>f</td><td>time between arrivals, constant rate</td><td>Exponential</td><td>waiting time between Poisson events</td></tr>
+              <tr><td>g</td><td>products meeting spec among 15</td><td>Binomial(15, p)</td><td>fixed \(n\), independent, counting successes</td></tr>
+              <tr><td>h</td><td>lifetime with constant failure rate</td><td>Exponential</td><td>constant rate means memoryless</td></tr>
+              <tr><td>i</td><td>random point on a wire of length \(L\)</td><td>Uniform(0, L)</td><td>every position equally likely</td></tr>
+              <tr><td>j</td><td>temperature around a target, many small effects</td><td>Normal</td><td>many small independent effects add up to a normal (central limit theorem)</td></tr>
+            </table></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L4·2</span><h3>Exponential PDF and CDF</h3></div>
+          <div class="exercise-body">\(X\sim\text{Exp}(\lambda)\). (a) Write the PDF. (b) Derive the CDF.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(f_X(x)=\lambda e^{-\lambda x}\) for \(x\ge0\), and 0 for \(x\lt 0\).</div>
+            <div class="step"><strong>b)</strong> For \(x\lt 0\): \(F_X(x)=0\). For \(x\ge0\):
+            \[F_X(x)=\int_0^x\lambda e^{-\lambda t}\,dt=\Big[-e^{-\lambda t}\Big]_0^x=1-e^{-\lambda x}\]
+            Check: \(F\to1\) as \(x\to\infty\) ✓</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

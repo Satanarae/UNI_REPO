@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Descriptive statistics · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="statistics">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>04</span><span>Data</span><span>List 0 · Ex 10</span></div>
+        <h1>Descriptive statistics</h1>
+        <p class="lede">Summarising a dataset with a few numbers, and knowing which of those numbers an outlier can drag around.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">04</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Arithmetic mean</h3><div class="eq">\[\bar x=\frac1n\sum_{i=1}^n x_i\]</div><p>The balance point of the data. Sensitive to extreme values.</p></div>
+          <div class="formula"><h3>Median</h3><div class="eq">\[\tilde x=\begin{cases}x_{((n+1)/2)} & n\text{ odd}\\[2pt] \tfrac12\big(x_{(n/2)}+x_{(n/2+1)}\big)& n\text{ even}\end{cases}\]</div><p>The middle value of the <em>sorted</em> data. Robust to outliers.</p></div>
+          <div class="formula"><h3>Range</h3><div class="eq">\[R=x_{\max}-x_{\min}\]</div><p>The total spread. Determined entirely by the two extremes.</p></div>
+          <div class="formula"><h3>Quartiles</h3><div class="eq">\[Q_1=\text{median of lower half},\quad Q_3=\text{median of upper half}\]</div><p>With \(n\) odd, leave the median out of both halves. \(Q_3-Q_1\) is the interquartile range (IQR).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked example <span class="count">01</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·10</span><h3>Summary statistics & an outlier</h3></div>
+          <div class="exercise-body">Dataset: \(2,3,3,4,5,7,10\). Find the mean, median, min, max, range, \(Q_1,Q_3\). What happens if 10 is replaced by 100?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="table-wrap"><table class="data"><tr><th></th><th>mean</th><th>median</th><th>min</th><th>max</th><th>range</th><th>Q₁</th><th>Q₃</th></tr>
+            <tr><th>…, 10</th><td>34/7 ≈ 4.86</td><td>4</td><td>2</td><td>10</td><td>8</td><td>3</td><td>7</td></tr>
+            <tr><th>…, 100</th><td>124/7 ≈ 17.71</td><td>4</td><td>2</td><td>100</td><td>98</td><td>3</td><td>7</td></tr></table></div>
+            <div class="step">\(n=7\), so the median is the 4th value, 4. Lower half \(\{2,3,3\}\Rightarrow Q_1=3\); upper half \(\{5,7,10\}\Rightarrow Q_3=7\).</div>
+            <div class="step"><strong>Effect of the outlier:</strong> the mean jumps from 4.86 to 17.71 and the range from 8 to 98, but the median and quartiles don't move. That is why the median is preferred for skewed data.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab 2 guide · Scientific &amp; Engineering Programming · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/lab.css">
+</head>
+<body data-root="../../" data-course="scientific-programming" data-page="lab-2">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>MATLAB</span><span>Lab 2</span><span>Introduction to MATLAB</span></div>
+        <h1>All twelve tasks, <em>step by step</em></h1>
+        <p class="lede">From folders and workspace files to matrices, logical indexing, loops and the rank–nullity theorem. Each step gives the commands, the output you should see, and a self-test that prints PASS or FAIL.</p>
+        <p class="muted">Written for the <code class="i">lab2.mlx</code> live script: paste each block into the matching "put your commands here" section and run it with Ctrl+Enter. Looking up a command? Open the <a href="reference.html">command reference</a>.</p>
+      </header>
+
+      <nav class="step-nav" id="step-nav" aria-label="Steps"></nav>
+
+      <section class="lab-step" id="s0" data-title="Setup">
+      <div class="step-head"><span class="num">Step 0</span><h2>Live Editor basics and a self-tester</h2><span class="task">Before you start</span></div>
+      <p>Lab 2 is a MATLAB live script (<code class="i">lab2.mlx</code>) with twelve tasks. Each step below has the commands you need, a checkpoint with the output you should see, and a <strong>self-test</strong> that prints PASS or FAIL for you.</p>
+      <ul><li>Run one section: put the cursor in it and press <strong>Ctrl+Enter</strong> (or Run Section in the LIVE EDITOR tab). Run everything: <strong>F5</strong>.</li><li>A line without a semicolon shows its result; a <code class="i">;</code> at the end hides it.</li><li>Live scripts show matrices as <code class="i">A = 2×2</code> followed by the rows. In the Command Window you get <code class="i">A =</code> and the rows below.</li></ul>
+      <p>The self-tests use two tiny helper functions. In a live script, functions must sit at the <strong>very end of the file</strong>. Scroll to the bottom of <code class="i">lab2.mlx</code>, add a new section there and paste:</p>
+      <div class="code"><pre><code>function check(name, ok)
+          <span class="cm">% prints PASS when ok is true (every element, if ok is an array)</span>
+          if all(ok(:))
+              fprintf('PASS  %s\n', name);
+          else
+              fprintf('FAIL  %s\n', name);
+          end
+      end
+
+      function ok = near(a, b)
+          <span class="cm">% true when a and b have the same size and agree to 1e-9</span>
+          ok = isequal(size(a), size(b)) &amp;&amp; all(abs(a(:) - b(:)) &lt; 1e-9);
+      end</code></pre></div>
+      <p class="note">Why functions and not variables: Task 2 runs <code class="i">clear</code>, which wipes every variable. Functions at the end of the file survive it.</p>
+      <p class="note">Golden rules: use <code class="i">1i</code> for the imaginary unit (plain <code class="i">i</code> stops working once a loop uses <code class="i">i</code> as a counter). Don't name variables after built-ins (<code class="i">sum</code>, <code class="i">max</code>, <code class="i">disp</code>): MATLAB would then use your variable instead of the function.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s0">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>Run this anywhere above the functions. The second line must FAIL: it proves the tester can catch a mistake.</p>
+      <div class="code"><pre><code>check("the tester itself works", near(sin(pi/6), 0.5))
+      check("the tester catches mistakes", 2 + 2 == 5)     <span class="cm">% this one must FAIL</span></code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  the tester itself works
+      <span class="bad">FAIL</span>  the tester catches mistakes</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s1" data-title="Folders">
+      <div class="step-head"><span class="num">Step 1</span><h2>Operations on files and folders</h2><span class="task">Task 1 · 1p</span></div>
+      <p>First make a <code class="i">matlab</code> folder in your home directory with the system file manager (on a lab PC), start MATLAB and switch the Current Folder panel to it. In MATLAB Online use <code class="i">/MATLAB Drive/</code> instead. Then, in the Command Window:</p>
+      <div class="code"><pre><code>ls                     <span class="cm">% what is in the matlab folder</span>
+      mkdir SciEng/lab2      <span class="cm">% makes SciEng and lab2 inside it in one go</span>
+      cd SciEng
+      ls                     <span class="cm">% shows lab2</span>
+      cd lab2
+      pwd                    <span class="cm">% print the current folder</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>ans = '/MATLAB Drive/SciEng/lab2'              (MATLAB Online)
+      ans = 'C:\...\matlab\SciEng\lab2'           (a lab PC; the start of the path will differ)</code></pre>
+      <p>Now copy <code class="i">lab2.mlx</code> into <code class="i">lab2</code> (drag it in the Current Folder panel, or use <code class="i">copyfile</code>), open the copy, and check it is there:</p>
+      <div class="code"><pre><code>ls                          <span class="cm">% lists lab2.mlx (and mySession.mat later)</span>
+      exist('lab2.mlx', 'file')   <span class="cm">% 2 means: a file with this name exists here</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>lab2.mlx
+
+      ans = 2</code></pre>
+      <div class="table-wrap"><table class="commands">
+        <thead><tr><th>Command</th><th>What it does</th></tr></thead>
+        <tbody>
+         <tr><td><code class="i">pwd</code></td><td>prints the current (working) folder</td></tr>
+         <tr><td><code class="i">ls</code> or <code class="i">dir</code></td><td>lists the files and folders in it</td></tr>
+         <tr><td><code class="i">mkdir name</code></td><td>makes a folder (a path like <code class="i">SciEng/lab2</code> makes both)</td></tr>
+         <tr><td><code class="i">cd name</code>, <code class="i">cd ..</code></td><td>goes into a folder, or one level up</td></tr>
+         <tr><td><code class="i">exist('x', 'file')</code></td><td>2 if a file x is on the path, 7 if x is a folder, 0 if nothing</td></tr>
+        </tbody></table></div>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s1">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>Run this inside <code class="i">lab2.mlx</code> once it lives in the lab2 folder.</p>
+      <div class="code"><pre><code>here = pwd;
+      check("current folder ends with SciEng/lab2", endsWith(here, fullfile('SciEng', 'lab2')))
+      check("the folder above is SciEng", endsWith(fileparts(here), 'SciEng'))
+      check("lab2.mlx is in this folder", exist('lab2.mlx', 'file') == 2)</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  current folder ends with SciEng/lab2
+      <span class="ok">PASS</span>  the folder above is SciEng
+      <span class="ok">PASS</span>  lab2.mlx is in this folder</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s2" data-title="save / load">
+      <div class="step-head"><span class="num">Step 2</span><h2>Save the workspace to a file and load it back</h2><span class="task">Task 2 · 1p</span></div>
+      <div class="math-box">\[a=\pi,\qquad b=\frac{2}{\pi^2}\approx0.2026\]</div>
+      <div class="code"><pre><code>a = pi
+      b = 2/(pi^2)
+      save('mySession.mat')     <span class="cm">% every variable in the workspace -&gt; mySession.mat</span>
+      clear                     <span class="cm">% empty the workspace</span>
+      who                       <span class="cm">% lists nothing now</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>a = 3.1416
+      b = 0.2026</code></pre>
+      <div class="code"><pre><code>load('mySession.mat')     <span class="cm">% the variables come back</span>
+      who                       <span class="cm">% short list of names</span>
+      whos                      <span class="cm">% names with size, bytes and class</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>Your variables are:
+
+      a  b
+
+        Name      Size            Bytes  Class     Attributes
+
+        a         1x1                 8  double
+        b         1x1                 8  double
+
+      (if you ran other sections first, more names appear: save stores all of them)</code></pre>
+      <p class="note">The command form <code class="i">save mySession</code> and the function form <code class="i">save('mySession.mat')</code> do the same. To store only some variables: <code class="i">save('mySession.mat', 'a', 'b')</code>.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s2">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>Run after <code class="i">load</code>.</p>
+      <div class="code"><pre><code>check("mySession.mat exists", exist('mySession.mat', 'file') == 2)
+      check("a was restored: a = π", near(a, pi))
+      check("b was restored: b = 2/π²", near(b, 2/pi^2))
+      check("the file holds a and b", all(ismember({'a', 'b'}, who('-file', 'mySession.mat'))))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  mySession.mat exists
+      <span class="ok">PASS</span>  a was restored: a = π
+      <span class="ok">PASS</span>  b was restored: b = 2/π²
+      <span class="ok">PASS</span>  the file holds a and b</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s3" data-title="Matrices">
+      <div class="step-head"><span class="num">Step 3</span><h2>Build matrices from built-ins and blocks</h2><span class="task">Task 3 · 2p</span></div>
+      <p>Square brackets build a matrix: a space or comma moves to the next column, a semicolon starts a new row. The same rule glues whole blocks together, so <code class="i">[C; A]</code> puts C on top of A and <code class="i">[D B]</code> puts B to the right of D. The blocks must fit: same number of columns to stack, same number of rows to join.</p>
+      <div class="math-box">\[A=\begin{bmatrix}1&-3\\-2&3\end{bmatrix},\ B=\begin{bmatrix}0\\0\\0\end{bmatrix},\ C=\begin{bmatrix}1&1\end{bmatrix},\ D=\begin{bmatrix}C\\A\end{bmatrix},\ E=\begin{bmatrix}D&B\end{bmatrix}\]</div>
+      <div class="code"><pre><code>A = [1 -3; -2 3]
+      B = zeros(3, 1)       <span class="cm">% built-in: 3×1 of zeros</span>
+      C = ones(1, 2)        <span class="cm">% built-in: 1×2 of ones</span>
+      D = [C; A]            <span class="cm">% 3×2</span>
+      E = [D B]             <span class="cm">% 3×3</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>A = 2×2
+            1     -3
+           -2      3
+      B = 3×1
+           0
+           0
+           0
+      C = 1×2
+           1     1
+      D = 3×2
+            1      1
+            1     -3
+           -2      3
+      E = 3×3
+            1      1      0
+            1     -3      0
+           -2      3      0</code></pre>
+      <div class="math-box">\[F=\begin{bmatrix}1+i&-1-2i&3e^{i}\\ \cos\frac{\pi}{4}+i\sin\frac{\pi}{3}&0&i\end{bmatrix},\qquad G=\begin{bmatrix}-i&-i&-i\end{bmatrix},\qquad H=\begin{bmatrix}E\\F\\G\end{bmatrix}\]</div>
+      <div class="code"><pre><code>F = [1+1i, -1-2i, 3*exp(1i); cos(pi/4)+1i*sin(pi/3), 0, 1i]
+      G = -1i*ones(1, 3)
+      H = [E; F; G]         <span class="cm">% 3 + 2 + 1 = 6 rows, 3 columns</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>F = 2×3 complex
+          1.0000 + 1.0000i   -1.0000 - 2.0000i    1.6209 + 2.5244i
+          0.7071 + 0.8660i    0.0000 + 0.0000i    0.0000 + 1.0000i
+      G = 1×3 complex
+         0.0000 - 1.0000i   0.0000 - 1.0000i   0.0000 - 1.0000i
+      H = 6×3 complex
+          1.0000 + 0.0000i    1.0000 + 0.0000i    0.0000 + 0.0000i
+          1.0000 + 0.0000i   -3.0000 + 0.0000i    0.0000 + 0.0000i
+         -2.0000 + 0.0000i    3.0000 + 0.0000i    0.0000 + 0.0000i
+          1.0000 + 1.0000i   -1.0000 - 2.0000i    1.6209 + 2.5244i
+          0.7071 + 0.8660i    0.0000 + 0.0000i    0.0000 + 1.0000i
+          0.0000 - 1.0000i    0.0000 - 1.0000i    0.0000 - 1.0000i</code></pre>
+      <p class="note">Two traps in F: write <code class="i">3*exp(1i)</code>, never <code class="i">3e^i</code> or <code class="i">3e1</code> (<code class="i">3e1</code> is 30 in MATLAB). And use commas between complex entries: <code class="i">[1 -1i]</code> is two entries, but <code class="i">[1 - 1i]</code> is one.</p>
+      <p>Picking rows or columns: <code class="i">H(rows, cols)</code>, where a colon <code class="i">:</code> alone means "all".</p>
+      <div class="code"><pre><code>K = H([1 3 5], :)     <span class="cm">% rows 1, 3 and 5, all columns</span>
+      J = H(:, [1 3])       <span class="cm">% all rows, columns 1 and 3</span></code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>K = 3×3 complex
+          1.0000 + 0.0000i    1.0000 + 0.0000i    0.0000 + 0.0000i
+         -2.0000 + 0.0000i    3.0000 + 0.0000i    0.0000 + 0.0000i
+          0.7071 + 0.8660i    0.0000 + 0.0000i    0.0000 + 1.0000i
+      J = 6×2 complex
+          1.0000 + 0.0000i    0.0000 + 0.0000i
+          1.0000 + 0.0000i    0.0000 + 0.0000i
+         -2.0000 + 0.0000i    0.0000 + 0.0000i
+          1.0000 + 1.0000i    1.6209 + 2.5244i
+          0.7071 + 0.8660i    0.0000 + 1.0000i
+          0.0000 - 1.0000i    0.0000 - 1.0000i</code></pre>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s3">Done</label></div>
+      <ul><li>Once one entry is complex, MATLAB shows the whole matrix as complex: 1 becomes <code class="i">1.0000 + 0.0000i</code>. The values are still 1.</li><li>3e<sup>i</sup> = 3(cos 1 + i sin 1) = 1.6209 + 2.5244i.</li></ul>
+      <div class="selftest"><h3>Self-test</h3><p>Sizes, the tricky entries, and K and J rebuilt a second way.</p>
+      <div class="code"><pre><code>check("D is 3×2, E is 3×3, H is 6×3", isequal(size(D), [3 2]) &amp;&amp; isequal(size(E), [3 3]) &amp;&amp; isequal(size(H), [6 3]))
+      check("E without its last column is [C; A]", near(E(:, 1:2), [1 1; 1 -3; -2 3]))
+      check("F(1,3) = 3e^i = 3(cos 1 + i sin 1)", near(F(1,3), 3*(cos(1) + 1i*sin(1))))
+      check("F(2,1) = √2/2 + i·√3/2", near(F(2,1), sqrt(2)/2 + 1i*sqrt(3)/2))
+      check("last row of H is G", near(H(end, :), -1i*[1 1 1]))
+      check("K = rows 1, 3, 5 of H", near(K, [H(1,:); H(3,:); H(5,:)]))
+      check("J = columns 1 and 3 of H", near(J, [H(:,1) H(:,3)]))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  D is 3×2, E is 3×3, H is 6×3
+      <span class="ok">PASS</span>  E without its last column is [C; A]
+      <span class="ok">PASS</span>  F(1,3) = 3e^i = 3(cos 1 + i sin 1)
+      <span class="ok">PASS</span>  F(2,1) = √2/2 + i·√3/2
+      <span class="ok">PASS</span>  last row of H is G
+      <span class="ok">PASS</span>  K = rows 1, 3, 5 of H
+      <span class="ok">PASS</span>  J = columns 1 and 3 of H</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s4" data-title="char &amp; logical">
+      <div class="step-head"><span class="num">Step 4</span><h2>Character and logical arrays</h2><span class="task">Task 4 · 1p</span></div>
+      <p>Text in single quotes is a <strong>char array</strong>: <code class="i">'ABAA'</code> is a 1×4 array of characters, so rows of equal length stack into a matrix just like numbers. <code class="i">true</code> and <code class="i">false</code> make a <strong>logical array</strong>.</p>
+      <div class="math-box">\[r_1=[A\ B\ A\ A],\quad r_2=[B\ B\ C\ A],\quad r_3=[C\ C\ D\ D],\quad G=\begin{bmatrix}r_1\\r_2\\r_3\end{bmatrix},\quad L=[\text{True}\ \text{True}\ \text{False}\ \text{False}]\]</div>
+      <div class="code"><pre><code>r1 = 'ABAA'
+      r2 = 'BBCA'
+      r3 = 'CCDD'
+      G = [r1; r2; r3]                  <span class="cm">% 3×4 char array (this replaces G from Task 3)</span>
+      L = [true true false false]       <span class="cm">% or: logical([1 1 0 0])</span>
+      class(G)
+      class(L)</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>r1 = 'ABAA'
+      r2 = 'BBCA'
+      r3 = 'CCDD'
+      G = 3×4 char array
+          'ABAA'
+          'BBCA'
+          'CCDD'
+      L = 1×4 logical array
+         1   1   0   0
+      ans = 'char'
+      ans = 'logical'</code></pre>
+      <p class="note">Single and double quotes are different: <code class="i">'ABAA'</code> is a char array (4 elements), <code class="i">"ABAA"</code> is a string (1 element). Stacking strings with <code class="i">;</code> gives a 3×1 string array, not a 3×4 table of letters, so use single quotes here.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s4">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>Type, size and contents.</p>
+      <div class="code"><pre><code>check("G is a 3×4 char array", ischar(G) &amp;&amp; isequal(size(G), [3 4]))
+      check("rows of G are r1, r2, r3", isequal(G(1,:), 'ABAA') &amp;&amp; isequal(G(2,:), 'BBCA') &amp;&amp; isequal(G(3,:), 'CCDD'))
+      check("G(2,3) is the letter C", G(2,3) == 'C')
+      check("column 4 of G reads 'AAD'", isequal(G(:,4)', 'AAD'))
+      check("L is logical [1 1 0 0]", islogical(L) &amp;&amp; isequal(L, logical([1 1 0 0])))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  G is a 3×4 char array
+      <span class="ok">PASS</span>  rows of G are r1, r2, r3
+      <span class="ok">PASS</span>  G(2,3) is the letter C
+      <span class="ok">PASS</span>  column 4 of G reads 'AAD'
+      <span class="ok">PASS</span>  L is logical [1 1 0 0]</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s5" data-title="real / imag">
+      <div class="step-head"><span class="num">Step 5</span><h2>Split a complex matrix into real and imaginary parts</h2><span class="task">Task 5 · 1p</span></div>
+      <div class="math-box">\[C=\begin{bmatrix}i&2&3-4i\\4e^{\frac{\pi}{4}i}&0&0i\end{bmatrix}=A+Bi,\qquad 4e^{\frac{\pi}{4}i}=4\Big(\tfrac{\sqrt2}{2}+i\tfrac{\sqrt2}{2}\Big)=2\sqrt2+2\sqrt2\,i\]</div>
+      <p><code class="i">real</code> and <code class="i">imag</code> work on every element at once, so no loop is needed:</p>
+      <div class="code"><pre><code>C = [1i, 2, 3-4i; 4*exp(1i*pi/4), 0, 0i]
+      A = real(C)
+      B = imag(C)</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>C = 2×3 complex
+         0.0000 + 1.0000i   2.0000 + 0.0000i   3.0000 - 4.0000i
+         2.8284 + 2.8284i   0.0000 + 0.0000i   0.0000 + 0.0000i
+      A = 2×3
+          0.0000    2.0000    3.0000
+          2.8284    0.0000    0.0000
+      B = 2×3
+           1.0000     0.0000    -4.0000
+           2.8284     0.0000     0.0000</code></pre>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s5">Done</label></div>
+      <ul><li>2√2 ≈ 2.8284 appears in both A and B.</li><li>Note B(1,3) = −4: the imaginary part of 3 − 4i is −4, not −4i.</li></ul>
+      <div class="selftest"><h3>Self-test</h3><p>Put the parts back together and compare.</p>
+      <div class="code"><pre><code>check("C = A + B·i", near(C, A + B*1i))
+      check("A and B are real", isreal(A) &amp;&amp; isreal(B))
+      check("A(2,1) = B(2,1) = 2√2", near([A(2,1) B(2,1)], [2*sqrt(2) 2*sqrt(2)]))
+      check("3 − 4i splits into 3 and −4", A(1,3) == 3 &amp;&amp; B(1,3) == -4)</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  C = A + B·i
+      <span class="ok">PASS</span>  A and B are real
+      <span class="ok">PASS</span>  A(2,1) = B(2,1) = 2√2
+      <span class="ok">PASS</span>  3 − 4i splits into 3 and −4</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s6" data-title="Logical indexing">
+      <div class="step-head"><span class="num">Step 6</span><h2>Random integers and logical indexing</h2><span class="task">Task 6 · 2p</span></div>
+      <p>A comparison like <code class="i">A > 6</code> gives a logical array of the same size (1 where true). <code class="i">any</code> asks "is at least one true?", <code class="i">all</code> asks "are all true?". Using a logical array as an index, <code class="i">A(A > 6)</code>, keeps exactly the entries where it is 1. That is <strong>logical indexing</strong>.</p>
+      <div class="code"><pre><code>rng('default')        <span class="cm">% optional: makes your random numbers match the ones below</span>
+      A = randi(10, 1, 10)  <span class="cm">% 1×10 random integers from 1 to 10</span>
+      A &gt; 6                 <span class="cm">% logical array: where is A greater than 6?</span>
+      if any(A &gt; 6)
+          B = A(A &gt; 6)      <span class="cm">% keep only those entries</span>
+      else
+          disp('A has no entries greater than 6')
+      end</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>A = 1×10
+            9     10      2     10      7      1      3      6     10     10
+      ans = 1×10 logical array
+         1   1   0   1   1   0   0   0   1   1
+      B = 1×6
+            9     10     10      7     10     10</code></pre>
+      <p>For D, a column qualifies when <em>all</em> its entries are greater than 4. <code class="i">all</code> on a matrix works column by column, so <code class="i">all(D > 4)</code> gives one true/false per column.</p>
+      <div class="code"><pre><code>D = randi(10, 5, 10)
+      cols = all(D &gt; 4)       <span class="cm">% 1×10: true where the whole column is &gt; 4</span>
+      if any(cols)
+          disp('Columns with all entries greater than 4:')
+          disp(find(cols))    <span class="cm">% their column numbers</span>
+      else
+          disp('No column has all entries greater than 4')
+      end</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>D = 5×10
+            2      2      7      8      8      9      5      5      3      5
+           10      5      1      8      1      7      4      5      7     10
+           10     10      9      4      3      4      8      7      7      4
+            5      8     10      7      1     10      8      8      2      6
+            9     10      7      2      1      1      2      8      2      3
+      cols = 1×10 logical array
+         0   0   0   0   0   0   0   1   0   0
+      Columns with all entries greater than 4:
+           8</code></pre>
+      <p class="note">Without <code class="i">rng('default')</code> you get different numbers every run, and that is fine: the self-test checks the logic, not the numbers. A whole column above 4 is rare (each column has a (6/10)⁵ ≈ 8% chance), so "No column…" is a perfectly normal result. If no entry of A is above 6, B is never created and the B tests will report an error: just run the section again.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s6">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>Checks the properties B and cols must have, whatever the random numbers were.</p>
+      <div class="code"><pre><code>check("A is 1×10 with whole numbers 1…10", isequal(size(A), [1 10]) &amp;&amp; all(A &gt;= 1 &amp; A &lt;= 10 &amp; A == round(A)))
+      check("every entry of B is &gt; 6", all(B &gt; 6))
+      check("B has as many entries as A has entries &gt; 6", numel(B) == nnz(A &gt; 6))
+      colsLoop = false(1, 10);
+      for c = 1:10
+          colsLoop(c) = min(D(:, c)) &gt; 4;     <span class="cm">% column c qualifies if even its smallest entry is &gt; 4</span>
+      end
+      check("cols agrees with a column-by-column loop", isequal(cols, colsLoop))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  A is 1×10 with whole numbers 1…10
+      <span class="ok">PASS</span>  every entry of B is &gt; 6
+      <span class="ok">PASS</span>  B has as many entries as A has entries &gt; 6
+      <span class="ok">PASS</span>  cols agrees with a column-by-column loop</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s7" data-title="de Morgan">
+      <div class="step-head"><span class="num">Step 7</span><h2>Verify de Morgan's law</h2><span class="task">Task 7 · 2p</span></div>
+      <div class="math-box">\[\neg(p\land q)\ \equiv\ (\neg p\lor\neg q)\]</div>
+      <p>In MATLAB: <code class="i">~</code> is not, <code class="i">&</code> is and, <code class="i">|</code> is or. Two nested <code class="i">for</code> loops visit all four combinations of p and q:</p>
+      <div class="code"><pre><code>vals = [true false];
+      ok = true;
+      fprintf(' p  q   ~(p&amp;q)  ~p|~q\n')
+      for p = vals
+          for q = vals
+              lhs = ~(p &amp; q);
+              rhs = ~p | ~q;
+              fprintf(' %d  %d     %d       %d\n', p, q, lhs, rhs)
+              ok = ok &amp;&amp; (lhs == rhs);       <span class="cm">% stays true only if every case matches</span>
+          end
+      end
+      if ok
+          disp('de Morgan''s law holds for all p, q')
+      end</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code> p  q   ~(p&amp;q)  ~p|~q
+       1  1     0       0
+       1  0     1       1
+       0  1     1       1
+       0  0     1       1
+      de Morgan's law holds for all p, q</code></pre>
+      <p class="note">Inside single quotes, an apostrophe is written twice: <code class="i">'de Morgan''s'</code>.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s7">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>The loop result, the same check without a loop, the second de Morgan law, and one look-alike that is <em>not</em> a law.</p>
+      <div class="code"><pre><code>check("de Morgan holds in all 4 cases (loop)", ok)
+      [P, Q] = meshgrid([true false]);                  <span class="cm">% all 4 combinations at once</span>
+      check("same without a loop: ~(P &amp; Q) == ~P | ~Q", isequal(~(P &amp; Q), ~P | ~Q))
+      check("second law: ~(P | Q) == ~P &amp; ~Q", isequal(~(P | Q), ~P &amp; ~Q))
+      check("~(P &amp; Q) is NOT the same as ~P &amp; ~Q", ~isequal(~(P &amp; Q), ~P &amp; ~Q))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  de Morgan holds in all 4 cases (loop)
+      <span class="ok">PASS</span>  same without a loop: ~(P &amp; Q) == ~P | ~Q
+      <span class="ok">PASS</span>  second law: ~(P | Q) == ~P &amp; ~Q
+      <span class="ok">PASS</span>  ~(P &amp; Q) is NOT the same as ~P &amp; ~Q</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s8" data-title="Arrays &amp; plots">
+      <div class="step-head"><span class="num">Step 8</span><h2>Evaluate a function on an array and plot it</h2><span class="task">Task 8 · 1p</span></div>
+      <div class="math-box">\[f(x)=\cos x+2,\qquad x=[0,\ 0.1,\ \dots,\ 9.9,\ 10]\ \ (101\text{ points}),\qquad y=[f(0),\ f(0.1),\ \dots,\ f(10)]\]</div>
+      <p>MATLAB functions like <code class="i">cos</code> and <code class="i">exp</code> work on whole arrays, so one line computes all 101 values. For products, quotients and powers <em>between arrays</em>, use the element-wise operators <code class="i">.*</code> <code class="i">./</code> <code class="i">.^</code>. Plain <code class="i">*</code> means matrix multiplication and fails here.</p>
+      <div class="code"><pre><code>x = 0:0.1:10;            <span class="cm">% start:step:end</span>
+      y = cos(x) + 2;
+      plot(x, y)
+      grid on, xlabel('x'), ylabel('y'), title('f(x) = cos(x) + 2')</code></pre></div>
+      <div class="code"><pre><code>f2 = @(x) x.*exp(-x/2).*sin(x) + 1;     <span class="cm">% anonymous function, element-wise</span>
+      y2 = f2(x);
+      figure                                   <span class="cm">% a new plot window, keeps the first plot</span>
+      plot(x, y2)
+      grid on, xlabel('x'), ylabel('y'), title('f(x) = x e^{-x/2} sin(x) + 1')</code></pre></div>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s8">Done</label></div>
+      <ul><li>First plot: a cosine wave shifted up, between 1 and 3, starting at 3.</li><li>Second plot: starts at 1, rises to about 1.721 near x = 1.7, dips to about 0.536 near x = 4.4, then settles back towards 1 as e<sup>−x/2</sup> kills the oscillation.</li><li>Forgetting a dot gives <code class="i">Error using *  Incorrect dimensions for matrix multiplication</code>.</li></ul>
+      <div class="code"><pre><code>numel(x)
+      [min(y2) max(y2)]</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>ans = 101
+      ans = 1×2
+          0.5361    1.7205</code></pre>
+      <div class="selftest"><h3>Self-test</h3><p>Size of x, every y value, and the array version against a point-by-point loop.</p>
+      <div class="code"><pre><code>check("x has 101 points from 0 to 10", numel(x) == 101 &amp;&amp; x(1) == 0 &amp;&amp; near(x(end), 10))
+      check("y(k) = cos(x(k)) + 2 for every k", near(y, cos(x) + 2))
+      check("1 ≤ y ≤ 3", all(y &gt;= 1 &amp; y &lt;= 3))
+      check("array result equals f2 applied point by point", near(y2, arrayfun(f2, x)))
+      check("f2(π) = 1 because sin π = 0", near(f2(pi), 1))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  x has 101 points from 0 to 10
+      <span class="ok">PASS</span>  y(k) = cos(x(k)) + 2 for every k
+      <span class="ok">PASS</span>  1 ≤ y ≤ 3
+      <span class="ok">PASS</span>  array result equals f2 applied point by point
+      <span class="ok">PASS</span>  f2(π) = 1 because sin π = 0</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s9" data-title="Rotations">
+      <div class="step-head"><span class="num">Step 9</span><h2>Elementary matrix operations on rotation matrices</h2><span class="task">Task 9 · 2p</span></div>
+      <p>\(R_1\) turns the plane by +45° about the z axis, \(R_2\) by −45°. Turning there and back changes nothing, in either order, which is why all five statements are true.</p>
+      <div class="math-box">\[R_1R_2-I=0,\quad R_1R_2=R_2R_1,\quad R_1^T=R_1^{-1},\quad (R_1R_2)^T=R_2^TR_1^T,\quad \det R_1=\det R_2=\det(R_1R_2)=1\]</div>
+      <div class="code"><pre><code>R1 = [cos(pi/4) -sin(pi/4) 0; sin(pi/4) cos(pi/4) 0; 0 0 1];
+      R2 = [cos(-pi/4) -sin(-pi/4) 0; sin(-pi/4) cos(-pi/4) 0; 0 0 1];
+      I = eye(3);
+      R1*R2 - I</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>(a 3×3 result: either all zeros, or tiny numbers around 10^-16 shown with a common
+       factor such as "1.0e-16 ×". Which one you see depends on your computer.)</code></pre>
+      <p>That is the key point of this task. Decimals carry rounding errors of about 10⁻¹⁶, so <code class="i">R1*R2 - I == zeros(3)</code> can be false even though the maths is exact. Compare with a tolerance instead: "zero" means "smaller than 10⁻¹²".</p>
+      <div class="code"><pre><code>Z = zeros(3);
+      tol = 1e-12;
+      isZero = @(M) all(abs(M(:) - Z(:)) &lt; tol);   <span class="cm">% true if every entry is (almost) 0</span>
+
+      if isZero(R1*R2 - I),               disp('R1*R2 - I = 0              true'), else, disp('R1*R2 - I = 0              FALSE'), end
+      if isZero(R1*R2 - R2*R1),           disp('R1*R2 = R2*R1              true'), else, disp('R1*R2 = R2*R1              FALSE'), end
+      if isZero(R1' - inv(R1)),           disp('R1^T = R1^-1               true'), else, disp('R1^T = R1^-1               FALSE'), end
+      if isZero((R1*R2)' - R2'*R1'),      disp('(R1*R2)^T = R2^T*R1^T      true'), else, disp('(R1*R2)^T = R2^T*R1^T      FALSE'), end
+      d = [det(R1) det(R2) det(R1*R2)];
+      if all(abs(d - 1) &lt; tol),           disp('det = 1 for all three       true'), else, disp('det = 1 for all three       FALSE'), end</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>R1*R2 - I = 0              true
+      R1*R2 = R2*R1              true
+      R1^T = R1^-1               true
+      (R1*R2)^T = R2^T*R1^T      true
+      det = 1 for all three       true</code></pre>
+      <p class="note"><code class="i">R1'</code> is the transpose (for complex matrices it also conjugates; <code class="i">R1.'</code> only transposes). <code class="i">isZero</code> compares with <code class="i">zeros(3)</code> because the task tip asks for it; <code class="i">all(abs(M(:)) < tol)</code> alone would do the same.</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s9">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>All five statements, plus a reminder of why the tolerance is needed.</p>
+      <div class="code"><pre><code>check("R1·R2 − I = 0", near(R1*R2 - I, zeros(3)))
+      check("R1·R2 = R2·R1", near(R1*R2, R2*R1))
+      check("R1ᵀ = R1⁻¹", near(R1', inv(R1)))
+      check("(R1·R2)ᵀ = R2ᵀ·R1ᵀ", near((R1*R2)', R2'*R1'))
+      check("det R1 = det R2 = det(R1·R2) = 1", near([det(R1) det(R2) det(R1*R2)], [1 1 1]))
+      check("R2 undoes R1 for any point", near(R2*(R1*[3; -2; 5]), [3; -2; 5]))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  R1·R2 − I = 0
+      <span class="ok">PASS</span>  R1·R2 = R2·R1
+      <span class="ok">PASS</span>  R1ᵀ = R1⁻¹
+      <span class="ok">PASS</span>  (R1·R2)ᵀ = R2ᵀ·R1ᵀ
+      <span class="ok">PASS</span>  det R1 = det R2 = det(R1·R2) = 1
+      <span class="ok">PASS</span>  R2 undoes R1 for any point</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s10" data-title="for loop">
+      <div class="step-head"><span class="num">Step 10</span><h2>A difference equation with a for loop</h2><span class="task">Task 10 · 3p</span></div>
+      <div class="math-box">\[y(k+1)=\tfrac12\,y(k)+3,\qquad y(1)=1,\qquad k=1,\dots,20\]</div>
+      <p>Reserve the array first with <code class="i">zeros</code>, set the first value, then let the loop fill in each next value from the previous one. The loop runs to N − 1 because the last step creates y(N).</p>
+      <div class="code"><pre><code>N = 20;
+      y = zeros(1, N);
+      y(1) = 1;
+      for k = 1:N-1
+          y(k+1) = 0.5*y(k) + 3;
+      end
+      plot(1:N, y, 'o-'), grid on, xlabel('k'), ylabel('y(k)')
+      y(1:5)
+      y(N)</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>ans = 1×5
+          1.0000    3.5000    4.7500    5.3750    5.6875
+      ans = 6.0000          (format long shows 5.999990463256836)</code></pre>
+      <p>Where it is heading: the fixed point satisfies \(y^*=\tfrac12y^*+3\), so \(y^*=6\), and the gap halves every step:</p>
+      <div class="math-box">\[y(k)=6-5\cdot\left(\tfrac12\right)^{k-1}\]</div>
+      <p>The vector version is the same loop with a matrix: each column of Y is one state \(y(k)\).</p>
+      <div class="math-box">\[y(k+1)=A\,y(k)+B,\quad A=\begin{bmatrix}0&1\\\frac14&0\end{bmatrix},\ B=\begin{bmatrix}0\\1\end{bmatrix},\ y(1)=\begin{bmatrix}1\\1\end{bmatrix};\qquad y^*=(I-A)^{-1}B=\begin{bmatrix}4/3\\4/3\end{bmatrix}\]</div>
+      <div class="code"><pre><code>A = [0 1; 1/4 0];
+      B = [0; 1];
+      Y = zeros(2, N);          <span class="cm">% 2 rows (the two components), N columns (the steps)</span>
+      Y(:, 1) = [1; 1];
+      for k = 1:N-1
+          Y(:, k+1) = A*Y(:, k) + B;
+      end
+      plot(1:N, Y(1, :), 'o-', 1:N, Y(2, :), 's-'), grid on
+      xlabel('k'), legend('y_1(k)', 'y_2(k)')
+      Y(:, 1:6)</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>ans = 2×6
+          1.0000    1.0000    1.2500    1.2500    1.3125    1.3125
+          1.0000    1.2500    1.2500    1.3125    1.3125    1.3281</code></pre>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s10">Done</label></div>
+      <ul><li>First plot: rises fast from 1 and flattens out just below 6.</li><li>Second plot: both components climb in little steps (they take turns: y₁ copies y₂, y₂ uses y₁) and settle at 4/3 ≈ 1.3333. The eigenvalues of A are ±½, so the gap again shrinks by half per step.</li></ul>
+      <div class="selftest"><h3>Self-test</h3><p>The closed formula, the fixed points, and every step plugged back into its equation.</p>
+      <div class="code"><pre><code>check("y(k) = 6 − 5·(1/2)^(k−1) for every k", near(y, 6 - 5*0.5.^(0:N-1)))
+      check("every step satisfies y(k+1) = y(k)/2 + 3", near(y(2:end), 0.5*y(1:end-1) + 3))
+      check("y(20) is within 10⁻⁴ of the fixed point 6", abs(y(N) - 6) &lt; 1e-4)
+      check("vector case: Y(:,k+1) = A·Y(:,k) + B for every k", near(Y(:, 2:end), A*Y(:, 1:end-1) + B))
+      check("vector case: fixed point (I − A)⁻¹B = [4/3; 4/3]", near((eye(2) - A)\B, [4/3; 4/3]))
+      check("Y(:,20) is within 10⁻⁴ of [4/3; 4/3]", all(abs(Y(:, N) - 4/3) &lt; 1e-4))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  y(k) = 6 − 5·(1/2)^(k−1) for every k
+      <span class="ok">PASS</span>  every step satisfies y(k+1) = y(k)/2 + 3
+      <span class="ok">PASS</span>  y(20) is within 10⁻⁴ of the fixed point 6
+      <span class="ok">PASS</span>  vector case: Y(:,k+1) = A·Y(:,k) + B for every k
+      <span class="ok">PASS</span>  vector case: fixed point (I − A)⁻¹B = [4/3; 4/3]
+      <span class="ok">PASS</span>  Y(:,20) is within 10⁻⁴ of [4/3; 4/3]</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s11" data-title="while loop">
+      <div class="step-head"><span class="num">Step 11</span><h2>Draw until you get a 5</h2><span class="task">Task 11 · 2p</span></div>
+      <p>A <code class="i">while</code> loop repeats as long as its condition is true, so it fits "keep drawing until…". Start r at something that is not 5 so the loop runs at least once.</p>
+      <div class="code"><pre><code>count = 0;
+      r = 0;
+      while r ~= 5              <span class="cm">% ~= means "not equal"</span>
+          r = randi(5, 1);      <span class="cm">% one random integer from 1 to 5</span>
+          count = count + 1;
+      end
+      if count &lt;= 2
+          disp('it went fast')
+      else
+          disp('you had to wait')
+      end
+      fprintf('5 came after %d call(s)\n', count)</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>it went fast
+      5 came after 1 call(s)           (right after rng('default'): the very first draw is 5)
+
+      you had to wait
+      5 came after 7 call(s)           (another run: your numbers will vary)</code></pre>
+      <p>What to expect: each call gives 5 with probability \(p=\tfrac15\), so on average you wait \(1/p=5\) calls, and "it went fast" happens with probability \(\tfrac15+\tfrac45\cdot\tfrac15=\tfrac{9}{25}=36\%\).</p>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s11">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>The single run, then 10 000 runs compared with the probabilities above.</p>
+      <div class="code"><pre><code>check("the loop stopped on a 5", r == 5)
+      check("count is a whole number ≥ 1", count &gt;= 1 &amp;&amp; count == round(count))
+      trials = 10000;
+      counts = zeros(1, trials);
+      for t = 1:trials
+          c = 0; v = 0;
+          while v ~= 5
+              v = randi(5, 1);
+              c = c + 1;
+          end
+          counts(t) = c;
+      end
+      check("average number of calls ≈ 1/p = 5", abs(mean(counts) - 5) &lt; 0.25)
+      check("share of 'it went fast' ≈ 9/25 = 0.36", abs(mean(counts &lt;= 2) - 0.36) &lt; 0.03)</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  the loop stopped on a 5
+      <span class="ok">PASS</span>  count is a whole number ≥ 1
+      <span class="ok">PASS</span>  average number of calls ≈ 1/p = 5
+      <span class="ok">PASS</span>  share of 'it went fast' ≈ 9/25 = 0.36</code></pre>
+      </div>
+      </div>
+      </section>
+
+      <section class="lab-step" id="s12" data-title="Rank–nullity">
+      <div class="step-head"><span class="num">Step 12</span><h2>dim ker A + dim im A = n</h2><span class="task">Task 12 · 2p</span></div>
+      <p>For \(A\in\mathbb R^{m\times n}\): the image (column space) has dimension <code class="i">rank(A)</code>; the kernel (all x with Ax = 0) has a basis given by the columns of <code class="i">null(A)</code>, so its dimension is the number of those columns, <code class="i">size(null(A), 2)</code>.</p>
+      <div class="math-box">\[\dim\ker A+\dim\operatorname{im}A=n\qquad\text{(rank–nullity theorem)}\]</div>
+      <p>A random matrix from <code class="i">rand</code> has the largest possible rank, \(\min(m,n)\). So for \(n>m\) expect rank m and a kernel of dimension n − m; for \(n\le m\), rank n and a kernel of 0 (<code class="i">null</code> returns an empty n×0 matrix).</p>
+      <div class="code"><pre><code>sizes = [3 5; 7 4; 4 4; 2 7];       <span class="cm">% each row: m n  (n &gt; m, n &lt; m, n = m, n &gt; m)</span>
+      for s = 1:size(sizes, 1)
+          m = sizes(s, 1);  n = sizes(s, 2);
+          A = rand(m, n);
+          dimKer = size(null(A), 2);
+          dimIm  = rank(A);
+          fprintf('m = %d, n = %d:  dim ker = %d, dim im = %d, sum = %d\n', m, n, dimKer, dimIm, dimKer + dimIm)
+      end</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>m = 3, n = 5:  dim ker = 2, dim im = 3, sum = 5
+      m = 7, n = 4:  dim ker = 0, dim im = 4, sum = 4
+      m = 4, n = 4:  dim ker = 0, dim im = 4, sum = 4
+      m = 2, n = 7:  dim ker = 5, dim im = 2, sum = 7</code></pre>
+      <p>A more interesting case is a matrix that is <em>not</em> full rank. A product of a 4×2 and a 2×6 matrix has rank at most 2:</p>
+      <div class="code"><pre><code>A = rand(4, 2) * rand(2, 6);
+      fprintf('rank = %d, dim ker = %d, n = %d\n', rank(A), size(null(A), 2), size(A, 2))</code></pre></div>
+      <p class="out-label">Output:</p>
+      <pre class="output"><code>rank = 2, dim ker = 4, n = 6</code></pre>
+      <div class="checkpoint"><div class="checkpoint-label">Checkpoint<label class="tick"><input type="checkbox" data-step="s12">Done</label></div>
+      <div class="selftest"><h3>Self-test</h3><p>The theorem on 50 random sizes, the rank-deficient case, and the kernel plugged back into A·x = 0.</p>
+      <div class="code"><pre><code>ok = true;
+      for trial = 1:50
+          m = randi(8);  n = randi(8);
+          M = rand(m, n);
+          ok = ok &amp;&amp; (size(null(M), 2) + rank(M) == n);
+      end
+      check("dim ker + dim im = n for 50 random sizes", ok)
+      A = rand(4, 2) * rand(2, 6);
+      N0 = null(A);
+      check("rank-deficient 4×6: rank 2, kernel dimension 4", rank(A) == 2 &amp;&amp; size(N0, 2) == 4)
+      check("A·x = 0 for every kernel basis vector", norm(A*N0) &lt; 1e-12)
+      check("the kernel basis vectors are orthonormal", near(N0'*N0, eye(4)))</code></pre></div>
+      <p class="out-label">Expected:</p>
+      <pre class="selfout"><code><span class="ok">PASS</span>  dim ker + dim im = n for 50 random sizes
+      <span class="ok">PASS</span>  rank-deficient 4×6: rank 2, kernel dimension 4
+      <span class="ok">PASS</span>  A·x = 0 for every kernel basis vector
+      <span class="ok">PASS</span>  the kernel basis vectors are orthonormal</code></pre>
+      </div>
+      </div>
+      </section>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/lab.js"></script>
+</body>
+</html>

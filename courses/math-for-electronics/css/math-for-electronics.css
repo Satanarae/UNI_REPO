@@ -1,0 +1,12 @@
+/* =========================================================
+   Math for Electronics · course styles
+   Almost everything comes from assets/css; this file only
+   tunes the graphs and the formula sheet.
+   ========================================================= */
+
+.plot svg text { font-family: var(--mono); }
+.exercise-body .plot, .solution-body .plot { margin: 16px 0; }
+
+/* formula sheet: topic headings link back to their page */
+.section-title a { text-decoration: none; }
+.section-title a:hover { color: var(--accent); }

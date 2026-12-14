@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Derivatives · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="derivatives">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>02</span><span>Calculus</span><span>List 0 · Ex 4, 5, 7</span></div>
+        <h1>Derivatives</h1>
+        <p class="lede">The rate of change of a function. You use it to find slopes, maxima and minima, and it's the link to integration through the Fundamental Theorem.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">07</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Power rule</h3><div class="eq">\[\frac{d}{dx}x^n=nx^{n-1}\]</div><p>Constants vanish; derivatives are linear, so differentiate term by term.</p></div>
+          <div class="formula"><h3>Exp & log</h3><div class="eq">\[(e^x)'=e^x,\qquad(\ln x)'=\frac1x\]</div><p>\(e^x\) is its own derivative, which is why it shows up in every growth/decay model.</p></div>
+          <div class="formula"><h3>Product rule</h3><div class="eq">\[(uv)'=u'v+uv'\]</div><p>For a product of two functions of \(x\), e.g. \(4x\cdot e^x\).</p></div>
+          <div class="formula"><h3>Chain rule</h3><div class="eq">\[\big(f(g(x))\big)'=f'(g(x))\cdot g'(x)\]</div><p>Derivative of the outside (inside left alone) times derivative of the inside.</p></div>
+          <div class="formula"><h3>Fundamental Theorem (part 1)</h3><div class="eq">\[\frac{d}{dx}\int_a^x f(t)\,dt=f(x)\]</div><p>Differentiating an integral with variable upper limit just returns the integrand at \(x\).</p></div>
+          <div class="formula"><h3>Critical points</h3><div class="eq">\[f'(c)=0\ \text{ or undefined}\]</div><p>Candidates for local max/min: where the tangent is horizontal.</p></div>
+          <div class="formula wide"><h3>Second-derivative test</h3><div class="eq">\[f'(c)=0:\quad f''(c)\lt 0\Rightarrow\text{local max},\qquad f''(c)\gt 0\Rightarrow\text{local min}\]</div><p>Concave down (∩) at the top of a hill, concave up (∪) at the bottom of a valley. If \(f''(c)=0\) the test is inconclusive, so check the sign of \(f'\) on either side.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">03</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·4</span><h3>Differentiate</h3></div>
+          <div class="exercise-body"><ol type="a"><li>\(3x^4-2x^2+5x-1\)</li><li>\(4x\cdot e^x\)</li><li>\(\ln(x^2+1)\)</li><li>\(\displaystyle\int_0^x\sin(t^3+2)\,dt\)</li></ol></div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Power rule: \(12x^3-4x+5\)</div>
+            <div class="step"><strong>b)</strong> Product rule with \(u=4x,\ v=e^x\): \(4e^x+4xe^x=4e^x(1+x)\)</div>
+            <div class="step"><strong>c)</strong> Chain rule, outside \(\ln\), inside \(x^2+1\): \(\dfrac{1}{x^2+1}\cdot2x=\dfrac{2x}{x^2+1}\)</div>
+            <div class="step"><strong>d)</strong> Fundamental Theorem: \(f'(x)=\sin(x^3+2)\). You never need to compute the integral.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·5</span><h3>Critical points of a cubic</h3></div>
+          <div class="exercise-body">\(f(x)=x^3-3x^2-9x+5\). (a) Find \(f'\). (b) Critical points. (c) Classify them. (d) Sketch.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(f'(x)=3x^2-6x-9=3(x-3)(x+1)\)</div>
+            <div class="step"><strong>b)</strong> \(f'(x)=0\Rightarrow x=-1\) or \(x=3\)</div>
+            <div class="step"><strong>c)</strong> \(f''(x)=6x-6\). \(f''(-1)=-12\lt 0\Rightarrow\) <strong>local max</strong> at \((-1,\,10)\). \(f''(3)=12\gt 0\Rightarrow\) <strong>local min</strong> at \((3,\,-22)\).</div>
+            <div class="step"><strong>d)</strong> Positive leading coefficient: comes from \(-\infty\), rises to 10 at \(x=-1\), falls to −22 at \(x=3\), then rises to \(+\infty\). y-intercept 5.
+            <div class="plot" data-plot="cubic5"></div></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L0·7</span><h3>Maximum of \(xe^{-x}\)</h3></div>
+          <div class="exercise-body">\(f(x)=xe^{-x},\ x\ge0\). (a) \(f'\). (b) Where is the maximum? (c) Sketch. (d) \(\int_0^1xe^{-x}dx\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Product rule: \(f'(x)=e^{-x}-xe^{-x}=e^{-x}(1-x)\)</div>
+            <div class="step"><strong>b)</strong> \(e^{-x}\gt 0\) always, so \(f'=0\iff x=1\). \(f'\gt 0\) for \(x\lt 1\), \(f'\lt 0\) for \(x\gt 1\Rightarrow\) <span class="ans">max at \((1,\,1/e)\approx(1,\,0.368)\)</span></div>
+            <div class="step"><strong>c)</strong> Starts at 0, peaks at \(x=1\), decays back toward 0.
+            <div class="plot" data-plot="xex"></div></div>
+            <div class="step"><strong>d)</strong> By parts (see <a href="integrals.html">Integrals</a>): \(\int xe^{-x}dx=-(x+1)e^{-x}\), so \(\big[-(x+1)e^{-x}\big]_0^1=1-\tfrac{2}{e}\approx0.264\)</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>

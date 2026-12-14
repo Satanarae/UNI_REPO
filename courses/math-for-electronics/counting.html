@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Counting · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="counting">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>06</span><span>Probability</span><span>List 1 · Ex 6–12</span></div>
+        <h1>Counting</h1>
+        <p class="lede">Most probability questions on finite spaces are counting questions in disguise. Ask two things: <strong>does order matter?</strong> and <strong>is repetition allowed?</strong></p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">06</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Multiplication rule</h3><div class="eq">\[n_1\cdot n_2\cdots n_k\]</div><p>If a task is done in \(k\) stages with \(n_i\) choices at stage \(i\), multiply.</p></div>
+          <div class="formula"><h3>Ordered, with repetition</h3><div class="eq">\[n^k\]</div><p>\(k\) slots, each filled from \(n\) options (words, PINs, IDs).</p></div>
+          <div class="formula"><h3>Permutations (ordered, no repetition)</h3><div class="eq">\[P(n,k)=\frac{n!}{(n-k)!}=n(n-1)\cdots(n-k+1)\]</div><p>Arranging \(k\) of \(n\) distinct objects in order. \(P(n,n)=n!\).</p></div>
+          <div class="formula"><h3>Combinations (unordered, no repetition)</h3><div class="eq">\[\binom nk=\frac{n!}{k!\,(n-k)!}\]</div><p>Choosing a subset of size \(k\): teams, samples, hands of cards.</p></div>
+          <div class="formula"><h3>Choosing from groups</h3><div class="eq">\[\binom{n_1}{k_1}\binom{n_2}{k_2}\]</div><p>"Exactly \(k_1\) from group 1 and \(k_2\) from group 2": choose each part, then multiply.</p></div>
+          <div class="formula"><h3>Complement counting</h3><div class="eq">\[\#\{\text{at least one}\}=\#\{\text{all}\}-\#\{\text{none}\}\]</div><p>Much easier than adding up "exactly 1, exactly 2, …".</p></div>
+        </div>
+
+        <div class="note"><b>Decision table</b>
+          <div class="table-wrap"><table class="data" style="margin-top:8px"><tr><th></th><th>repetition</th><th>no repetition</th></tr><tr><th>order matters</th><td>\(n^k\)</td><td>\(P(n,k)\)</td></tr><tr><th>order doesn't</th><td>\(\binom{n+k-1}{k}\)</td><td>\(\binom nk\)</td></tr></table></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">07</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·6</span><h3>Drone checkpoints</h3></div>
+          <div class="exercise-body">8 checkpoints A–H; a flight visits 5 different ones in order. How many flight plans?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body"><div class="step">Ordered, no repetition: \(P(8,5)=8\cdot7\cdot6\cdot5\cdot4=\) <span class="ans">6720</span></div></div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·7</span><h3>Robot programs</h3></div>
+          <div class="exercise-body">7 possible actions; a program is a sequence of 5. (a) How many programs? (b) How many with no action repeated?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Repetition allowed: \(7^5=\) <span class="ans">16 807</span></div>
+            <div class="step"><strong>b)</strong> \(P(7,5)=7\cdot6\cdot5\cdot4\cdot3=\) <span class="ans">2520</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·8</span><h3>Words in a 50-letter alphabet</h3></div>
+          <div class="exercise-body">(a) 8-letter words? (b) 12-letter words with no repeated letters?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(50^8=39\,062\,500\,000\,000\approx3.91\times10^{13}\)</div>
+            <div class="step"><strong>b)</strong> \(P(50,12)=\dfrac{50!}{38!}=50\cdot49\cdots39\approx5.82\times10^{19}\)</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·9</span><h3>Protocols with a mandatory step</h3></div>
+          <div class="exercise-body">10 procedures; a protocol is an ordered sequence of 5 different procedures and must include \(P\). How many protocols: (a) in total, (b) with \(P\) first, (c) with \(P\) last, (d) with \(P\) in the middle?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Fix the position of \(P\), then fill the other 4 slots in order from the remaining 9: \(P(9,4)=9\cdot8\cdot7\cdot6=3024\).</div>
+            <div class="step"><strong>a)</strong> 5 positions for \(P\): \(5\cdot3024=\) <span class="ans">15 120</span></div>
+            <div class="step"><strong>b)</strong> 3024 &nbsp; <strong>c)</strong> 3024 &nbsp; <strong>d)</strong> positions 2, 3, 4: \(3\cdot3024=9072\)</div>
+            <div class="step">Check: \(3024+3024+9072=15\,120\) ✓</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·10</span><h3>Selecting components</h3></div>
+          <div class="exercise-body">12 components: 5 resistors, 4 capacitors, 3 sensors. (a) Choose 4 for testing. (b) Exactly 2 resistors and 2 capacitors.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\binom{12}{4}=\) <span class="ans">495</span></div>
+            <div class="step"><strong>b)</strong> \(\binom52\binom42=10\cdot6=\) <span class="ans">60</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·11</span><h3>Engineering teams</h3></div>
+          <div class="exercise-body">8 mechanical (M) and 6 electrical (E) engineers; team of 5. (a) Total teams. (b) Exactly 3 M. (c) At least 2 E. Then: team + leader assignments?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(\binom{14}{5}=\) <span class="ans">2002</span></div>
+            <div class="step"><strong>b)</strong> \(\binom83\binom62=56\cdot15=\) <span class="ans">840</span></div>
+            <div class="step"><strong>c)</strong> Complement of "0 or 1 E": \(2002-\binom85-\binom84\binom61=2002-56-420=\) <span class="ans">1526</span></div>
+            <div class="step"><strong>Leader:</strong> choose the team, then 1 of its 5 members: \(2002\cdot5=\) <span class="ans">10 010</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L1·12</span><h3>Device IDs</h3></div>
+          <div class="exercise-body">3 letters from {A,…,G} followed by 4 digits; repetition allowed. (a) Total. (b) No repeated letter. (c) All four digits different. (d) At least one zero.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(7^3\cdot10^4=\) <span class="ans">3 430 000</span></div>
+            <div class="step"><strong>b)</strong> \(7\cdot6\cdot5\cdot10^4=\) <span class="ans">2 100 000</span></div>
+            <div class="step"><strong>c)</strong> \(7^3\cdot(10\cdot9\cdot8\cdot7)=343\cdot5040=\) <span class="ans">1 728 720</span></div>
+            <div class="step"><strong>d)</strong> Complement (no zero among the digits): \(7^3(10^4-9^4)=343\cdot3439=\) <span class="ans">1 179 577</span></div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

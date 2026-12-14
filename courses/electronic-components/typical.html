@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Typical in work · Electronic Components · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="css/workbook.css">
+</head>
+<body data-root="../../" data-course="electronic-components" data-page="typical">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="intro">
+        <div><div class="eyebrow"><span>★</span><span>At the bench</span></div><h1>Typical in <em>work</em></h1>
+        <p class="lede">The things you actually reach for at the bench: pick a divider ratio from real E24 parts, check the load, and keep the rules of thumb from every exercise on one page.</p></div>
+        <div class="key"><h4>The one-line habits</h4>
+        <div class="eq">divider current ≥ 10 × load current</div>
+        <div class="eq">R<sub>out</sub> of a divider = R1 ∥ R2</div>
+        <div class="eq">use parts at ≤ 50 % of their power rating</div>
+        <div class="eq">kΩ × mA = V &nbsp;·&nbsp; kΩ × µF = ms</div></div>
+      </header>
+
+      <div class="tools">
+        <div class="tool">
+          <h3>Divider finder</h3>
+          <p class="sub">Type input and wanted output (or pick a preset). It searches every E24 pair and ranks them by error.</p>
+          <div class="inp">
+            <label>V<sub>in</sub> (V)<input id="dVin" type="number" step="any" value="10"></label>
+            <label>V<sub>out</sub> wanted (V)<input id="dVout" type="number" step="any" value="1"></label>
+            <label>Total R range<select id="dRng"><option value="1e3,1e4">1–10 kΩ</option><option value="1e4,1e5" selected>10–100 kΩ</option><option value="1e5,1e6">100 kΩ–1 MΩ</option><option value="1e2,1e3">100 Ω–1 kΩ</option></select></label>
+            <label>Load R<sub>L</sub> (kΩ, 0 = none)<input id="dRL" type="number" step="any" value="0"></label>
+            <label>Series<select id="dSer"><option value="24">E24</option><option value="12">E12</option></select></label>
+          </div>
+          <div class="chips presets" id="dPre"></div>
+        </div>
+        <div class="tool">
+          <div class="sch" id="dSch"></div>
+          <div class="table-wrap"><table class="finder-table" id="dTab"></table></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Rules of thumb, by topic</h2>
+      <div class="rule-grid" id="rules"></div>
+
+      <h2 class="section-title">E24 series <span class="count">copper = also in E12</span></h2>
+      <div class="e24" id="e24"></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="js/lib.js"></script>
+<script src="js/schematics.js"></script>
+<script src="js/typical.js"></script>
+</body>
+</html>

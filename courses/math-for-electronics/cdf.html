@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cumulative distribution functions · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="cdf">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>11</span><span>Random variables</span><span>List 2 · Ex 14–17</span></div>
+        <h1>Cumulative distribution <em>functions</em></h1>
+        <p class="lede">\(F_X(x)=P(X\le x)\) works for every kind of random variable (discrete, continuous or mixed) and turns interval probabilities into a single subtraction.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">06</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Definition</h3><div class="eq">\[F_X(x)=P(X\le x)\]</div><p>Non-decreasing, right-continuous, from 0 at \(-\infty\) to 1 at \(+\infty\).</p></div>
+          <div class="formula"><h3>Interval probability</h3><div class="eq">\[P(a\lt X\le b)=F_X(b)-F_X(a)\]</div><p>The single most-used CDF identity. Note the endpoints: open at \(a\), closed at \(b\).</p></div>
+          <div class="formula"><h3>Jumps are point masses</h3><div class="eq">\[P(X=a)=F_X(a)-F_X(a^-)\]</div><p>\(F_X(a^-)\) is the limit from the left. Where \(F\) is continuous, \(P(X=a)=0\).</p></div>
+          <div class="formula"><h3>Strict inequality</h3><div class="eq">\[P(X\lt a)=F_X(a^-),\qquad P(X\gt a)=1-F_X(a)\]</div><p>Matters only where \(F\) jumps.</p></div>
+          <div class="formula"><h3>Discrete → CDF</h3><div class="eq">\[F_X(x)=\sum_{k\le x}p_X(k)\]</div><p>A staircase: flat between values, jumping by \(p_X(k)\) at each \(k\).</p></div>
+          <div class="formula"><h3>Continuous ↔ CDF</h3><div class="eq">\[F_X(x)=\int_{-\infty}^{x}f_X(t)\,dt,\qquad f_X=F_X'\]</div><p>Quantile: solve \(F_X(a)=q\) for \(a\).</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">04</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·14</span><h3>Staircase CDF</h3></div>
+          <div class="exercise-body">PMF: \(p(0)=0.2,\ p(1)=0.3,\ p(2)=0.4,\ p(3)=0.1\). Find \(F_X\), sketch it, and compute \(P(X\le2)\), \(P(1\lt X\le3)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\[F_X(x)=\begin{cases}0,&x\lt 0\\0.2,&0\le x\lt 1\\0.5,&1\le x\lt 2\\0.9,&2\le x\lt 3\\1,&x\ge3\end{cases}\]</div>
+            <div class="plot" data-plot="cdf14"></div>
+            <div class="step">\(P(X\le2)=F(2)=\) <span class="ans">0.9</span>; \(P(1\lt X\le3)=F(3)-F(1)=1-0.5=\) <span class="ans">0.5</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·15</span><h3>Mixed CDF (one jump)</h3></div>
+          <div class="exercise-body">\(F_X(x)=0\ (x\lt 0),\ \tfrac x4\ (0\le x\lt 2),\ \tfrac12\ (2\le x\lt 3),\ 1\ (x\ge3)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="plot" data-plot="cdf15"></div>
+            <div class="step"><strong>b)</strong> \(P(X\le1)=\tfrac14,\ P(X\le2)=\tfrac12,\ P(X\le3)=1\)</div>
+            <div class="step"><strong>c)</strong> \(F(2^-)=\tfrac24=\tfrac12=F(2)\), so there is no jump: <span class="ans">\(P(X=2)=0\)</span>. (The jump is at \(x=3\): \(P(X=3)=\tfrac12\).)</div>
+            <div class="step"><strong>d)</strong> \(F(3)-F(1)=1-\tfrac14=\) <span class="ans">3/4</span></div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·16</span><h3>From a uniform PDF to its CDF</h3></div>
+          <div class="exercise-body">\(f_X(x)=\tfrac14\) on \([0,4]\). Find \(F_X\), sketch it, \(P(1\lt X\le3)\), and \(a\) with \(P(X\le a)=0.75\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\[F_X(x)=\begin{cases}0,&x\lt 0\\ x/4,&0\le x\le4\\1,&x\gt 4\end{cases}\]</div>
+            <div class="plot" data-plot="cdf16"></div>
+            <div class="step"><strong>c)</strong> \(F(3)-F(1)=\tfrac34-\tfrac14=\) <span class="ans">1/2</span></div>
+            <div class="step"><strong>d)</strong> \(\tfrac a4=0.75\Rightarrow\) <span class="ans">\(a=3\)</span> (the 75th percentile).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L2·17</span><h3>Response time (jump at 2)</h3></div>
+          <div class="exercise-body">\(F_X(x)=0\ (x\lt 0),\ \tfrac x4\ (0\le x\lt 2),\ \tfrac34\ (2\le x\lt 4),\ 1\ (x\ge4)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="plot" data-plot="cdf17"></div>
+            <div class="step"><strong>b)</strong> \(P(X\le1)=\tfrac14\). \(P(X\lt 2)=F(2^-)=\tfrac12\). \(P(X=2)=\tfrac34-\tfrac12=\) <span class="ans">1/4</span></div>
+            <div class="step"><strong>c)</strong> \(F(3)-F(1)=\tfrac34-\tfrac14=\) <span class="ans">1/2</span></div>
+            <div class="step"><strong>d)</strong> \(P(X\gt 2)=1-F(2)=\) <span class="ans">1/4</span> (another jump of \(\tfrac14\) sits at \(x=4\)).</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/plots.js"></script>
+</body>
+</html>
