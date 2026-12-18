@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Central limit theorem · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="clt">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>21</span><span>Limit theorems</span><span>List 5 · Ex 11–18</span></div>
+        <h1>Central limit <em>theorem</em></h1>
+        <p class="lede">The law of large numbers says where the average goes; the central limit theorem says how it is spread around that point. Whatever the distribution of one measurement, a sum or average of many is approximately normal.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">08</span></h2>
+        <div class="formula-grid">
+          <div class="formula wide"><h3>Central limit theorem</h3><div class="eq">\[X_i\ \text{i.i.d.},\ E[X_i]=\mu,\ 0&lt;\sigma^2&lt;\infty:\qquad Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\overline X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1)\]</div><p>Convergence in distribution: \(P(Z_n\le z)\to\Phi(z)\) for every \(z\).</p></div>
+          <div class="formula"><h3>Approximate distribution of a sum</h3><div class="eq">\[S_n\approx N(n\mu,\ n\sigma^2)\]</div><p>\(P(S_n\le s)\approx\Phi\Big(\dfrac{s-n\mu}{\sigma\sqrt n}\Big)\).</p></div>
+          <div class="formula"><h3>Approximate distribution of an average</h3><div class="eq">\[\overline X_n\approx N\Big(\mu,\ \frac{\sigma^2}n\Big)\]</div><p>\(P(|\overline X_n-\mu|&lt;\varepsilon)\approx2\Phi\Big(\dfrac{\varepsilon\sqrt n}{\sigma}\Big)-1\).</p></div>
+          <div class="formula"><h3>Sample size for a confidence level</h3><div class="eq">\[P(|\overline X_n-\mu|&lt;\varepsilon)\ge1-\alpha\iff n\ge\Big(\frac{z_{1-\alpha/2}\,\sigma}{\varepsilon}\Big)^2\]</div><p>Round up. Much smaller than the Chebyshev answer \(\tfrac{\sigma^2}{\alpha\varepsilon^2}\).</p></div>
+          <div class="formula"><h3>z-values to know</h3><div class="eq">\[P(|Z|&lt;1.645)=0.90,\quad P(|Z|&lt;1.96)=0.95,\quad P(|Z|&lt;2.576)=0.99\]</div><p>Also \(\Phi(1)=0.8413\), \(\Phi(1.25)=0.8944\), \(\Phi(2)=0.9772\), \(\Phi(-z)=1-\Phi(z)\).</p></div>
+          <div class="formula"><h3>Rescaled form</h3><div class="eq">\[\sqrt n\,(\overline X_n-\mu)\xrightarrow{d}N(0,\sigma^2)\]</div><p>Same theorem, multiplied by \(\sigma\): if \(Z_n\to N(0,1)\) then \(\sigma Z_n\to N(0,\sigma^2)\).</p></div>
+          <div class="formula wide"><h3>De Moivre–Laplace (binomial → normal)</h3><div class="eq">\[S_n\sim\text{Bin}(n,p):\quad \frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1),\qquad P(a\le S_n\le b)\approx\Phi\Big(\tfrac{b+0.5-np}{\sqrt{np(1-p)}}\Big)-\Phi\Big(\tfrac{a-0.5-np}{\sqrt{np(1-p)}}\Big)\]</div><p>The \(\pm0.5\) is the continuity correction. Rule of thumb: good when \(np\ge5\) and \(n(1-p)\ge5\).</p></div>
+          <div class="formula wide"><h3>Chebyshev or CLT?</h3><div class="eq">\[\text{Chebyshev: guaranteed bound, any }n\qquad\text{CLT: approximate value, large }n\]</div><p>For \(\pm2\sigma\): Chebyshev guarantees at least 75 %, the CLT says about 95 %. Use the method the exercise names.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">08</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·11</span><h3>Total weight above 5050 g</h3></div>
+          <div class="exercise-body">\(E[X]=50\) g, \(\operatorname{Var}(X)=16\) g², 100 independent components. (a) \(E[S_{100}]\), \(\operatorname{Var}(S_{100})\). (b) \(P(S_{100}&gt;5050)\). (c) \(P(4950&lt;S_{100}&lt;5050)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[S]=\) <span class="ans">5000 g</span>, \(\operatorname{Var}(S)=100\cdot16=\) <span class="ans">1600 g²</span>, \(\sigma_S=40\) g.</div>
+            <div class="step"><strong>b)</strong> \(z=\tfrac{5050-5000}{40}=1.25\): \(P(S&gt;5050)\approx1-\Phi(1.25)=1-0.8944=\) <span class="ans">0.1056</span>.</div>
+            <div class="step"><strong>c)</strong> \(z=\pm1.25\): \(2\Phi(1.25)-1\approx\) <span class="ans">0.7887</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·12</span><h3>Average error of 36 measurements</h3></div>
+          <div class="exercise-body">\(E[X_i]=0\), \(\operatorname{Var}(X_i)=9\), \(n=36\). Approximate \(P(|\overline X_{36}|&lt;1)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(\sigma_{\overline X}=\tfrac{3}{\sqrt{36}}=0.5\). \(P(|\overline X|&lt;1)=P(|Z|&lt;2)\approx2\Phi(2)-1=\) <span class="ans">0.9545</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·13</span><h3>Sample size for average lifetime</h3></div>
+          <div class="exercise-body">\(E[X]=1000\) h, \(\operatorname{Var}(X)=40\,000\) h². Find \(n\) with \(P(|\overline X_n-1000|&lt;10)\ge0.95\), via (a)–(d).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[\overline X_n]=1000\), \(\operatorname{Var}(\overline X_n)=\tfrac{40\,000}{n}\), so \(\sigma_{\overline X}=\tfrac{200}{\sqrt n}\).</div>
+            <div class="step"><strong>b)</strong> \(\overline X_n\approx N\big(1000,\ \tfrac{40\,000}n\big)\).</div>
+            <div class="step"><strong>c)</strong> \(P(|\overline X_n-1000|&lt;10)\approx P\big(|Z|&lt;\tfrac{10\sqrt n}{200}\big)=P\big(|Z|&lt;\tfrac{\sqrt n}{20}\big)\).</div>
+            <div class="step"><strong>d)</strong> Need \(\tfrac{\sqrt n}{20}\ge1.96\Rightarrow\sqrt n\ge39.2\Rightarrow n\ge1536.64\), so <span class="ans">\(n=1537\)</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·14</span><h3>Production over 20 hours</h3></div>
+          <div class="exercise-body">\(E[X]=200\), \(\operatorname{Var}(X)=100\) per hour, independent hours. Approximate \(P(3950&lt;S_{20}&lt;4050)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(E[S_{20}]=4000\), \(\operatorname{Var}(S_{20})=2000\), \(\sigma=\sqrt{2000}\approx44.72\).</div>
+            <div class="step">\(z=\tfrac{50}{44.72}\approx1.118\): \(P\approx2\Phi(1.118)-1\approx\) <span class="ans">0.736</span>.</div>
+            <div class="note"><b>Optional</b>Production is a whole number, so a continuity correction (\(\pm0.5\)) is possible. It changes the answer only in the third decimal.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·15</span><h3>Average of 100 noisy readings</h3></div>
+          <div class="exercise-body">\(\operatorname{Var}(\varepsilon_i)=25\), \(n=100\). Approximate \(P(|\overline X_n-\mu|&lt;1)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(\sigma_{\overline X}=\tfrac{5}{\sqrt{100}}=0.5\). \(P(|Z|&lt;2)\approx\) <span class="ans">0.9545</span>.</div>
+            <div class="step">Compare with Chebyshev for the same question: only \(\ge1-\tfrac{0.25}{1}=0.75\) is guaranteed.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·16</span><h3>Hours needed for 99 % accuracy</h3></div>
+          <div class="exercise-body">\(E[X]=500\), \(\operatorname{Var}(X)=900\). Find \(n\) with \(P(|\overline X_n-500|&lt;2)\ge0.99\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">\(\sigma=30\). Need \(\tfrac{2\sqrt n}{30}\ge2.576\Rightarrow\sqrt n\ge38.64\Rightarrow n\ge1493.05\), so <span class="ans">\(n=1494\)</span> hours.</div>
+            <div class="step">With the more precise \(z=2.5758\) the bound is \(1492.9\), i.e. \(n=1493\). Either is accepted; state which \(z\) you used.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·17</span><h3>Proof: √n(X̄ₙ − μ) → N(0, σ²)</h3></div>
+          <div class="exercise-body">i.i.d. \(X_i\) with mean \(\mu\) and variance \(0&lt;\sigma^2&lt;\infty\). Prove \(\sqrt n(\overline X_n-\mu)\xrightarrow{d}N(0,\sigma^2)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">By the CLT, \(Z_n=\dfrac{\overline X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}Z\sim N(0,1)\), i.e. \(P(Z_n\le z)\to\Phi(z)\) for all \(z\).</div>
+            <div class="step">Note \(\sqrt n(\overline X_n-\mu)=\sigma Z_n\). For any \(x\): \(P(\sigma Z_n\le x)=P\big(Z_n\le\tfrac x\sigma\big)\to\Phi\big(\tfrac x\sigma\big)\), using \(\sigma&gt;0\).</div>
+            <div class="step">\(\Phi(x/\sigma)\) is the CDF of \(\sigma Z\sim N(0,\sigma^2)\). Hence \(\sqrt n(\overline X_n-\mu)\xrightarrow{d}N(0,\sigma^2)\). ∎</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·18</span><h3>De Moivre–Laplace theorem</h3></div>
+          <div class="exercise-body">\(X_i\sim\text{Bern}(p)\) i.i.d., \(S_n=\sum X_i\sim\text{Bin}(n,p)\). Show \(\dfrac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1)\) in steps (a)–(e).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X_i]=p\), \(\operatorname{Var}(X_i)=E[X_i^2]-p^2=p-p^2=p(1-p)\).</div>
+            <div class="step"><strong>b)</strong> \(E[S_n]=np\), \(\operatorname{Var}(S_n)=np(1-p)\) (independent terms).</div>
+            <div class="step"><strong>c)</strong> The \(X_i\) are i.i.d. with \(\mu=p\) and \(0&lt;\sigma^2=p(1-p)&lt;\infty\) (because \(0&lt;p&lt;1\)). The CLT gives \(\dfrac{S_n-n\mu}{\sigma\sqrt n}\xrightarrow{d}N(0,1)\).</div>
+            <div class="step"><strong>d)</strong> Substitute: \(\sigma\sqrt n=\sqrt{p(1-p)}\sqrt n=\sqrt{np(1-p)}\), so \(\dfrac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1)\). ∎</div>
+            <div class="step"><strong>e)</strong> For large \(n\), \(S_n\approx N(np,\,np(1-p))\): \(P(a\le S_n\le b)\approx\Phi\big(\tfrac{b+0.5-np}{\sqrt{np(1-p)}}\big)-\Phi\big(\tfrac{a-0.5-np}{\sqrt{np(1-p)}}\big)\). Example: \(n=100\), \(p=0.5\): \(P(S_n\le55)\approx\Phi(1.1)=0.8643\) against the exact 0.8644.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

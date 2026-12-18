@@ -89,9 +89,9 @@ window.UNI_HUB = {
       "path": "courses/math-for-electronics/",
       "title": "Math for Electronics",
       "short": "Math for Electronics",
-      "kicker": "Lists 0–4",
-      "desc": "A calculus refresher, then probability: counting, conditional probability, random variables, expectation, the named distributions, joint distributions and covariance.",
-      "footer": "Built from Math for Electronics, Lists 0–4. Try each exercise first, then open the solution.",
+      "kicker": "Lists 0–5",
+      "desc": "A calculus refresher, then probability: counting, conditional probability, random variables, expectation, the named distributions, joint distributions, covariance and the limit theorems.",
+      "footer": "Built from Math for Electronics, Lists 0–5. Try each exercise first, then open the solution.",
       "groups": [
         {
           "label": "",
@@ -200,6 +200,19 @@ window.UNI_HUB = {
             {
               "id": "covariance",
               "title": "Covariance & correlation"
+            }
+          ]
+        },
+        {
+          "label": "Limit theorems",
+          "pages": [
+            {
+              "id": "large-numbers",
+              "title": "Law of large numbers"
+            },
+            {
+              "id": "clt",
+              "title": "Central limit theorem"
             }
           ]
         },
@@ -364,6 +377,70 @@ window.UNI_HUB = {
             {
               "id": "mock-test",
               "title": "Mock test"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electronics-2",
+      "path": "courses/electronics-2/",
+      "title": "Electronics 2",
+      "short": "Electronics 2",
+      "kicker": "Syllabus 1–5",
+      "desc": "Formula pages from the syllabus: Laplace (operator) analysis, Fourier series, periodic excitation, two-ports and logic circuits, with complex numbers, graphs and interactive tools.",
+      "footer": "Built from the Electronics 2 syllabus. Formulas use the sign and current conventions stated on each page.",
+      "groups": [
+        {
+          "label": "",
+          "pages": [
+            {
+              "id": "index",
+              "title": "Overview"
+            }
+          ]
+        },
+        {
+          "label": "Toolbox",
+          "pages": [
+            {
+              "id": "complex-numbers",
+              "title": "Complex numbers & phasors"
+            }
+          ]
+        },
+        {
+          "label": "Syllabus",
+          "pages": [
+            {
+              "id": "laplace",
+              "title": "Laplace transform"
+            },
+            {
+              "id": "fourier",
+              "title": "Fourier series"
+            },
+            {
+              "id": "periodic-excitation",
+              "title": "Periodic excitation"
+            },
+            {
+              "id": "two-ports",
+              "title": "Two-ports"
+            },
+            {
+              "id": "logic",
+              "title": "Logic circuits"
+            }
+          ]
+        },
+        {
+          "label": "Reference",
+          "pages": [
+            {
+              "id": "formula-sheet",
+              "title": "Formula sheet",
+              "num": "∑"
             }
           ]
         }

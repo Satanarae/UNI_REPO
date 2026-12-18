@@ -211,6 +211,30 @@
           <div class="formula"><h3>Linear transformations</h3><div class="eq">\[\rho_{aX+b,\;cY+d}=\operatorname{sign}(ac)\,\rho_{X,Y}\]</div><p>Shifts don't matter; scaling only can flip the sign.</p></div>
           <div class="formula wide"><h3>Independence vs zero covariance</h3><div class="eq">\[X\perp Y\ \Longrightarrow\ \operatorname{Cov}(X,Y)=0,\qquad\text{but}\qquad\operatorname{Cov}(X,Y)=0\ \not\Longrightarrow\ X\perp Y\]</div><p>Covariance only detects <em>linear</em> dependence. Exercise 12 is a case with zero covariance where \(X\) and \(Y\) are still dependent.</p></div>
         </div>
+
+      <h2 class="section-title"><a href="large-numbers.html">Law of large numbers</a> <span class="count">List 5 · Ex 1–10</span></h2>
+      <div class="formula-grid">
+          <div class="formula"><h3>Sum of n independent copies</h3><div class="eq">\[S_n=\sum_{i=1}^nX_i:\quad E[S_n]=n\mu,\quad \operatorname{Var}(S_n)=n\sigma^2\]</div><p>Means always add. Variances add when the \(X_i\) are independent (pairwise uncorrelated is enough). Standard deviation grows only like \(\sqrt n\).</p></div>
+          <div class="formula"><h3>Sample mean</h3><div class="eq">\[\overline X_n=\frac1n\sum_{i=1}^nX_i:\quad E[\overline X_n]=\mu,\quad \operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}\]</div><p>Dividing by \(n\) divides the variance by \(n^2\). The average is \(\sqrt n\) times less spread out than one measurement.</p></div>
+          <div class="formula"><h3>Chebyshev for the sample mean</h3><div class="eq">\[P\big(|\overline X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\]</div><p>For “less than \(\varepsilon\)” use the complement: \(P(|\overline X_n-\mu|&lt;\varepsilon)\ge1-\frac{\sigma^2}{n\varepsilon^2}\).</p></div>
+          <div class="formula"><h3>Sufficient sample size</h3><div class="eq">\[\frac{\sigma^2}{n\varepsilon^2}\le\delta\iff n\ge\frac{\sigma^2}{\delta\,\varepsilon^2}\]</div><p>Round up. Halving the tolerance \(\varepsilon\) needs four times as many samples.</p></div>
+          <div class="formula"><h3>Proportions (Bernoulli average)</h3><div class="eq">\[\hat p_n=\frac1n\sum X_i,\ X_i\sim\text{Bern}(p):\quad E=p,\quad \operatorname{Var}=\frac{p(1-p)}n\]</div><p>If \(p\) is unknown, use the worst case \(p(1-p)\le\tfrac14\).</p></div>
+          <div class="formula"><h3>Convergence in probability</h3><div class="eq">\[Y_n\xrightarrow{P}c\iff \lim_{n\to\infty}P(|Y_n-c|\ge\varepsilon)=0\ \ \text{for every }\varepsilon&gt;0\]</div><p>Standard proof: show \(E[Y_n]=c\) and \(\operatorname{Var}(Y_n)\to0\), then apply Chebyshev.</p></div>
+          <div class="formula wide"><h3>Weak law of large numbers</h3><div class="eq">\[X_1,X_2,\ldots\ \text{independent},\ E[X_i]=\mu,\ \operatorname{Var}(X_i)\le C\ \Longrightarrow\ \overline X_n\xrightarrow{P}\mu\]</div><p>Proof in one line: \(P(|\overline X_n-\mu|\ge\varepsilon)\le\frac{C}{n\varepsilon^2}\to0\). This is why averaging, quality sampling and Monte Carlo estimates work.</p></div>
+          <div class="formula wide"><h3>Monte Carlo estimate of a probability or area</h3><div class="eq">\[X_i=\mathbb 1\{\text{event }i\},\qquad \hat A_n=\frac1n\sum X_i\xrightarrow{P}P(\text{event})=\frac{\text{area}(A)}{\text{area}(S)}\]</div><p>Each indicator is Bernoulli, so the proportion of hits converges to the probability, which here is an area ratio.</p></div>
+        </div>
+
+      <h2 class="section-title"><a href="clt.html">Central limit theorem</a> <span class="count">List 5 · Ex 11–18</span></h2>
+      <div class="formula-grid">
+          <div class="formula wide"><h3>Central limit theorem</h3><div class="eq">\[X_i\ \text{i.i.d.},\ E[X_i]=\mu,\ 0&lt;\sigma^2&lt;\infty:\qquad Z_n=\frac{S_n-n\mu}{\sigma\sqrt n}=\frac{\overline X_n-\mu}{\sigma/\sqrt n}\xrightarrow{d}N(0,1)\]</div><p>Convergence in distribution: \(P(Z_n\le z)\to\Phi(z)\) for every \(z\).</p></div>
+          <div class="formula"><h3>Approximate distribution of a sum</h3><div class="eq">\[S_n\approx N(n\mu,\ n\sigma^2)\]</div><p>\(P(S_n\le s)\approx\Phi\Big(\dfrac{s-n\mu}{\sigma\sqrt n}\Big)\).</p></div>
+          <div class="formula"><h3>Approximate distribution of an average</h3><div class="eq">\[\overline X_n\approx N\Big(\mu,\ \frac{\sigma^2}n\Big)\]</div><p>\(P(|\overline X_n-\mu|&lt;\varepsilon)\approx2\Phi\Big(\dfrac{\varepsilon\sqrt n}{\sigma}\Big)-1\).</p></div>
+          <div class="formula"><h3>Sample size for a confidence level</h3><div class="eq">\[P(|\overline X_n-\mu|&lt;\varepsilon)\ge1-\alpha\iff n\ge\Big(\frac{z_{1-\alpha/2}\,\sigma}{\varepsilon}\Big)^2\]</div><p>Round up. Much smaller than the Chebyshev answer \(\tfrac{\sigma^2}{\alpha\varepsilon^2}\).</p></div>
+          <div class="formula"><h3>z-values to know</h3><div class="eq">\[P(|Z|&lt;1.645)=0.90,\quad P(|Z|&lt;1.96)=0.95,\quad P(|Z|&lt;2.576)=0.99\]</div><p>Also \(\Phi(1)=0.8413\), \(\Phi(1.25)=0.8944\), \(\Phi(2)=0.9772\), \(\Phi(-z)=1-\Phi(z)\).</p></div>
+          <div class="formula"><h3>Rescaled form</h3><div class="eq">\[\sqrt n\,(\overline X_n-\mu)\xrightarrow{d}N(0,\sigma^2)\]</div><p>Same theorem, multiplied by \(\sigma\): if \(Z_n\to N(0,1)\) then \(\sigma Z_n\to N(0,\sigma^2)\).</p></div>
+          <div class="formula wide"><h3>De Moivre–Laplace (binomial → normal)</h3><div class="eq">\[S_n\sim\text{Bin}(n,p):\quad \frac{S_n-np}{\sqrt{np(1-p)}}\xrightarrow{d}N(0,1),\qquad P(a\le S_n\le b)\approx\Phi\Big(\tfrac{b+0.5-np}{\sqrt{np(1-p)}}\Big)-\Phi\Big(\tfrac{a-0.5-np}{\sqrt{np(1-p)}}\Big)\]</div><p>The \(\pm0.5\) is the continuity correction. Rule of thumb: good when \(np\ge5\) and \(n(1-p)\ge5\).</p></div>
+          <div class="formula wide"><h3>Chebyshev or CLT?</h3><div class="eq">\[\text{Chebyshev: guaranteed bound, any }n\qquad\text{CLT: approximate value, large }n\]</div><p>For \(\pm2\sigma\): Chebyshev guarantees at least 75 %, the CLT says about 95 %. Use the method the exercise names.</p></div>
+        </div>
     </article>
   </main>
 </div>

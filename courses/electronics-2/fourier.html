@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fourier series · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="fourier">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>03</span><span>Syllabus 2</span><span>Szereg Fouriera</span></div>
+        <h1>Fourier <em>series</em></h1>
+        <p class="lede">Any practical periodic waveform is a DC level plus sines and cosines at whole multiples of its fundamental frequency. Find the coefficients once, and each harmonic can be handled separately.</p>
+      </header>
+
+      <h2 class="section-title">Trigonometric form <span class="count">T = period, ω₀ = 2π/T</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>The series</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^{\infty}\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big),\qquad \omega_0=\frac{2\pi}{T}=2\pi f_0\]</div><p>Here \(a_0\) is the mean value. Some books write \(\tfrac{a_0}{2}\) with \(a_0=\tfrac2T\int f\,dt\); it is the same number in the end. Check which convention your lecturer uses.</p></div>
+        <div class="formula"><h3>Mean (DC) value</h3><div class="eq">\[a_0=\frac1T\int_{0}^{T}f(t)\,dt\]</div><p>Any interval of length \(T\) works, e.g. \(-\tfrac T2\ldots\tfrac T2\).</p></div>
+        <div class="formula"><h3>Cosine and sine coefficients</h3><div class="eq">\[a_n=\frac2T\int_{0}^{T}f(t)\cos n\omega_0t\,dt\]\[b_n=\frac2T\int_{0}^{T}f(t)\sin n\omega_0t\,dt\]</div><p>Often easier with \(x=\omega_0t\): \(a_n=\tfrac1\pi\int_0^{2\pi}f\cos nx\,dx\).</p></div>
+        <div class="formula"><h3>Amplitude–phase form</h3><div class="eq">\[f(t)=A_0+\sum_{n=1}^\infty A_n\sin(n\omega_0t+\varphi_n)\]\[A_n=\sqrt{a_n^2+b_n^2},\quad \varphi_n=\operatorname{atan2}(a_n,\,b_n)\]</div><p>\(A_n\) is the amplitude spectrum. In cosine form: \(A_n\cos(n\omega_0t-\theta_n)\) with \(\theta_n=\operatorname{atan2}(b_n,a_n)\).</p></div>
+        <div class="formula"><h3>Complex (exponential) form</h3><div class="eq">\[f(t)=\sum_{n=-\infty}^{\infty}\underline{c}_n\,e^{jn\omega_0t},\qquad \underline{c}_n=\frac1T\int_0^Tf(t)\,e^{-jn\omega_0t}dt\]</div><p>\(\underline{c}_0=a_0\), \(\underline{c}_n=\tfrac{a_n-jb_n}2\), \(|\underline{c}_n|=\tfrac{A_n}2\), \(\underline{c}_{-n}=\underline{c}_n^*\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Symmetry shortcuts <span class="count">check before you integrate</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Even: \(f(-t)=f(t)\)</h3><div class="eq">\[b_n=0,\qquad a_n=\frac4T\int_0^{T/2}f(t)\cos n\omega_0t\,dt\]</div><p>Only cosines (plus DC). Example: triangle centred on a peak.</p></div>
+        <div class="formula"><h3>Odd: \(f(-t)=-f(t)\)</h3><div class="eq">\[a_0=a_n=0,\qquad b_n=\frac4T\int_0^{T/2}f(t)\sin n\omega_0t\,dt\]</div><p>Only sines. Example: square wave starting at \(t=0\), sawtooth.</p></div>
+        <div class="formula"><h3>Half-wave symmetry: \(f(t+\tfrac T2)=-f(t)\)</h3><div class="eq">\[a_0=0,\quad a_{2k}=b_{2k}=0\]</div><p>Only odd harmonics 1, 3, 5, … (square, triangle). Then integrate over half a period and double.</p></div>
+        <div class="formula"><h3>Shifting the waveform</h3><div class="eq">\[f(t-t_0):\quad A_n\ \text{unchanged},\quad \varphi_n\to\varphi_n-n\omega_0t_0\]</div><p>Moving the time origin changes phases only. Adding a constant changes \(a_0\) only.</p></div>
+      </div>
+      <!-- /formulas -->
+      <figure class="graph-card">
+        <h3>Even and odd functions</h3>
+        <div class="graph" data-graph="symmetry"></div>
+        <figcaption>Even: mirror image in the vertical axis (cosines only). Odd: point symmetry about the origin (sines only).</figcaption>
+      </figure>
+
+      <h2 class="section-title">Standard series <span class="count">amplitude A, period T</span></h2>
+      <div class="table-wrap">
+      <table class="data text full">
+        <tr><th>Waveform</th><th>Series</th><th>Spectrum</th></tr>
+        <tr><td>Square ±A, odd</td><td>\(\dfrac{4A}{\pi}\Big(\sin\omega_0t+\dfrac{\sin3\omega_0t}3+\dfrac{\sin5\omega_0t}5+\dots\Big)\)</td><td>odd \(n\), \(\propto\tfrac1n\)</td></tr>
+        <tr><td>Triangle ±A, even (peak at \(t=0\))</td><td>\(\dfrac{8A}{\pi^2}\Big(\cos\omega_0t+\dfrac{\cos3\omega_0t}{9}+\dfrac{\cos5\omega_0t}{25}+\dots\Big)\)</td><td>odd \(n\), \(\propto\tfrac1{n^2}\)</td></tr>
+        <tr><td>Sawtooth −A…A, odd</td><td>\(\dfrac{2A}{\pi}\Big(\sin\omega_0t-\dfrac{\sin2\omega_0t}2+\dfrac{\sin3\omega_0t}3-\dots\Big)\)</td><td>all \(n\), \(\propto\tfrac1n\)</td></tr>
+        <tr><td>Half-wave rectified \(A\sin\omega_0t\)</td><td>\(\dfrac A\pi+\dfrac A2\sin\omega_0t-\dfrac{2A}{\pi}\Big(\dfrac{\cos2\omega_0t}{3}+\dfrac{\cos4\omega_0t}{15}+\dots\Big)\)</td><td>DC, \(n=1\), even \(n\)</td></tr>
+        <tr><td>Full-wave rectified \(|A\sin\omega_0t|\)</td><td>\(\dfrac{2A}\pi-\dfrac{4A}{\pi}\Big(\dfrac{\cos2\omega_0t}{3}+\dfrac{\cos4\omega_0t}{15}+\dots\Big)\)</td><td>DC, even \(n\): \(\tfrac{4A}{\pi(n^2-1)}\)</td></tr>
+        <tr><td>Pulse train 0/A, width \(\tau\), centred</td><td>\(\dfrac{A\tau}T+\sum\dfrac{2A}{n\pi}\sin\dfrac{n\pi\tau}{T}\cos n\omega_0t\)</td><td>sinc envelope, zeros at \(n=k\tfrac T\tau\)</td></tr>
+      </table>
+      </div>
+      <figure class="graph-card">
+        <h3>Rectified sine and its DC values</h3>
+        <div class="graph" data-graph="rectified"></div>
+        <figcaption>The mean value is the first term of the series: \(2A/\pi\approx0.637A\) for full-wave, \(A/\pi\approx0.318A\) for half-wave. Full-wave output has no fundamental: its lowest ripple frequency is \(2f_0\).</figcaption>
+      </figure>
+
+      <section class="tool">
+        <div class="tool-label">Synthesiser</div>
+        <h3>Build a waveform from its harmonics</h3>
+        <p>Add harmonics one at a time and watch the sum approach the waveform. The overshoot at a jump never drops below about 9 % (Gibbs effect); it only gets narrower.</p>
+        <div class="inputs">
+          <label>Waveform<select id="fs-wave"></select></label>
+          <label><span class="row">Harmonics N <b id="fs-n-v"></b></span><input id="fs-n" type="range" min="1" max="40" value="5"></label>
+          <label id="fs-duty-row"><span class="row">Duty τ/T <b id="fs-duty-v"></b></span><input id="fs-duty" type="range" min="5" max="95" value="25"></label>
+        </div>
+        <div class="tool-plot" id="fs-wave-plot"></div>
+        <div class="tool-plot" id="fs-spec-plot"></div>
+        <div class="readout" id="fs-out"></div>
+      </section>
+
+      <h2 class="section-title">Power, rms and convergence</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Parseval’s theorem (rms from the spectrum)</h3><div class="eq">\[F_{\text{rms}}^2=\frac1T\int_0^Tf^2\,dt=A_0^2+\sum_{n=1}^\infty\frac{A_n^2}{2}\]</div><p>Each harmonic contributes its own rms squared, \((A_n/\sqrt2)^2\). Cross terms average to zero.</p></div>
+        <div class="formula wide"><h3>Dirichlet conditions</h3><div class="eq">\[\text{finite jumps, finite extrema per period, }\int_0^T|f|\,dt&lt;\infty\]</div><p>Every waveform met in circuits satisfies them. At a jump, the series gives the midpoint of the jump.</p></div>
+        <div class="formula"><h3>How fast the spectrum falls</h3><div class="eq">\[\text{jump}\Rightarrow A_n\sim\tfrac1n,\qquad \text{kink}\Rightarrow A_n\sim\tfrac1{n^2}\]</div><p>Smoother waveforms need fewer harmonics: a triangle converges much faster than a square.</p></div>
+        <div class="formula"><h3>Useful integrals</h3><div class="eq">\[\int_0^{2\pi}\!\cos nx\cos mx\,dx=\int_0^{2\pi}\!\sin nx\sin mx\,dx=\pi\,\delta_{nm}\]</div><p>Orthogonality: why each coefficient can be found on its own. \(\int x\sin nx\,dx=-\tfrac{x\cos nx}n+\tfrac{\sin nx}{n^2}\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="note"><b>Workflow</b>1) Sketch one period and note \(T\), \(\omega_0\). 2) Look for symmetry to kill half the coefficients. 3) Compute \(a_0\), then \(a_n\) or \(b_n\) in general \(n\). Values like \(\cos n\pi=(-1)^n\) and \(\sin n\pi=0\) simplify the result. 4) Write out the first few terms and check the DC value against the sketch.</div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="js/fourier-tool.js"></script>
+</body>
+</html>

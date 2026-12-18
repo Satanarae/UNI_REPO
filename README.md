@@ -17,12 +17,15 @@ assets/                     shared by every page
   vendor/katex/             KaTeX maths renderer (local copy, works offline)
 courses/
   analysis-2/               Mathematical Analysis II: one page per topic, css/
-  math-for-electronics/     Math for Electronics: topic pages, formula sheet, css/, js/plots.js
+  math-for-electronics/     Math for Electronics (Lists 0–5): topic pages, formula sheet, css/, js/plots.js
   scientific-programming/   MATLAB Lab 2: guide, command reference, css/, js/
   electronic-components/    interactive workbook: topic pages, css/, js/ (lib, schematics,
                             exercises/<topic>.js, topic-page.js, typical.js)
   electronic-technology/    midterm tools: one page per tool, css/, data/ (questions, quiz,
                             glossary, tables), js/ (one file per page + common.js)
+  electronics-2/            formula pages from the syllabus: complex numbers, Laplace, Fourier,
+                            periodic excitation, two-ports, logic, formula sheet; css/,
+                            js/graphs.js (plotter + graphs) and one js/*-tool.js per interactive tool
 ```
 
 ## Every page looks like this

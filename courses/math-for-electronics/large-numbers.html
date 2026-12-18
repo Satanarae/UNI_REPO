@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Law of large numbers · Math for Electronics · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/math-for-electronics.css">
+</head>
+<body data-root="../../" data-course="math-for-electronics" data-page="large-numbers">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="page-head">
+        <div class="eyebrow"><span>20</span><span>Limit theorems</span><span>List 5 · Ex 1–10</span></div>
+        <h1>Law of <em>large numbers</em></h1>
+        <p class="lede">Averages of many independent measurements settle down: the mean stays at \(\mu\) while the variance shrinks like \(1/n\). Chebyshev turns that into a guaranteed bound and tells you how many samples you need.</p>
+      </header>
+      <h2 class="section-title">Formulas <span class="count">08</span></h2>
+        <div class="formula-grid">
+          <div class="formula"><h3>Sum of n independent copies</h3><div class="eq">\[S_n=\sum_{i=1}^nX_i:\quad E[S_n]=n\mu,\quad \operatorname{Var}(S_n)=n\sigma^2\]</div><p>Means always add. Variances add when the \(X_i\) are independent (pairwise uncorrelated is enough). Standard deviation grows only like \(\sqrt n\).</p></div>
+          <div class="formula"><h3>Sample mean</h3><div class="eq">\[\overline X_n=\frac1n\sum_{i=1}^nX_i:\quad E[\overline X_n]=\mu,\quad \operatorname{Var}(\overline X_n)=\frac{\sigma^2}{n}\]</div><p>Dividing by \(n\) divides the variance by \(n^2\). The average is \(\sqrt n\) times less spread out than one measurement.</p></div>
+          <div class="formula"><h3>Chebyshev for the sample mean</h3><div class="eq">\[P\big(|\overline X_n-\mu|\ge\varepsilon\big)\le\frac{\sigma^2}{n\varepsilon^2}\]</div><p>For “less than \(\varepsilon\)” use the complement: \(P(|\overline X_n-\mu|&lt;\varepsilon)\ge1-\frac{\sigma^2}{n\varepsilon^2}\).</p></div>
+          <div class="formula"><h3>Sufficient sample size</h3><div class="eq">\[\frac{\sigma^2}{n\varepsilon^2}\le\delta\iff n\ge\frac{\sigma^2}{\delta\,\varepsilon^2}\]</div><p>Round up. Halving the tolerance \(\varepsilon\) needs four times as many samples.</p></div>
+          <div class="formula"><h3>Proportions (Bernoulli average)</h3><div class="eq">\[\hat p_n=\frac1n\sum X_i,\ X_i\sim\text{Bern}(p):\quad E=p,\quad \operatorname{Var}=\frac{p(1-p)}n\]</div><p>If \(p\) is unknown, use the worst case \(p(1-p)\le\tfrac14\).</p></div>
+          <div class="formula"><h3>Convergence in probability</h3><div class="eq">\[Y_n\xrightarrow{P}c\iff \lim_{n\to\infty}P(|Y_n-c|\ge\varepsilon)=0\ \ \text{for every }\varepsilon&gt;0\]</div><p>Standard proof: show \(E[Y_n]=c\) and \(\operatorname{Var}(Y_n)\to0\), then apply Chebyshev.</p></div>
+          <div class="formula wide"><h3>Weak law of large numbers</h3><div class="eq">\[X_1,X_2,\ldots\ \text{independent},\ E[X_i]=\mu,\ \operatorname{Var}(X_i)\le C\ \Longrightarrow\ \overline X_n\xrightarrow{P}\mu\]</div><p>Proof in one line: \(P(|\overline X_n-\mu|\ge\varepsilon)\le\frac{C}{n\varepsilon^2}\to0\). This is why averaging, quality sampling and Monte Carlo estimates work.</p></div>
+          <div class="formula wide"><h3>Monte Carlo estimate of a probability or area</h3><div class="eq">\[X_i=\mathbb 1\{\text{event }i\},\qquad \hat A_n=\frac1n\sum X_i\xrightarrow{P}P(\text{event})=\frac{\text{area}(A)}{\text{area}(S)}\]</div><p>Each indicator is Bernoulli, so the proportion of hits converges to the probability, which here is an area ratio.</p></div>
+        </div>
+
+        <h2 class="section-title">Worked examples <span class="count">10</span> <button type="button" class="toggle" data-toggle-solutions aria-pressed="false">Show all solutions</button></h2>
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·1</span><h3>Total weight of 100 components</h3></div>
+          <div class="exercise-body">\(E[X]=2\) g, \(\operatorname{Var}(X)=0.25\) g². \(S_{100}\) = total weight of 100 independent components. (a) \(E[S_{100}]\), \(\operatorname{Var}(S_{100})\). (b) Chebyshev lower bound for \(P(190&lt;S_{100}&lt;210)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[S_{100}]=100\cdot2=\) <span class="ans">200 g</span>; \(\operatorname{Var}(S_{100})=100\cdot0.25=\) <span class="ans">25 g²</span> (so \(\sigma=5\) g).</div>
+            <div class="step"><strong>b)</strong> The interval is \(|S_{100}-200|&lt;10\). Chebyshev: \(P(|S-200|\ge10)\le\tfrac{25}{10^2}=0.25\), so \(P(190&lt;S&lt;210)\ge\) <span class="ans">0.75</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·2</span><h3>Defective bulbs in a sample of 200</h3></div>
+          <div class="exercise-body">Each bulb is defective with \(p=0.04\), independently; 200 bulbs tested; \(X\) = number defective. (a) \(E[X]\), \(\operatorname{Var}(X)\). (b) Chebyshev bound for \(P(|X-E[X]|&lt;5)\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X\sim\text{Bin}(200,\,0.04)\): \(E[X]=np=\) <span class="ans">8</span>, \(\operatorname{Var}(X)=np(1-p)=200\cdot0.04\cdot0.96=\) <span class="ans">7.68</span>.</div>
+            <div class="step"><strong>b)</strong> \(P(|X-8|\ge5)\le\tfrac{7.68}{25}=0.3072\), so \(P(|X-8|&lt;5)\ge\) <span class="ans">0.6928</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·3</span><h3>Battery lifetimes: how many to test?</h3></div>
+          <div class="exercise-body">\(X_i\sim\text{Exp}(\lambda=2)\) hours, independent; \(\overline X_n\) is their average. (a) \(E[X_i]\), \(\operatorname{Var}(X_i)\). (b) Sufficient \(n\) for \(P(|\overline X_n-0.5|\ge0.1)\le0.05\) by Chebyshev.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[X_i]=\tfrac1\lambda=\) <span class="ans">0.5 h</span>, \(\operatorname{Var}(X_i)=\tfrac1{\lambda^2}=\) <span class="ans">0.25 h²</span>.</div>
+            <div class="step"><strong>b)</strong> \(\operatorname{Var}(\overline X_n)=\tfrac{0.25}{n}\). Chebyshev: \(P(|\overline X_n-0.5|\ge0.1)\le\tfrac{0.25}{n\cdot0.01}=\tfrac{25}n\). Require \(\tfrac{25}n\le0.05\Rightarrow\) <span class="ans">\(n\ge500\)</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·4</span><h3>Proportion of defective components</h3></div>
+          <div class="exercise-body">\(p=0.02\), \(X_i\) = indicator of “component \(i\) defective”, \(D_n=\tfrac1n\sum X_i\). (a) \(E[D_n]\), \(\operatorname{Var}(D_n)\). (b) Why does \(D_n\) become predictable? (c) \(n=1000\): bound for \(P(0.01&lt;D_n&lt;0.03)\). (d) Sufficient \(n\) for \(P(|D_n-0.02|\ge0.01)\le0.05\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(X_i\sim\text{Bern}(0.02)\): \(E[D_n]=\) <span class="ans">0.02</span>, \(\operatorname{Var}(D_n)=\tfrac{p(1-p)}n=\) <span class="ans">\(\tfrac{0.0196}{n}\)</span>.</div>
+            <div class="step"><strong>b)</strong> The mean stays at 0.02 while the variance \(\to0\). By the weak law, \(D_n\xrightarrow{P}0.02\): for large batches the proportion is almost surely close to 2 %.</div>
+            <div class="step"><strong>c)</strong> \(\operatorname{Var}(D_{1000})=1.96\cdot10^{-5}\). \(P(|D-0.02|\ge0.01)\le\tfrac{1.96\cdot10^{-5}}{10^{-4}}=0.196\), so \(P(0.01&lt;D&lt;0.03)\ge\) <span class="ans">0.804</span>.</div>
+            <div class="step"><strong>d)</strong> \(\tfrac{0.0196}{n\cdot10^{-4}}=\tfrac{196}n\le0.05\Rightarrow\) <span class="ans">\(n\ge3920\)</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·5</span><h3>Averaging noisy sensor readings</h3></div>
+          <div class="exercise-body">\(\overline X_n=\mu+\tfrac1n\sum\varepsilon_i\), with \(E[\varepsilon_i]=0\), \(\operatorname{Var}(\varepsilon_i)=4\), independent. (a) \(E[\overline X_n]\), \(\operatorname{Var}(\overline X_n)\). (b) Why does averaging help? (c) \(n=100\): bound for \(P(|\overline X_n-\mu|&lt;0.5)\). (d) Sufficient \(n\) for \(P(|\overline X_n-\mu|\ge0.1)\le0.01\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(E[\overline X_n]=\mu+0=\) <span class="ans">\(\mu\)</span>; \(\operatorname{Var}(\overline X_n)=\tfrac1{n^2}\cdot4n=\) <span class="ans">\(\tfrac4n\)</span> (\(\mu\) is a constant, so it adds no variance).</div>
+            <div class="step"><strong>b)</strong> The noise average \(\tfrac1n\sum\varepsilon_i\xrightarrow{P}0\) by the weak law, so \(\overline X_n\xrightarrow{P}\mu\). The error shrinks like \(2/\sqrt n\).</div>
+            <div class="step"><strong>c)</strong> \(\operatorname{Var}=0.04\). \(P(|\overline X-\mu|\ge0.5)\le\tfrac{0.04}{0.25}=0.16\), so the probability is \(\ge\) <span class="ans">0.84</span>.</div>
+            <div class="step"><strong>d)</strong> \(\tfrac{4}{n\cdot0.01}\le0.01\Rightarrow n\ge\tfrac{4}{0.0001}=\) <span class="ans">40 000</span>.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·6</span><h3>Estimating π/4 with random points</h3></div>
+          <div class="exercise-body">\((U_i,V_i)\) uniform in \([0,1]^2\); \(X_i=1\) if \(U_i^2+V_i^2\le1\). \(\hat A_n=\tfrac1n\sum X_i\). (a) \(E[X_i]\), \(\operatorname{Var}(X_i)\). (b) Why does \(\hat A_n\) converge to the area of \(A\)? (c) Sufficient \(n\) for \(P(|\hat A_n-E[X_i]|\ge0.01)\le0.05\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> \(P(X_i=1)=\) area of the quarter disc \(=\tfrac\pi4\). So \(E[X_i]=\) <span class="ans">\(\tfrac\pi4\approx0.7854\)</span>, \(\operatorname{Var}(X_i)=\tfrac\pi4\big(1-\tfrac\pi4\big)\approx\) <span class="ans">0.1685</span>.</div>
+            <div class="step"><strong>b)</strong> The \(X_i\) are i.i.d. with finite variance, so by the weak law \(\hat A_n\xrightarrow{P}E[X_i]=\tfrac\pi4\), which is the area of \(A\) (the square has area 1).</div>
+            <div class="step"><strong>c)</strong> \(\tfrac{0.1685}{n\cdot0.01^2}\le0.05\Rightarrow n\ge33\,709.6\), so <span class="ans">\(n\ge33\,710\)</span>.</div>
+            <div class="note"><b>In practice</b>You would not know \(\pi\) when running the experiment. The safe bound \(p(1-p)\le\tfrac14\) gives \(n\ge50\,000\), which works whatever the true area is.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·7</span><h3>Average package weight</h3></div>
+          <div class="exercise-body">\(E[X]=5\) kg, \(\operatorname{Var}(X)=4\) kg², \(n\) packages chosen independently. (a) Why does the weak law apply? (b) \(n=200\): bound for \(P(|\overline X_n-5|&lt;0.5)\). (c) Sufficient \(n\) for \(P(|\overline X_n-5|\ge0.2)\le0.05\). (d) Why not weigh every package?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> The weights are independent, identically distributed, with finite mean and variance. Those are exactly the assumptions of the weak law.</div>
+            <div class="step"><strong>b)</strong> \(\operatorname{Var}(\overline X_{200})=\tfrac4{200}=0.02\). \(P(|\overline X-5|\ge0.5)\le\tfrac{0.02}{0.25}=0.08\), so the probability is \(\ge\) <span class="ans">0.92</span>.</div>
+            <div class="step"><strong>c)</strong> \(\tfrac4{n\cdot0.04}=\tfrac{100}n\le0.05\Rightarrow\) <span class="ans">\(n\ge2000\)</span>.</div>
+            <div class="step"><strong>d)</strong> The accuracy of \(\overline X_n\) depends on \(n\) and \(\sigma^2\) only, not on how many packages the warehouse holds. A sample of fixed size gives the same guarantee for 10 000 or 10 million packages.</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·8</span><h3>Uniform variables, pairwise independent</h3></div>
+          <div class="exercise-body">\(X_i\sim U(0,1)\), pairwise independent. (a) \(E[\hat X_n]\), \(\operatorname{Var}(\hat X_n)\). (b) Prove that \(\hat X_n\) converges to \(\mu\) in probability.</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="note"><b>Check the statement</b>The sheet defines \(\hat X_n=\sum X_i\), but a sum grows without bound and cannot converge to \(\mu\). Part (b) only makes sense for the average \(\hat X_n=\tfrac1n\sum X_i\), used below. For the sum itself: \(E=\tfrac n2\), \(\operatorname{Var}=\tfrac n{12}\).</div>
+            <div class="step"><strong>a)</strong> \(E[X_i]=\tfrac12=\mu\), \(\operatorname{Var}(X_i)=\tfrac1{12}\). Pairwise independent variables are uncorrelated, so the variances add: \(E[\hat X_n]=\) <span class="ans">\(\tfrac12\)</span>, \(\operatorname{Var}(\hat X_n)=\tfrac{1}{n^2}\cdot\tfrac n{12}=\) <span class="ans">\(\tfrac1{12n}\)</span>.</div>
+            <div class="step"><strong>b)</strong> Fix \(\varepsilon&gt;0\). Chebyshev: \(P(|\hat X_n-\tfrac12|\ge\varepsilon)\le\tfrac{1}{12n\varepsilon^2}\xrightarrow[n\to\infty]{}0\). By definition \(\hat X_n\xrightarrow{P}\tfrac12=\mu\). ∎</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·9</span><h3>Estimating the variance</h3></div>
+          <div class="exercise-body">i.i.d. \(X_i\) with mean \(\mu\), variance \(\sigma^2\), \(E[X_i^4]&lt;\infty\). \(S_n^2=\tfrac1n\sum(X_i-\mu)^2\). (a) \(E[S_n^2]\). (b) Show \(\operatorname{Var}(S_n^2)=\tfrac1n\operatorname{Var}((X_1-\mu)^2)\). (c) Prove \(S_n^2\xrightarrow{P}\sigma^2\). (d) How is this used?</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step">Let \(Y_i=(X_i-\mu)^2\). The \(Y_i\) are i.i.d., \(E[Y_i]=\sigma^2\), and \(\operatorname{Var}(Y_i)&lt;\infty\) because \(E[X_i^4]&lt;\infty\). Then \(S_n^2=\overline Y_n\).</div>
+            <div class="step"><strong>a)</strong> \(E[S_n^2]=\tfrac1n\sum E[Y_i]=\) <span class="ans">\(\sigma^2\)</span>.</div>
+            <div class="step"><strong>b)</strong> Independent \(Y_i\): \(\operatorname{Var}(S_n^2)=\tfrac1{n^2}\sum\operatorname{Var}(Y_i)=\tfrac1{n^2}\cdot n\operatorname{Var}(Y_1)=\tfrac1n\operatorname{Var}\big((X_1-\mu)^2\big)\). ∎</div>
+            <div class="step"><strong>c)</strong> Chebyshev: \(P(|S_n^2-\sigma^2|\ge\varepsilon)\le\tfrac{\operatorname{Var}(Y_1)}{n\varepsilon^2}\to0\). ∎</div>
+            <div class="step"><strong>d)</strong> Average the squared deviations of many independent measurements to estimate an unknown variance. When \(\mu\) is unknown too, replace it by \(\overline X_n\) and divide by \(n-1\) (the sample variance); it also converges to \(\sigma^2\).</div>
+          </div></details></div>
+
+        <div class="exercise"><div class="exercise-head"><span class="tag">L5·10</span><h3>Weak law without identical distributions</h3></div>
+          <div class="exercise-body">Pairwise independent \(X_i\) with \(E[X_i]=\mu\) and \(\operatorname{Var}(X_i)\le C\). (a) \(E[\overline X_n]=\mu\). (b) \(\operatorname{Var}(\overline X_n)\le\tfrac Cn\). (c) \(\overline X_n\xrightarrow{P}\mu\).</div>
+          <details class="solution"><summary>Show solution</summary><div class="solution-body">
+            <div class="step"><strong>a)</strong> Linearity: \(E[\overline X_n]=\tfrac1n\sum E[X_i]=\tfrac1n\cdot n\mu=\mu\). ∎</div>
+            <div class="step"><strong>b)</strong> Pairwise independence makes all covariances zero, so \(\operatorname{Var}(\sum X_i)=\sum\operatorname{Var}(X_i)\le nC\). Hence \(\operatorname{Var}(\overline X_n)\le\tfrac{nC}{n^2}=\tfrac Cn\). ∎</div>
+            <div class="step"><strong>c)</strong> For any \(\varepsilon&gt;0\): \(P(|\overline X_n-\mu|\ge\varepsilon)\le\tfrac{\operatorname{Var}(\overline X_n)}{\varepsilon^2}\le\tfrac{C}{n\varepsilon^2}\to0\). ∎</div>
+            <div class="step">Neither identical distributions nor full independence are needed: equal means, bounded variances and zero covariances are enough.</div>
+          </div></details></div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

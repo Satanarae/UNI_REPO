@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Complex numbers &amp; phasors · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="complex-numbers">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>01</span><span>Toolbox</span><span>Used in every topic</span></div>
+        <h1>Complex numbers <em>&amp; phasors</em></h1>
+        <p class="lede">Every AC, Laplace and two-port calculation runs on complex arithmetic. Add in rectangular form, multiply and divide in polar form, and convert without losing the quadrant.</p>
+      </header>
+
+      <h2 class="section-title">The four forms <span class="count">same number, four notations</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rectangular (algebraic)</h3><div class="eq">\[\underline{Z}=a+jb,\qquad a=\operatorname{Re}\underline{Z},\ b=\operatorname{Im}\underline{Z}\]</div><p>Engineers write \(j\) (not \(i\)) because \(i\) is current. \(j^2=-1\), \(\tfrac1j=-j\).</p></div>
+        <div class="formula"><h3>Polar (Steinmetz)</h3><div class="eq">\[\underline{Z}=r\angle\varphi,\qquad r=|\underline{Z}|\]</div><p>Length \(r\) and angle \(\varphi\) measured from the positive real axis.</p></div>
+        <div class="formula"><h3>Exponential</h3><div class="eq">\[\underline{Z}=r\,e^{j\varphi}\]</div><p>The form to use for multiplying, dividing and powers. \(\varphi\) in radians.</p></div>
+        <div class="formula"><h3>Trigonometric</h3><div class="eq">\[\underline{Z}=r(\cos\varphi+j\sin\varphi)\]</div><p>The bridge between the two: expand it to get \(a\) and \(b\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Converting <span class="count">polar ⇄ rectangular</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Polar → rectangular</h3><div class="eq">\[a=r\cos\varphi,\qquad b=r\sin\varphi\]</div><p>Always safe: the signs of \(\cos\) and \(\sin\) put the point in the right quadrant.</p></div>
+        <div class="formula"><h3>Rectangular → polar: modulus</h3><div class="eq">\[r=\sqrt{a^2+b^2}\]</div><p>Never negative.</p></div>
+        <div class="formula wide"><h3>Rectangular → polar: angle (watch the quadrant)</h3><div class="eq">\[\varphi=\begin{cases}\arctan\dfrac ba, & a&gt;0\\[4pt] \arctan\dfrac ba+180^\circ, & a&lt;0,\ b\ge0\\[4pt] \arctan\dfrac ba-180^\circ, & a&lt;0,\ b&lt;0\\[4pt] +90^\circ, & a=0,\ b&gt;0\\ -90^\circ, & a=0,\ b&lt;0\end{cases}\]</div><p>A calculator’s \(\tan^{-1}\) only returns \(-90^\circ\ldots90^\circ\). For points with \(a&lt;0\) you must add or subtract \(180^\circ\). This is <code>atan2(b, a)</code> in MATLAB, Python and Excel (<code>ATAN2(a; b)</code> in Excel, note the order).</p></div>
+        <div class="formula"><h3>Degrees ⇄ radians</h3><div class="eq">\[\varphi_{\text{rad}}=\varphi_{\deg}\cdot\frac{\pi}{180}\]</div><p>\(30^\circ=\tfrac\pi6,\ 45^\circ=\tfrac\pi4,\ 60^\circ=\tfrac\pi3,\ 90^\circ=\tfrac\pi2\).</p></div>
+        <div class="formula"><h3>Values worth knowing</h3><div class="eq">\[1\angle90^\circ=j,\quad 1\angle{-90^\circ}=-j,\quad 1\angle180^\circ=-1\]</div><p>Multiplying by \(j\) rotates a phasor by \(+90^\circ\); dividing by \(j\) rotates it by \(-90^\circ\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <section class="tool">
+        <div class="tool-label">Converter</div>
+        <h3>Rectangular ⇄ polar</h3>
+        <p>Type into either pair. The other pair, the plane and the extra forms update as you type.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="inputs">
+              <label>a (real part)<input id="cx-a" type="number" step="any" value="-3"></label>
+              <label>b (imaginary part)<input id="cx-b" type="number" step="any" value="4"></label>
+              <label>r (modulus)<input id="cx-r" type="number" step="any"></label>
+              <label><span id="cx-phi-label">φ (degrees)</span><input id="cx-phi" type="number" step="any"></label>
+            </div>
+            <div class="chips" id="cx-unit" style="margin-top:10px"><button type="button" class="chip" data-unit="deg" aria-pressed="true">degrees</button><button type="button" class="chip" data-unit="rad" aria-pressed="false">radians</button></div>
+            <div class="readout wide" id="cx-out"></div>
+          </div>
+          <div class="tool-plot" id="cx-plane"></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Arithmetic</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Add / subtract: rectangular</h3><div class="eq">\[(a_1+jb_1)\pm(a_2+jb_2)=(a_1\pm a_2)+j(b_1\pm b_2)\]</div><p>Never add moduli or angles.</p></div>
+        <div class="formula"><h3>Multiply: polar</h3><div class="eq">\[r_1\angle\varphi_1\cdot r_2\angle\varphi_2=r_1r_2\angle(\varphi_1+\varphi_2)\]</div><p>In rectangular: \((a_1a_2-b_1b_2)+j(a_1b_2+a_2b_1)\).</p></div>
+        <div class="formula"><h3>Divide: polar</h3><div class="eq">\[\frac{r_1\angle\varphi_1}{r_2\angle\varphi_2}=\frac{r_1}{r_2}\angle(\varphi_1-\varphi_2)\]</div><p>In rectangular, multiply top and bottom by the conjugate of the denominator.</p></div>
+        <div class="formula"><h3>Conjugate</h3><div class="eq">\[\underline{Z}^*=a-jb=r\angle{-\varphi},\qquad \underline{Z}\,\underline{Z}^*=|\underline{Z}|^2\]</div><p>Mirror image in the real axis.</p></div>
+        <div class="formula"><h3>Reciprocal</h3><div class="eq">\[\frac1{a+jb}=\frac{a-jb}{a^2+b^2}=\frac1r\angle{-\varphi}\]</div><p>Turns an impedance into an admittance.</p></div>
+        <div class="formula"><h3>Powers and roots (de Moivre)</h3><div class="eq">\[\underline{Z}^n=r^n\angle n\varphi,\qquad \sqrt[n]{\underline{Z}}=\sqrt[n]{r}\,\angle\frac{\varphi+2k\pi}{n}\]</div><p>\(k=0,1,\dots,n-1\): there are \(n\) roots, spaced evenly round a circle.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Euler’s formula <span class="count">why phasors work</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Euler</h3><div class="eq">\[e^{j\varphi}=\cos\varphi+j\sin\varphi\]</div><p>A point on the unit circle at angle \(\varphi\).</p></div>
+        <div class="formula"><h3>Cosine and sine from exponentials</h3><div class="eq">\[\cos\varphi=\frac{e^{j\varphi}+e^{-j\varphi}}2,\qquad \sin\varphi=\frac{e^{j\varphi}-e^{-j\varphi}}{2j}\]</div><p>Used to derive the complex Fourier series and the Laplace table.</p></div>
+      </div>
+      <!-- /formulas -->
+      <figure class="graph-card">
+        <h3>A rotating phasor and its projection</h3>
+        <div class="graph" data-graph="euler"></div>
+        <figcaption>The phasor \(\underline{U}e^{j\omega t}\) turns at \(\omega\). Its projection on the real axis is the cosine you see on an oscilloscope.</figcaption>
+      </figure>
+
+      <h2 class="section-title">Phasors and impedance <span class="count">sinusoidal steady state</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Time function ⇄ phasor</h3><div class="eq">\[u(t)=U_m\sin(\omega t+\psi)\ \longleftrightarrow\ \underline{U}=\frac{U_m}{\sqrt2}e^{j\psi}=U\angle\psi\]</div><p>Most textbooks use the rms phasor (\(U=U_m/\sqrt2\)). Some use the peak value: pick one and keep it. All signals in one problem must share the same \(\omega\) and the same reference (all \(\sin\) or all \(\cos\)).</p></div>
+        <div class="formula"><h3>Resistor, inductor, capacitor</h3><div class="eq">\[\underline{Z}_R=R,\quad \underline{Z}_L=j\omega L,\quad \underline{Z}_C=\frac1{j\omega C}=-\frac{j}{\omega C}\]</div><p>Reactances \(X_L=\omega L\), \(X_C=\tfrac1{\omega C}\). In \(L\) the current lags by \(90^\circ\); in \(C\) it leads.</p></div>
+        <div class="formula"><h3>Impedance and admittance</h3><div class="eq">\[\underline{Z}=R+jX=|Z|\angle\varphi,\qquad \underline{Y}=\frac1{\underline{Z}}=G+jB\]</div><p>Series: impedances add. Parallel: admittances add.</p></div>
+        <div class="formula"><h3>Ohm and Kirchhoff, complex</h3><div class="eq">\[\underline{U}=\underline{Z}\,\underline{I},\qquad \sum\underline{I}=0,\qquad \sum\underline{U}=0\]</div><p>Every DC method (nodal, mesh, Thévenin, superposition) works unchanged with complex values.</p></div>
+        <div class="formula"><h3>Complex power</h3><div class="eq">\[\underline{S}=\underline{U}\,\underline{I}^*=P+jQ,\qquad |\underline{S}|=UI\]</div><p>\(P=UI\cos\varphi\) [W], \(Q=UI\sin\varphi\) [var], power factor \(\cos\varphi\). \(\varphi\) is the angle of \(\underline{Z}\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="note"><b>Habit that saves marks</b>Draw the point roughly before you calculate the angle. If \(a&lt;0\), your angle must be between \(90^\circ\) and \(180^\circ\) (or \(-90^\circ\) and \(-180^\circ\)). If the calculator says otherwise, you forgot the \(\pm180^\circ\).</div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="js/complex-tool.js"></script>
+</body>
+</html>
