@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formula sheet · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="formula-sheet">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>Reference</span><span>All pages</span></div>
+        <h1>Formula <em>sheet</em></h1>
+        <p class="lede">Every formula card from every Electronics 2 page, in syllabus order. Headings link back to the full page with graphs and tools.</p>
+      </header>
+      <h2 class="section-title"><a href="complex-numbers.html">Complex numbers & phasors</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rectangular (algebraic)</h3><div class="eq">\[\underline{Z}=a+jb,\qquad a=\operatorname{Re}\underline{Z},\ b=\operatorname{Im}\underline{Z}\]</div><p>Engineers write \(j\) (not \(i\)) because \(i\) is current. \(j^2=-1\), \(\tfrac1j=-j\).</p></div>
+        <div class="formula"><h3>Polar (Steinmetz)</h3><div class="eq">\[\underline{Z}=r\angle\varphi,\qquad r=|\underline{Z}|\]</div><p>Length \(r\) and angle \(\varphi\) measured from the positive real axis.</p></div>
+        <div class="formula"><h3>Exponential</h3><div class="eq">\[\underline{Z}=r\,e^{j\varphi}\]</div><p>The form to use for multiplying, dividing and powers. \(\varphi\) in radians.</p></div>
+        <div class="formula"><h3>Trigonometric</h3><div class="eq">\[\underline{Z}=r(\cos\varphi+j\sin\varphi)\]</div><p>The bridge between the two: expand it to get \(a\) and \(b\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Polar → rectangular</h3><div class="eq">\[a=r\cos\varphi,\qquad b=r\sin\varphi\]</div><p>Always safe: the signs of \(\cos\) and \(\sin\) put the point in the right quadrant.</p></div>
+        <div class="formula"><h3>Rectangular → polar: modulus</h3><div class="eq">\[r=\sqrt{a^2+b^2}\]</div><p>Never negative.</p></div>
+        <div class="formula wide"><h3>Rectangular → polar: angle (watch the quadrant)</h3><div class="eq">\[\varphi=\begin{cases}\arctan\dfrac ba, & a&gt;0\\[4pt] \arctan\dfrac ba+180^\circ, & a&lt;0,\ b\ge0\\[4pt] \arctan\dfrac ba-180^\circ, & a&lt;0,\ b&lt;0\\[4pt] +90^\circ, & a=0,\ b&gt;0\\ -90^\circ, & a=0,\ b&lt;0\end{cases}\]</div><p>A calculator’s \(\tan^{-1}\) only returns \(-90^\circ\ldots90^\circ\). For points with \(a&lt;0\) you must add or subtract \(180^\circ\). This is <code>atan2(b, a)</code> in MATLAB, Python and Excel (<code>ATAN2(a; b)</code> in Excel, note the order).</p></div>
+        <div class="formula"><h3>Degrees ⇄ radians</h3><div class="eq">\[\varphi_{\text{rad}}=\varphi_{\deg}\cdot\frac{\pi}{180}\]</div><p>\(30^\circ=\tfrac\pi6,\ 45^\circ=\tfrac\pi4,\ 60^\circ=\tfrac\pi3,\ 90^\circ=\tfrac\pi2\).</p></div>
+        <div class="formula"><h3>Values worth knowing</h3><div class="eq">\[1\angle90^\circ=j,\quad 1\angle{-90^\circ}=-j,\quad 1\angle180^\circ=-1\]</div><p>Multiplying by \(j\) rotates a phasor by \(+90^\circ\); dividing by \(j\) rotates it by \(-90^\circ\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Add / subtract: rectangular</h3><div class="eq">\[(a_1+jb_1)\pm(a_2+jb_2)=(a_1\pm a_2)+j(b_1\pm b_2)\]</div><p>Never add moduli or angles.</p></div>
+        <div class="formula"><h3>Multiply: polar</h3><div class="eq">\[r_1\angle\varphi_1\cdot r_2\angle\varphi_2=r_1r_2\angle(\varphi_1+\varphi_2)\]</div><p>In rectangular: \((a_1a_2-b_1b_2)+j(a_1b_2+a_2b_1)\).</p></div>
+        <div class="formula"><h3>Divide: polar</h3><div class="eq">\[\frac{r_1\angle\varphi_1}{r_2\angle\varphi_2}=\frac{r_1}{r_2}\angle(\varphi_1-\varphi_2)\]</div><p>In rectangular, multiply top and bottom by the conjugate of the denominator.</p></div>
+        <div class="formula"><h3>Conjugate</h3><div class="eq">\[\underline{Z}^*=a-jb=r\angle{-\varphi},\qquad \underline{Z}\,\underline{Z}^*=|\underline{Z}|^2\]</div><p>Mirror image in the real axis.</p></div>
+        <div class="formula"><h3>Reciprocal</h3><div class="eq">\[\frac1{a+jb}=\frac{a-jb}{a^2+b^2}=\frac1r\angle{-\varphi}\]</div><p>Turns an impedance into an admittance.</p></div>
+        <div class="formula"><h3>Powers and roots (de Moivre)</h3><div class="eq">\[\underline{Z}^n=r^n\angle n\varphi,\qquad \sqrt[n]{\underline{Z}}=\sqrt[n]{r}\,\angle\frac{\varphi+2k\pi}{n}\]</div><p>\(k=0,1,\dots,n-1\): there are \(n\) roots, spaced evenly round a circle.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Euler</h3><div class="eq">\[e^{j\varphi}=\cos\varphi+j\sin\varphi\]</div><p>A point on the unit circle at angle \(\varphi\).</p></div>
+        <div class="formula"><h3>Cosine and sine from exponentials</h3><div class="eq">\[\cos\varphi=\frac{e^{j\varphi}+e^{-j\varphi}}2,\qquad \sin\varphi=\frac{e^{j\varphi}-e^{-j\varphi}}{2j}\]</div><p>Used to derive the complex Fourier series and the Laplace table.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Time function ⇄ phasor</h3><div class="eq">\[u(t)=U_m\sin(\omega t+\psi)\ \longleftrightarrow\ \underline{U}=\frac{U_m}{\sqrt2}e^{j\psi}=U\angle\psi\]</div><p>Most textbooks use the rms phasor (\(U=U_m/\sqrt2\)). Some use the peak value: pick one and keep it. All signals in one problem must share the same \(\omega\) and the same reference (all \(\sin\) or all \(\cos\)).</p></div>
+        <div class="formula"><h3>Resistor, inductor, capacitor</h3><div class="eq">\[\underline{Z}_R=R,\quad \underline{Z}_L=j\omega L,\quad \underline{Z}_C=\frac1{j\omega C}=-\frac{j}{\omega C}\]</div><p>Reactances \(X_L=\omega L\), \(X_C=\tfrac1{\omega C}\). In \(L\) the current lags by \(90^\circ\); in \(C\) it leads.</p></div>
+        <div class="formula"><h3>Impedance and admittance</h3><div class="eq">\[\underline{Z}=R+jX=|Z|\angle\varphi,\qquad \underline{Y}=\frac1{\underline{Z}}=G+jB\]</div><p>Series: impedances add. Parallel: admittances add.</p></div>
+        <div class="formula"><h3>Ohm and Kirchhoff, complex</h3><div class="eq">\[\underline{U}=\underline{Z}\,\underline{I},\qquad \sum\underline{I}=0,\qquad \sum\underline{U}=0\]</div><p>Every DC method (nodal, mesh, Thévenin, superposition) works unchanged with complex values.</p></div>
+        <div class="formula"><h3>Complex power</h3><div class="eq">\[\underline{S}=\underline{U}\,\underline{I}^*=P+jQ,\qquad |\underline{S}|=UI\]</div><p>\(P=UI\cos\varphi\) [W], \(Q=UI\sin\varphi\) [var], power factor \(\cos\varphi\). \(\varphi\) is the angle of \(\underline{Z}\).</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="laplace.html">Laplace transform</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Laplace transform</h3><div class="eq">\[F(s)=\mathcal{L}\{f(t)\}=\int_{0^-}^{\infty}f(t)\,e^{-st}\,dt,\qquad s=\sigma+j\omega\]</div><p>\(f(t)\) is taken as zero for \(t&lt;0\). Small letters for time, capitals for transforms.</p></div>
+        <div class="formula"><h3>Inverse transform</h3><div class="eq">\[f(t)=\mathcal{L}^{-1}\{F(s)\}\]</div><p>In practice: break \(F(s)\) into partial fractions and read each term off the table below.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Linearity</h3><div class="eq">\[\mathcal{L}\{a f+b g\}=aF(s)+bG(s)\]</div><p>Lets you transform term by term.</p></div>
+        <div class="formula"><h3>Derivative</h3><div class="eq">\[\mathcal{L}\{f'\}=sF(s)-f(0^-)\]\[\mathcal{L}\{f''\}=s^2F(s)-sf(0^-)-f'(0^-)\]</div><p>This is where the initial conditions enter.</p></div>
+        <div class="formula"><h3>Integral</h3><div class="eq">\[\mathcal{L}\Big\{\int_0^t f(\tau)\,d\tau\Big\}=\frac{F(s)}{s}\]</div><p>Integrating in time = dividing by \(s\).</p></div>
+        <div class="formula"><h3>Time shift (delayed switch)</h3><div class="eq">\[\mathcal{L}\{f(t-t_0)\,\mathbb{1}(t-t_0)\}=e^{-st_0}F(s)\]</div><p>A rectangular pulse of width \(T\): \(\dfrac{1-e^{-sT}}{s}\).</p></div>
+        <div class="formula"><h3>Frequency shift (damping)</h3><div class="eq">\[\mathcal{L}\{e^{-at}f(t)\}=F(s+a)\]</div><p>Explains the damped sine and cosine pairs.</p></div>
+        <div class="formula"><h3>Scaling and multiplication by t</h3><div class="eq">\[\mathcal{L}\{f(at)\}=\tfrac1aF\!\big(\tfrac sa\big),\qquad \mathcal{L}\{t f(t)\}=-\frac{dF}{ds}\]</div><p></p></div>
+        <div class="formula wide"><h3>Convolution</h3><div class="eq">\[\mathcal{L}\{f*g\}=F(s)\,G(s),\quad (f*g)(t)=\int_0^t f(\tau)g(t-\tau)\,d\tau\]</div><p>Output = input convolved with the impulse response.</p></div>
+        <div class="formula"><h3>Initial and final value theorems</h3><div class="eq">\[f(0^+)=\lim_{s\to\infty}sF(s),\qquad f(\infty)=\lim_{s\to0}sF(s)\]</div><p>The final value holds only if all poles of \(sF(s)\) are in the left half-plane. Quick check of any answer.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Resistor</h3><div class="eq">\[U(s)=R\,I(s)\]</div><p>Unchanged.</p></div>
+        <div class="formula"><h3>Inductor with initial current \(i_L(0^-)\)</h3><div class="eq">\[U(s)=sL\,I(s)-L\,i_L(0^-)\]</div><p>Impedance \(sL\) in series with a voltage source \(L\,i_L(0^-)\) that keeps pushing the old current forward. Equivalent: \(sL\) in parallel with a current source \(i_L(0^-)/s\).</p></div>
+        <div class="formula"><h3>Capacitor with initial voltage \(u_C(0^-)\)</h3><div class="eq">\[U(s)=\frac{1}{sC}I(s)+\frac{u_C(0^-)}{s}\]</div><p>Impedance \(\tfrac1{sC}\) in series with a voltage source \(u_C(0^-)/s\), same polarity as the old voltage. Equivalent: \(\tfrac1{sC}\) in parallel with a current source \(C\,u_C(0^-)\).</p></div>
+        <div class="formula"><h3>Sources</h3><div class="eq">\[E\ (\text{DC})\to\frac Es,\qquad E_m\sin\omega t\to\frac{E_m\,\omega}{s^2+\omega^2}\]</div><p>Transform the source waveform with the table.</p></div>
+        <div class="formula wide"><h3>Operator impedance and transfer function</h3><div class="eq">\[Z(s)=\frac{U(s)}{I(s)}\Big|_{\text{zero initial conditions}},\qquad H(s)=\frac{Y(s)}{X(s)},\qquad h(t)=\mathcal{L}^{-1}\{H(s)\}\]</div><p>Put \(s=j\omega\) into \(Z(s)\) or \(H(s)\) and you get the ordinary AC impedance or frequency response. Step response \(=\mathcal{L}^{-1}\{H(s)/s\}\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Simple poles</h3><div class="eq">\[F(s)=\frac{N(s)}{M(s)}=\sum_k\frac{K_k}{s-s_k},\qquad K_k=(s-s_k)F(s)\big|_{s=s_k}=\frac{N(s_k)}{M'(s_k)}\]\[f(t)=\sum_k\frac{N(s_k)}{M'(s_k)}\,e^{s_kt}\]</div><p>Requires the degree of \(N\) to be below the degree of \(M\); otherwise divide first.</p></div>
+        <div class="formula wide"><h3>With a pole at zero (step input)</h3><div class="eq">\[F(s)=\frac{N(s)}{s\,M_1(s)}\ \Rightarrow\ f(t)=\frac{N(0)}{M_1(0)}+\sum_k\frac{N(s_k)}{s_kM_1'(s_k)}\,e^{s_kt}\]</div><p>The first term is the new steady state, the sum is the transient that dies out.</p></div>
+        <div class="formula"><h3>Double pole at \(s_1\)</h3><div class="eq">\[\frac{A}{(s-s_1)^2}+\frac{B}{s-s_1}\to (At+B)\,e^{s_1t}\]</div><p>\(A=(s-s_1)^2F\big|_{s_1}\), \(B=\dfrac{d}{ds}\big[(s-s_1)^2F\big]_{s_1}\).</p></div>
+        <div class="formula"><h3>Complex pair \(s=-\alpha\pm j\omega\)</h3><div class="eq">\[f(t)=2|K|\,e^{-\alpha t}\cos(\omega t+\arg K)\]</div><p>\(K\) is the residue at \(-\alpha+j\omega\). Compute one, not both.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>First order: any RC or RL</h3><div class="eq">\[x(t)=x(\infty)+\big[x(0^+)-x(\infty)\big]e^{-t/\tau}\]</div><p>\(\tau=R_{th}C\) or \(\tau=L/R_{th}\), with \(R_{th}\) seen by the \(C\) or \(L\). After \(5\tau\) the transient is under 1 %.</p></div>
+        <div class="formula"><h3>Series RLC: characteristic equation</h3><div class="eq">\[LCs^2+RCs+1=0\ \Rightarrow\ s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}\]</div><p>\(\alpha=\dfrac{R}{2L}\), \(\ \omega_0=\dfrac1{\sqrt{LC}}\), \(\ \zeta=\dfrac\alpha{\omega_0}=\dfrac R2\sqrt{\dfrac CL}\).</p></div>
+        <div class="formula wide"><h3>Three cases (step \(E\) into series RLC, \(u_C\))</h3><div class="eq">\[\begin{aligned}
+        R&gt;2\sqrt{L/C}&amp;:\ \ u_C=E\Big[1-\frac{s_2e^{s_1t}-s_1e^{s_2t}}{s_2-s_1}\Big] &amp;&amp;\text{over-damped, two real poles}\\
+        R=2\sqrt{L/C}&amp;:\ \ u_C=E\big[1-(1+\alpha t)e^{-\alpha t}\big] &amp;&amp;\text{critical, double pole}\\
+        R&lt;2\sqrt{L/C}&amp;:\ \ u_C=E\Big[1-e^{-\alpha t}\Big(\cos\omega_dt+\frac{\alpha}{\omega_d}\sin\omega_dt\Big)\Big] &amp;&amp;\omega_d=\sqrt{\omega_0^2-\alpha^2}
+        \end{aligned}\]</div><p>Critical damping reaches the final value fastest without overshoot.</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="fourier.html">Fourier series</a></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>The series</h3><div class="eq">\[f(t)=a_0+\sum_{n=1}^{\infty}\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big),\qquad \omega_0=\frac{2\pi}{T}=2\pi f_0\]</div><p>Here \(a_0\) is the mean value. Some books write \(\tfrac{a_0}{2}\) with \(a_0=\tfrac2T\int f\,dt\); it is the same number in the end. Check which convention your lecturer uses.</p></div>
+        <div class="formula"><h3>Mean (DC) value</h3><div class="eq">\[a_0=\frac1T\int_{0}^{T}f(t)\,dt\]</div><p>Any interval of length \(T\) works, e.g. \(-\tfrac T2\ldots\tfrac T2\).</p></div>
+        <div class="formula"><h3>Cosine and sine coefficients</h3><div class="eq">\[a_n=\frac2T\int_{0}^{T}f(t)\cos n\omega_0t\,dt\]\[b_n=\frac2T\int_{0}^{T}f(t)\sin n\omega_0t\,dt\]</div><p>Often easier with \(x=\omega_0t\): \(a_n=\tfrac1\pi\int_0^{2\pi}f\cos nx\,dx\).</p></div>
+        <div class="formula"><h3>Amplitude–phase form</h3><div class="eq">\[f(t)=A_0+\sum_{n=1}^\infty A_n\sin(n\omega_0t+\varphi_n)\]\[A_n=\sqrt{a_n^2+b_n^2},\quad \varphi_n=\operatorname{atan2}(a_n,\,b_n)\]</div><p>\(A_n\) is the amplitude spectrum. In cosine form: \(A_n\cos(n\omega_0t-\theta_n)\) with \(\theta_n=\operatorname{atan2}(b_n,a_n)\).</p></div>
+        <div class="formula"><h3>Complex (exponential) form</h3><div class="eq">\[f(t)=\sum_{n=-\infty}^{\infty}\underline{c}_n\,e^{jn\omega_0t},\qquad \underline{c}_n=\frac1T\int_0^Tf(t)\,e^{-jn\omega_0t}dt\]</div><p>\(\underline{c}_0=a_0\), \(\underline{c}_n=\tfrac{a_n-jb_n}2\), \(|\underline{c}_n|=\tfrac{A_n}2\), \(\underline{c}_{-n}=\underline{c}_n^*\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Even: \(f(-t)=f(t)\)</h3><div class="eq">\[b_n=0,\qquad a_n=\frac4T\int_0^{T/2}f(t)\cos n\omega_0t\,dt\]</div><p>Only cosines (plus DC). Example: triangle centred on a peak.</p></div>
+        <div class="formula"><h3>Odd: \(f(-t)=-f(t)\)</h3><div class="eq">\[a_0=a_n=0,\qquad b_n=\frac4T\int_0^{T/2}f(t)\sin n\omega_0t\,dt\]</div><p>Only sines. Example: square wave starting at \(t=0\), sawtooth.</p></div>
+        <div class="formula"><h3>Half-wave symmetry: \(f(t+\tfrac T2)=-f(t)\)</h3><div class="eq">\[a_0=0,\quad a_{2k}=b_{2k}=0\]</div><p>Only odd harmonics 1, 3, 5, … (square, triangle). Then integrate over half a period and double.</p></div>
+        <div class="formula"><h3>Shifting the waveform</h3><div class="eq">\[f(t-t_0):\quad A_n\ \text{unchanged},\quad \varphi_n\to\varphi_n-n\omega_0t_0\]</div><p>Moving the time origin changes phases only. Adding a constant changes \(a_0\) only.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Parseval’s theorem (rms from the spectrum)</h3><div class="eq">\[F_{\text{rms}}^2=\frac1T\int_0^Tf^2\,dt=A_0^2+\sum_{n=1}^\infty\frac{A_n^2}{2}\]</div><p>Each harmonic contributes its own rms squared, \((A_n/\sqrt2)^2\). Cross terms average to zero.</p></div>
+        <div class="formula wide"><h3>Dirichlet conditions</h3><div class="eq">\[\text{finite jumps, finite extrema per period, }\int_0^T|f|\,dt&lt;\infty\]</div><p>Every waveform met in circuits satisfies them. At a jump, the series gives the midpoint of the jump.</p></div>
+        <div class="formula"><h3>How fast the spectrum falls</h3><div class="eq">\[\text{jump}\Rightarrow A_n\sim\tfrac1n,\qquad \text{kink}\Rightarrow A_n\sim\tfrac1{n^2}\]</div><p>Smoother waveforms need fewer harmonics: a triangle converges much faster than a square.</p></div>
+        <div class="formula"><h3>Useful integrals</h3><div class="eq">\[\int_0^{2\pi}\!\cos nx\cos mx\,dx=\int_0^{2\pi}\!\sin nx\sin mx\,dx=\pi\,\delta_{nm}\]</div><p>Orthogonality: why each coefficient can be found on its own. \(\int x\sin nx\,dx=-\tfrac{x\cos nx}n+\tfrac{\sin nx}{n^2}\).</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="periodic-excitation.html">Periodic excitation</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Impedances at harmonic n</h3><div class="eq">\[\underline{Z}_R=R,\quad \underline{Z}_L(n)=jn\omega_0L,\quad \underline{Z}_C(n)=\frac{1}{jn\omega_0C}\]</div><p>\(X_L\) grows with \(n\), \(X_C\) falls with \(n\). That is why inductors smooth current and capacitors smooth voltage.</p></div>
+        <div class="formula"><h3>Transfer function at each harmonic</h3><div class="eq">\[\underline{U}_{2n}=\underline{H}(jn\omega_0)\,\underline{U}_{1n}\]</div><p>The circuit scales and shifts each harmonic differently, so the output waveform changes shape.</p></div>
+        <div class="formula"><h3>Resonance at a harmonic</h3><div class="eq">\[n\omega_0=\frac{1}{\sqrt{LC}}\]</div><p>A series LC picks out (passes) the harmonic at its resonance; a parallel LC blocks it. This is how harmonic filters are built.</p></div>
+        <div class="formula"><h3>Low-pass RC as a smoothing filter</h3><div class="eq">\[|\underline{H}(jn\omega_0)|=\frac{1}{\sqrt{1+(n\omega_0\tau)^2}},\quad \tau=RC\]</div><p>For \(\omega_0\tau\gg1\) the harmonics shrink roughly as \(1/(n\omega_0\tau)\): the square turns into a triangle-like wave.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rms value</h3><div class="eq">\[U=\sqrt{U_0^2+U_1^2+U_2^2+\dots}=\sqrt{U_0^2+\sum\frac{U_{mn}^2}{2}}\]</div><p>\(U_n\) are rms values of the harmonics, \(U_{mn}\) the peaks. A true-rms meter measures this.</p></div>
+        <div class="formula"><h3>Mean and rectified mean</h3><div class="eq">\[U_0=\frac1T\int_0^Tu\,dt,\qquad U_{\text{avg}}=\frac1T\int_0^T|u|\,dt\]</div><p>A moving-coil meter shows \(U_0\). Average-responding AC meters scale \(U_\text{avg}\) by 1.11 and are wrong for non-sine waves.</p></div>
+        <div class="formula"><h3>Active power</h3><div class="eq">\[P=U_0I_0+\sum_{n=1}^\infty U_nI_n\cos\varphi_n\]</div><p>Only voltage and current harmonics of the same order produce power. A voltage harmonic with no matching current harmonic gives no power.</p></div>
+        <div class="formula wide"><h3>Reactive, apparent and distortion power</h3><div class="eq">\[Q=\sum U_nI_n\sin\varphi_n,\quad S=UI,\quad D=\sqrt{S^2-P^2-Q^2}\]</div><p>Budeanu’s definitions. With distortion, \(S^2\ne P^2+Q^2\); the rest is \(D\).</p></div>
+        <div class="formula"><h3>Power factor</h3><div class="eq">\[\lambda=\frac PS\le1\]</div><p>For sinusoids \(\lambda=\cos\varphi\). With harmonics \(\lambda&lt;\cos\varphi_1\) even when the fundamental is in phase.</p></div>
+        <div class="formula"><h3>Total harmonic distortion</h3><div class="eq">\[\text{THD}=\frac{\sqrt{U_2^2+U_3^2+\dots}}{U_1}\cdot100\%\]</div><p>Square wave: 48.3 %. Triangle: 12.1 %. Pure sine: 0 %.</p></div>
+        <div class="formula"><h3>Form and crest factors</h3><div class="eq">\[k_f=\frac{U}{U_{\text{avg}}},\qquad k_a=\frac{U_{\max}}{U}\]</div><p>Sine: \(k_f=\tfrac{\pi}{2\sqrt2}\approx1.11\), \(k_a=\sqrt2\). Square: \(k_f=k_a=1\). Triangle: \(k_f=\tfrac2{\sqrt3}\approx1.155\), \(k_a=\sqrt3\).</p></div>
+        <div class="formula wide"><h3>Rms of common waveforms (peak A)</h3><div class="eq">\[\text{sine }\tfrac{A}{\sqrt2},\ \ \text{square }A,\ \ \text{triangle }\tfrac{A}{\sqrt3},\ \ \text{half-wave }\tfrac A2,\ \ \text{full-wave }\tfrac A{\sqrt2}\]</div><p>Pulse train 0/A with duty \(D\): rms \(A\sqrt D\), mean \(AD\).</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="two-ports.html">Two-ports</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Impedance (Z) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\U_2\end{bmatrix}=\begin{bmatrix}z_{11}&amp;z_{12}\\z_{21}&amp;z_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}\]</div><p>\(z_{11}=\tfrac{U_1}{I_1}\big|_{I_2=0}\), \(z_{21}=\tfrac{U_2}{I_1}\big|_{I_2=0}\): measured with the <b>other port open</b>.</p></div>
+        <div class="formula"><h3>Admittance (Y) parameters</h3><div class="eq">\[\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}y_{11}&amp;y_{12}\\y_{21}&amp;y_{22}\end{bmatrix}\begin{bmatrix}U_1\\U_2\end{bmatrix}\]</div><p>\(y_{11}=\tfrac{I_1}{U_1}\big|_{U_2=0}\): measured with the <b>other port shorted</b>. \(\mathbf Y=\mathbf Z^{-1}\).</p></div>
+        <div class="formula"><h3>Hybrid (H) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\I_2\end{bmatrix}=\begin{bmatrix}h_{11}&amp;h_{12}\\h_{21}&amp;h_{22}\end{bmatrix}\begin{bmatrix}I_1\\U_2\end{bmatrix}\]</div><p>Transistor models: \(h_{11}\) input impedance, \(h_{21}=\beta\) current gain, \(h_{12}\) reverse voltage ratio, \(h_{22}\) output admittance.</p></div>
+        <div class="formula"><h3>Chain / transmission (A, ABCD) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\I_1\end{bmatrix}=\begin{bmatrix}A&amp;B\\C&amp;D\end{bmatrix}\begin{bmatrix}U_2\\I_2'\end{bmatrix},\quad I_2'=-I_2\]</div><p>\(A=\tfrac{U_1}{U_2}\big|_{I_2'=0}\), \(B=\tfrac{U_1}{I_2'}\big|_{U_2=0}\), \(C=\tfrac{I_1}{U_2}\big|_{I_2'=0}\), \(D=\tfrac{I_1}{I_2'}\big|_{U_2=0}\).</p></div>
+        <div class="formula wide"><h3>Reciprocal and symmetric two-ports</h3><div class="eq">\[\text{reciprocal (passive R, L, C, M):}\quad z_{12}=z_{21},\ \ y_{12}=y_{21},\ \ h_{12}=-h_{21},\ \ AD-BC=1\]\[\text{symmetric (ports interchangeable):}\quad z_{11}=z_{22},\ \ y_{11}=y_{22},\ \ A=D\]</div><p>A passive, reciprocal two-port has only 3 independent parameters; if it is also symmetric, only 2.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Z from A, and A from Z</h3><div class="eq">\[\mathbf Z=\frac1C\begin{bmatrix}A&amp;\Delta_A\\1&amp;D\end{bmatrix},\qquad \mathbf A=\frac1{z_{21}}\begin{bmatrix}z_{11}&amp;\Delta_Z\\1&amp;z_{22}\end{bmatrix}\]</div><p>\(\Delta_A=AD-BC\), \(\Delta_Z=z_{11}z_{22}-z_{12}z_{21}\).</p></div>
+        <div class="formula"><h3>Y from Z (inverse matrix)</h3><div class="eq">\[\mathbf Y=\frac1{\Delta_Z}\begin{bmatrix}z_{22}&amp;-z_{12}\\-z_{21}&amp;z_{11}\end{bmatrix}\]</div><p>Same rule backwards: \(\mathbf Z=\mathbf Y^{-1}\).</p></div>
+        <div class="formula"><h3>A from Y</h3><div class="eq">\[\mathbf A=-\frac1{y_{21}}\begin{bmatrix}y_{22}&amp;1\\\Delta_Y&amp;y_{11}\end{bmatrix}\]</div><p></p></div>
+        <div class="formula"><h3>H from Z</h3><div class="eq">\[\mathbf H=\frac1{z_{22}}\begin{bmatrix}\Delta_Z&amp;z_{12}\\-z_{21}&amp;1\end{bmatrix}\]</div><p></p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Which matrices add, which multiply</h3><div class="eq">\[\text{series–series: }\mathbf Z=\mathbf Z'+\mathbf Z''\quad \text{parallel–parallel: }\mathbf Y=\mathbf Y'+\mathbf Y''\quad \text{cascade: }\mathbf A=\mathbf A'\mathbf A''\]\[\text{series–parallel: }\mathbf H=\mathbf H'+\mathbf H''\qquad \text{parallel–series: }\mathbf G=\mathbf G'+\mathbf G''\]</div><p>Adding Z, Y, H or G only holds if each sub-network still has equal and opposite currents at each of its ports (Brune’s condition). Cascading with A always works. The order of the product matters.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Input impedance (load \(Z_L\) on port 2)</h3><div class="eq">\[Z_{in}=\frac{U_1}{I_1}=\frac{A Z_L+B}{C Z_L+D}\]</div><p>Open output (\(Z_L\to\infty\)): \(Z_{1o}=\tfrac AC\). Shorted output: \(Z_{1s}=\tfrac BD\).</p></div>
+        <div class="formula"><h3>Output impedance (source \(Z_g\) on port 1)</h3><div class="eq">\[Z_{out}=\frac{D Z_g+B}{C Z_g+A}\]</div><p>Open input: \(Z_{2o}=\tfrac DC\). Shorted input: \(Z_{2s}=\tfrac BA\).</p></div>
+        <div class="formula"><h3>Voltage gain</h3><div class="eq">\[K_u=\frac{U_2}{U_1}=\frac{Z_L}{A Z_L+B}\]</div><p>Including the source: \(\dfrac{U_2}{E_g}=\dfrac{Z_L}{AZ_L+B+Z_g(CZ_L+D)}\).</p></div>
+        <div class="formula"><h3>Current gain</h3><div class="eq">\[K_i=\frac{I_2'}{I_1}=\frac{1}{C Z_L+D}\]</div><p>Power gain \(K_p=\dfrac{P_2}{P_1}=|K_u||K_i|\cos\varphi_2/\cos\varphi_1\) for complex loads; \(K_uK_i\) for resistive ones.</p></div>
+        <div class="formula wide"><h3>From Z parameters directly</h3><div class="eq">\[Z_{in}=z_{11}-\frac{z_{12}z_{21}}{z_{22}+Z_L},\qquad K_u=\frac{z_{21}Z_L}{z_{11}(z_{22}+Z_L)-z_{12}z_{21}}\]</div><p>Handy for amplifier models given in Z or H form.</p></div>
+        <div class="formula"><h3>Decibels and nepers</h3><div class="eq">\[k_{\text{dB}}=20\log_{10}|K_u|,\qquad 1\ \text{Np}=8.686\ \text{dB}\]</div><p>Power ratios use \(10\log_{10}\).</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Image impedances</h3><div class="eq">\[Z_{01}=\sqrt{\frac{AB}{CD}}=\sqrt{Z_{1o}Z_{1s}},\qquad Z_{02}=\sqrt{\frac{DB}{AC}}=\sqrt{Z_{2o}Z_{2s}}\]</div><p>Terminating port 2 with \(Z_{02}\) makes the input impedance \(Z_{01}\), and vice versa: the box is matched at both ends. Measure them with open and short tests.</p></div>
+        <div class="formula"><h3>Symmetric two-port: characteristic impedance</h3><div class="eq">\[Z_c=Z_{01}=Z_{02}=\sqrt{\frac BC}\]</div><p>For a symmetric T: \(Z_c=\sqrt{Z_1^2+2Z_1Z_3}\) with \(Z_1\) each series arm.</p></div>
+        <div class="formula wide"><h3>Image transfer constant \(g=a+jb\)</h3><div class="eq">\[e^{g}=\sqrt{AD}+\sqrt{BC},\qquad \cosh g=\sqrt{AD},\qquad \tanh g=\sqrt{\frac{BC}{AD}}=\sqrt{\frac{Z_{1s}}{Z_{1o}}}\]\[\text{symmetric: }\cosh g=A,\qquad \text{matched: }\frac{U_1}{U_2}\sqrt{\frac{Z_{02}}{Z_{01}}}=e^{g}\]</div><p>\(a\) is the image attenuation (in Np, or \(8.686a\) dB), \(b\) the phase shift (rad). For matched two-ports in cascade, the \(g\) values simply add.</p></div>
+        <div class="formula"><h3>Reactance filter: pass or stop band</h3><div class="eq">\[\text{pass band: }|A|\le1\ (a=0),\qquad \text{stop band: }|A|&gt;1\]</div><p>For a lossless symmetric section, \(A\) is real. In the pass band \(\cos b=A\); in the stop band \(\cosh a=|A|\).</p></div>
+      </div>
+
+      <h2 class="section-title"><a href="logic.html">Logic circuits</a></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Identity and null</h3><div class="eq">\[A+0=A,\quad A\cdot1=A,\quad A+1=1,\quad A\cdot0=0\]</div><p></p></div>
+        <div class="formula wide"><h3>Idempotence and complement</h3><div class="eq">\[A+A=A,\quad AA=A,\quad A+\overline A=1,\quad A\overline A=0,\quad \overline{\overline A}=A\]</div><p></p></div>
+        <div class="formula wide"><h3>Commutative, associative</h3><div class="eq">\[A+B=B+A,\quad AB=BA,\quad (A+B)+C=A+(B+C)\]</div><p></p></div>
+        <div class="formula wide"><h3>Distributive (both ways!)</h3><div class="eq">\[A(B+C)=AB+AC,\qquad A+BC=(A+B)(A+C)\]</div><p>The second one has no counterpart in ordinary algebra.</p></div>
+        <div class="formula"><h3>Absorption</h3><div class="eq">\[A+AB=A,\quad A(A+B)=A,\quad A+\overline AB=A+B\]</div><p>The workhorses of hand simplification.</p></div>
+        <div class="formula"><h3>De Morgan</h3><div class="eq">\[\overline{A+B}=\overline A\,\overline B,\qquad \overline{AB}=\overline A+\overline B\]</div><p>“Break the bar, change the sign.” This is why NAND alone (or NOR alone) can build everything.</p></div>
+        <div class="formula"><h3>Consensus</h3><div class="eq">\[AB+\overline AC+BC=AB+\overline AC\]</div><p>The term \(BC\) is redundant.</p></div>
+        <div class="formula"><h3>XOR</h3><div class="eq">\[A\oplus B=A\overline B+\overline AB,\qquad \overline{A\oplus B}=AB+\overline A\,\overline B\]</div><p>\(A\oplus0=A\), \(A\oplus1=\overline A\), \(A\oplus A=0\). XOR is 1 for an odd number of 1s.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Sum of products (SOP, disjunctive)</h3><div class="eq">\[f=\sum m(\ldots)\]</div><p>One minterm (AND of all variables) for each row where \(f=1\). A variable is complemented where it is 0 in that row. Row 5 of \(ABC\) = 101 → \(A\overline BC\).</p></div>
+        <div class="formula"><h3>Product of sums (POS, conjunctive)</h3><div class="eq">\[f=\prod M(\ldots)\]</div><p>One maxterm (OR of all variables) for each row where \(f=0\). A variable is complemented where it is 1 in that row. Row 5 → \((\overline A+B+\overline C)\).</p></div>
+        <div class="formula"><h3>Counting</h3><div class="eq">\[n\text{ variables}\Rightarrow 2^n\text{ rows},\quad 2^{2^n}\text{ functions}\]</div><p>Minterm number = the row read as a binary number, first variable most significant.</p></div>
+        <div class="formula"><h3>NAND-only and NOR-only</h3><div class="eq">\[f=\overline{\overline{P_1}\cdot\overline{P_2}\cdots}\ \ (\text{SOP}\to\text{NAND–NAND})\]</div><p>A minimal SOP maps directly onto two levels of NAND. A minimal POS maps onto two levels of NOR.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Layout</h3><div class="eq">\[\text{rows and columns in Gray code: }00,\ 01,\ 11,\ 10\]</div><p>Neighbouring cells differ in one variable, including across the edges (the map wraps round like a torus).</p></div>
+        <div class="formula"><h3>Grouping rules</h3><div class="eq">\[\text{group size}=1,2,4,8,\ldots\ (2^k)\]</div><p>Rectangles only; as large as possible; as few as possible; groups may overlap. Don’t-cares (X) may be included when they help, never required.</p></div>
+        <div class="formula"><h3>Reading a group</h3><div class="eq">\[2^k\text{ cells}\Rightarrow n-k\text{ literals}\]</div><p>Keep the variables that are constant over the group, drop those that change. For POS, group the 0s and write complemented sums.</p></div>
+        <div class="formula"><h3>Prime and essential implicants</h3><div class="eq">\[\text{essential}=\text{only group covering some }1\]</div><p>Take all essential primes first, then cover what is left with as few others as possible.</p></div>
+      </div>
+      <div class="formula-grid">
+        <div class="formula"><h3>Half adder</h3><div class="eq">\[S=A\oplus B,\qquad C=AB\]</div><p>One XOR and one AND.</p></div>
+        <div class="formula"><h3>Full adder</h3><div class="eq">\[S=A\oplus B\oplus C_{in},\qquad C_{out}=AB+C_{in}(A\oplus B)\]</div><p>Two half adders plus an OR. Chain \(n\) of them for an \(n\)-bit ripple-carry adder.</p></div>
+        <div class="formula"><h3>Multiplexer 2:1 and 4:1</h3><div class="eq">\[Y=\overline SI_0+SI_1,\qquad Y=\sum_{k=0}^{3}m_k(S_1S_0)\,I_k\]</div><p>A \(2^n{:}1\) multiplexer realises any function of \(n\) variables: tie the inputs to 0 or 1 from the truth table.</p></div>
+        <div class="formula"><h3>Decoder 2→4</h3><div class="eq">\[Y_k=m_k:\ Y_0=\overline A\,\overline B,\ Y_1=\overline AB,\ Y_2=A\overline B,\ Y_3=AB\]</div><p>A decoder plus an OR of the right outputs realises any SOP.</p></div>
+        <div class="formula wide"><h3>Comparator (1-bit)</h3><div class="eq">\[(A&gt;B)=A\overline B,\quad (A&lt;B)=\overline AB,\quad (A=B)=\overline{A\oplus B}\]</div><p></p></div>
+        <div class="formula"><h3>Parity generator</h3><div class="eq">\[P=A\oplus B\oplus C\oplus\ldots\]</div><p>1 when the number of 1s is odd.</p></div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

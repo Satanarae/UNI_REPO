@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Two-ports · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="two-ports">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>05</span><span>Syllabus 4</span><span>Czwórniki: parametry własne i robocze</span></div>
+        <h1>Two-port <em>networks</em></h1>
+        <p class="lede">A filter, amplifier, transformer or transmission line seen as a box with an input pair and an output pair. Four numbers in a 2×2 matrix describe it completely. The working parameters say how it behaves between a given source and load; the image (own) parameters describe the box itself.</p>
+      </header>
+
+      <figure class="diagram">
+        <svg viewBox="0 0 560 190" xmlns="http://www.w3.org/2000/svg" font-size="13">
+          <rect x="200" y="35" width="160" height="120" rx="10" fill="#0c0c0e" stroke="#ededee" stroke-width="1.6"/>
+          <text x="280" y="100" fill="#ededee" text-anchor="middle" font-size="16">two-port</text>
+          <line x1="60" y1="60" x2="200" y2="60" stroke="#ededee" stroke-width="1.6"/><line x1="60" y1="130" x2="200" y2="130" stroke="#ededee" stroke-width="1.6"/>
+          <line x1="360" y1="60" x2="500" y2="60" stroke="#ededee" stroke-width="1.6"/><line x1="360" y1="130" x2="500" y2="130" stroke="#ededee" stroke-width="1.6"/>
+          <circle cx="60" cy="60" r="4" fill="#ededee"/><circle cx="60" cy="130" r="4" fill="#ededee"/><circle cx="500" cy="60" r="4" fill="#ededee"/><circle cx="500" cy="130" r="4" fill="#ededee"/>
+          <path d="M120,52 l18,8 -18,8z" fill="#e8875b"/><text x="110" y="45" fill="#e8875b">I₁</text>
+          <path d="M440,52 l-18,8 18,8z" fill="#e8875b"/><text x="432" y="45" fill="#e8875b">I₂</text>
+          <line x1="80" y1="70" x2="80" y2="120" stroke="#6fa8ff" stroke-width="1.4"/><path d="M74,74 l6,-10 6,10z" fill="#6fa8ff"/><text x="90" y="100" fill="#6fa8ff">U₁</text>
+          <line x1="480" y1="70" x2="480" y2="120" stroke="#6fa8ff" stroke-width="1.4"/><path d="M474,74 l6,-10 6,10z" fill="#6fa8ff"/><text x="452" y="100" fill="#6fa8ff">U₂</text>
+          <text x="60" y="178" fill="#8d8d95">port 1 (input)</text><text x="500" y="178" fill="#8d8d95" text-anchor="end">port 2 (output)</text>
+        </svg>
+        <figcaption>Convention used for Z, Y, H: both currents flow <em>into</em> the box. The chain (A) matrix uses the output current flowing <em>out</em>, \(I_2'=-I_2\), so that boxes can be cascaded.</figcaption>
+      </figure>
+
+      <h2 class="section-title">The four parameter sets</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Impedance (Z) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\U_2\end{bmatrix}=\begin{bmatrix}z_{11}&amp;z_{12}\\z_{21}&amp;z_{22}\end{bmatrix}\begin{bmatrix}I_1\\I_2\end{bmatrix}\]</div><p>\(z_{11}=\tfrac{U_1}{I_1}\big|_{I_2=0}\), \(z_{21}=\tfrac{U_2}{I_1}\big|_{I_2=0}\): measured with the <b>other port open</b>.</p></div>
+        <div class="formula"><h3>Admittance (Y) parameters</h3><div class="eq">\[\begin{bmatrix}I_1\\I_2\end{bmatrix}=\begin{bmatrix}y_{11}&amp;y_{12}\\y_{21}&amp;y_{22}\end{bmatrix}\begin{bmatrix}U_1\\U_2\end{bmatrix}\]</div><p>\(y_{11}=\tfrac{I_1}{U_1}\big|_{U_2=0}\): measured with the <b>other port shorted</b>. \(\mathbf Y=\mathbf Z^{-1}\).</p></div>
+        <div class="formula"><h3>Hybrid (H) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\I_2\end{bmatrix}=\begin{bmatrix}h_{11}&amp;h_{12}\\h_{21}&amp;h_{22}\end{bmatrix}\begin{bmatrix}I_1\\U_2\end{bmatrix}\]</div><p>Transistor models: \(h_{11}\) input impedance, \(h_{21}=\beta\) current gain, \(h_{12}\) reverse voltage ratio, \(h_{22}\) output admittance.</p></div>
+        <div class="formula"><h3>Chain / transmission (A, ABCD) parameters</h3><div class="eq">\[\begin{bmatrix}U_1\\I_1\end{bmatrix}=\begin{bmatrix}A&amp;B\\C&amp;D\end{bmatrix}\begin{bmatrix}U_2\\I_2'\end{bmatrix},\quad I_2'=-I_2\]</div><p>\(A=\tfrac{U_1}{U_2}\big|_{I_2'=0}\), \(B=\tfrac{U_1}{I_2'}\big|_{U_2=0}\), \(C=\tfrac{I_1}{U_2}\big|_{I_2'=0}\), \(D=\tfrac{I_1}{I_2'}\big|_{U_2=0}\).</p></div>
+        <div class="formula wide"><h3>Reciprocal and symmetric two-ports</h3><div class="eq">\[\text{reciprocal (passive R, L, C, M):}\quad z_{12}=z_{21},\ \ y_{12}=y_{21},\ \ h_{12}=-h_{21},\ \ AD-BC=1\]\[\text{symmetric (ports interchangeable):}\quad z_{11}=z_{22},\ \ y_{11}=y_{22},\ \ A=D\]</div><p>A passive, reciprocal two-port has only 3 independent parameters; if it is also symmetric, only 2.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Converting between sets <span class="count">Δ = determinant</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Z from A, and A from Z</h3><div class="eq">\[\mathbf Z=\frac1C\begin{bmatrix}A&amp;\Delta_A\\1&amp;D\end{bmatrix},\qquad \mathbf A=\frac1{z_{21}}\begin{bmatrix}z_{11}&amp;\Delta_Z\\1&amp;z_{22}\end{bmatrix}\]</div><p>\(\Delta_A=AD-BC\), \(\Delta_Z=z_{11}z_{22}-z_{12}z_{21}\).</p></div>
+        <div class="formula"><h3>Y from Z (inverse matrix)</h3><div class="eq">\[\mathbf Y=\frac1{\Delta_Z}\begin{bmatrix}z_{22}&amp;-z_{12}\\-z_{21}&amp;z_{11}\end{bmatrix}\]</div><p>Same rule backwards: \(\mathbf Z=\mathbf Y^{-1}\).</p></div>
+        <div class="formula"><h3>A from Y</h3><div class="eq">\[\mathbf A=-\frac1{y_{21}}\begin{bmatrix}y_{22}&amp;1\\\Delta_Y&amp;y_{11}\end{bmatrix}\]</div><p></p></div>
+        <div class="formula"><h3>H from Z</h3><div class="eq">\[\mathbf H=\frac1{z_{22}}\begin{bmatrix}\Delta_Z&amp;z_{12}\\-z_{21}&amp;1\end{bmatrix}\]</div><p></p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Building blocks and connections</h2>
+      <div class="diagram-grid">
+        <figure class="diagram">
+          <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" font-size="12">
+            <path d="M20,30 H60 M110,30 H150 M200,30 H240 M20,110 H240 M130,30 V55 M130,95 V110" stroke="#ededee" stroke-width="1.5" fill="none"/>
+            <rect x="60" y="20" width="50" height="20" fill="#0c0c0e" stroke="#ededee"/><rect x="150" y="20" width="50" height="20" fill="#0c0c0e" stroke="#ededee"/><rect x="120" y="55" width="20" height="40" fill="#0c0c0e" stroke="#e8875b"/>
+            <text x="85" y="14" fill="#ededee" text-anchor="middle">Z₁</text><text x="175" y="14" fill="#ededee" text-anchor="middle">Z₂</text><text x="148" y="80" fill="#e8875b">Z₃</text>
+          </svg>
+          <figcaption>T network: \(z_{11}=Z_1+Z_3\), \(z_{22}=Z_2+Z_3\), \(z_{12}=z_{21}=Z_3\). \(A=1+\tfrac{Z_1}{Z_3}\), \(B=Z_1+Z_2+\tfrac{Z_1Z_2}{Z_3}\), \(C=\tfrac1{Z_3}\), \(D=1+\tfrac{Z_2}{Z_3}\).</figcaption>
+        </figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" font-size="12">
+            <path d="M20,30 H105 M155,30 H240 M20,110 H240 M70,30 V55 M70,95 V110 M190,30 V55 M190,95 V110" stroke="#ededee" stroke-width="1.5" fill="none"/>
+            <rect x="105" y="20" width="50" height="20" fill="#0c0c0e" stroke="#e8875b"/><rect x="60" y="55" width="20" height="40" fill="#0c0c0e" stroke="#ededee"/><rect x="180" y="55" width="20" height="40" fill="#0c0c0e" stroke="#ededee"/>
+            <text x="130" y="14" fill="#e8875b" text-anchor="middle">Y₃</text><text x="88" y="80" fill="#ededee">Y₁</text><text x="208" y="80" fill="#ededee">Y₂</text>
+          </svg>
+          <figcaption>Π network: \(y_{11}=Y_1+Y_3\), \(y_{22}=Y_2+Y_3\), \(y_{12}=y_{21}=-Y_3\).</figcaption>
+        </figure>
+        <figure class="diagram">
+          <svg viewBox="0 0 260 130" xmlns="http://www.w3.org/2000/svg" font-size="12">
+            <rect x="40" y="40" width="70" height="50" rx="6" fill="#0c0c0e" stroke="#ededee"/><rect x="150" y="40" width="70" height="50" rx="6" fill="#0c0c0e" stroke="#ededee"/>
+            <path d="M10,55 H40 M10,75 H40 M110,55 H150 M110,75 H150 M220,55 H250 M220,75 H250" stroke="#ededee" stroke-width="1.5"/>
+            <text x="75" y="70" fill="#ededee" text-anchor="middle">A₁</text><text x="185" y="70" fill="#ededee" text-anchor="middle">A₂</text>
+            <text x="130" y="118" fill="#e8875b" text-anchor="middle">A = A₁ · A₂</text>
+          </svg>
+          <figcaption>Elementary chain matrices: series impedance \(\begin{bmatrix}1&amp;Z\\0&amp;1\end{bmatrix}\), shunt admittance \(\begin{bmatrix}1&amp;0\\Y&amp;1\end{bmatrix}\), ideal transformer \(n{:}1\): \(\begin{bmatrix}n&amp;0\\0&amp;1/n\end{bmatrix}\).</figcaption>
+        </figure>
+      </div>
+      <div class="formula-grid" style="margin-top:12px">
+        <div class="formula wide"><h3>Which matrices add, which multiply</h3><div class="eq">\[\text{series–series: }\mathbf Z=\mathbf Z'+\mathbf Z''\quad \text{parallel–parallel: }\mathbf Y=\mathbf Y'+\mathbf Y''\quad \text{cascade: }\mathbf A=\mathbf A'\mathbf A''\]\[\text{series–parallel: }\mathbf H=\mathbf H'+\mathbf H''\qquad \text{parallel–series: }\mathbf G=\mathbf G'+\mathbf G''\]</div><p>Adding Z, Y, H or G only holds if each sub-network still has equal and opposite currents at each of its ports (Brune’s condition). Cascading with A always works. The order of the product matters.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Working parameters <span class="count">parametry robocze: with source Z<sub>g</sub> and load Z<sub>L</sub></span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Input impedance (load \(Z_L\) on port 2)</h3><div class="eq">\[Z_{in}=\frac{U_1}{I_1}=\frac{A Z_L+B}{C Z_L+D}\]</div><p>Open output (\(Z_L\to\infty\)): \(Z_{1o}=\tfrac AC\). Shorted output: \(Z_{1s}=\tfrac BD\).</p></div>
+        <div class="formula"><h3>Output impedance (source \(Z_g\) on port 1)</h3><div class="eq">\[Z_{out}=\frac{D Z_g+B}{C Z_g+A}\]</div><p>Open input: \(Z_{2o}=\tfrac DC\). Shorted input: \(Z_{2s}=\tfrac BA\).</p></div>
+        <div class="formula"><h3>Voltage gain</h3><div class="eq">\[K_u=\frac{U_2}{U_1}=\frac{Z_L}{A Z_L+B}\]</div><p>Including the source: \(\dfrac{U_2}{E_g}=\dfrac{Z_L}{AZ_L+B+Z_g(CZ_L+D)}\).</p></div>
+        <div class="formula"><h3>Current gain</h3><div class="eq">\[K_i=\frac{I_2'}{I_1}=\frac{1}{C Z_L+D}\]</div><p>Power gain \(K_p=\dfrac{P_2}{P_1}=|K_u||K_i|\cos\varphi_2/\cos\varphi_1\) for complex loads; \(K_uK_i\) for resistive ones.</p></div>
+        <div class="formula wide"><h3>From Z parameters directly</h3><div class="eq">\[Z_{in}=z_{11}-\frac{z_{12}z_{21}}{z_{22}+Z_L},\qquad K_u=\frac{z_{21}Z_L}{z_{11}(z_{22}+Z_L)-z_{12}z_{21}}\]</div><p>Handy for amplifier models given in Z or H form.</p></div>
+        <div class="formula"><h3>Decibels and nepers</h3><div class="eq">\[k_{\text{dB}}=20\log_{10}|K_u|,\qquad 1\ \text{Np}=8.686\ \text{dB}\]</div><p>Power ratios use \(10\log_{10}\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Image (own) parameters <span class="count">parametry własne (falowe)</span></h2>
+      <div class="formula-grid">
+        <div class="formula wide"><h3>Image impedances</h3><div class="eq">\[Z_{01}=\sqrt{\frac{AB}{CD}}=\sqrt{Z_{1o}Z_{1s}},\qquad Z_{02}=\sqrt{\frac{DB}{AC}}=\sqrt{Z_{2o}Z_{2s}}\]</div><p>Terminating port 2 with \(Z_{02}\) makes the input impedance \(Z_{01}\), and vice versa: the box is matched at both ends. Measure them with open and short tests.</p></div>
+        <div class="formula"><h3>Symmetric two-port: characteristic impedance</h3><div class="eq">\[Z_c=Z_{01}=Z_{02}=\sqrt{\frac BC}\]</div><p>For a symmetric T: \(Z_c=\sqrt{Z_1^2+2Z_1Z_3}\) with \(Z_1\) each series arm.</p></div>
+        <div class="formula wide"><h3>Image transfer constant \(g=a+jb\)</h3><div class="eq">\[e^{g}=\sqrt{AD}+\sqrt{BC},\qquad \cosh g=\sqrt{AD},\qquad \tanh g=\sqrt{\frac{BC}{AD}}=\sqrt{\frac{Z_{1s}}{Z_{1o}}}\]\[\text{symmetric: }\cosh g=A,\qquad \text{matched: }\frac{U_1}{U_2}\sqrt{\frac{Z_{02}}{Z_{01}}}=e^{g}\]</div><p>\(a\) is the image attenuation (in Np, or \(8.686a\) dB), \(b\) the phase shift (rad). For matched two-ports in cascade, the \(g\) values simply add.</p></div>
+        <div class="formula"><h3>Reactance filter: pass or stop band</h3><div class="eq">\[\text{pass band: }|A|\le1\ (a=0),\qquad \text{stop band: }|A|&gt;1\]</div><p>For a lossless symmetric section, \(A\) is real. In the pass band \(\cos b=A\); in the stop band \(\cosh a=|A|\).</p></div>
+      </div>
+      <!-- /formulas -->
+      <figure class="graph-card">
+        <h3>Image attenuation of an LC low-pass T section (L/2 · C · L/2)</h3>
+        <div class="graph" data-graph="image-atten"></div>
+        <figcaption>\(A=1-\tfrac{\omega^2LC}{2}\), so \(|A|\le1\) up to \(\omega_c=\tfrac2{\sqrt{LC}}\). Above it, \(a=\operatorname{arcosh}|A|\) rises steeply. Here \(\omega_0=1/\sqrt{LC}\).</figcaption>
+      </figure>
+
+      <div class="note"><b>Order of work</b>1) Choose the set that suits the structure (T → Z, Π → Y, chain of sections → A). 2) Compute each parameter by its definition, with the right port open or shorted. 3) Convert if the question asks for another set. 4) For behaviour with a real source and load, use the working-parameter formulas. 5) For the box alone, use the image parameters.</div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+</body>
+</html>

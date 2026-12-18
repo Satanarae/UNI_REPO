@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Logic circuits · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="logic">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>06</span><span>Syllabus 5</span><span>Analiza i synteza układów logicznych</span></div>
+        <h1>Elementary <em>logic circuits</em></h1>
+        <p class="lede">Analysis means reading a gate diagram into a Boolean expression and a truth table. Synthesis goes the other way: from a specification to a truth table, a minimal expression (Karnaugh map), and gates.</p>
+      </header>
+
+      <h2 class="section-title">Gates <span class="count">IEC (used in Poland) and ANSI symbols</span></h2>
+      <div class="table-wrap">
+      <table class="data text full gate-table">
+        <tr><th>Gate</th><th>IEC symbol</th><th>ANSI symbol</th><th>Function</th><th>Y for AB = 00, 01, 10, 11</th></tr>
+        <tr><td><b>NOT</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,22 H26"/><circle cx="66" cy="22" r="4"/><path d="M70,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">1</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,22 H28 M28,8 L60,22 L28,36 Z"/><circle cx="64" cy="22" r="4"/><path d="M68,22 H92"/></g></svg></td><td class="expr">\(Y=\overline A\)</td><td class="mono">1 1 0 0</td></tr>
+        <tr><td><b>AND</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><path d="M62,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">&amp;</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H28 M4,30 H28 M28,6 H46 A16,16 0 0 1 46,38 H28 Z"/><path d="M62,22 H92"/></g></svg></td><td class="expr">\(Y=AB\)</td><td class="mono">0 0 0 1</td></tr>
+        <tr><td><b>OR</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><path d="M62,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">≥1</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H32 M4,30 H32 M26,6 Q40,6 64,22 Q40,38 26,38 Q36,22 26,6 Z"/><path d="M64,22 H92"/></g></svg></td><td class="expr">\(Y=A+B\)</td><td class="mono">0 1 1 1</td></tr>
+        <tr><td><b>NAND</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><circle cx="66" cy="22" r="4"/><path d="M70,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">&amp;</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H28 M4,30 H28 M28,6 H46 A16,16 0 0 1 46,38 H28 Z"/><circle cx="66" cy="22" r="4"/><path d="M70,22 H92"/></g></svg></td><td class="expr">\(Y=\overline{AB}\)</td><td class="mono">1 1 1 0</td></tr>
+        <tr><td><b>NOR</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><circle cx="66" cy="22" r="4"/><path d="M70,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">≥1</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H32 M4,30 H32 M26,6 Q40,6 64,22 Q40,38 26,38 Q36,22 26,6 Z"/><circle cx="68" cy="22" r="4"/><path d="M72,22 H92"/></g></svg></td><td class="expr">\(Y=\overline{A+B}\)</td><td class="mono">1 0 0 0</td></tr>
+        <tr><td><b>XOR</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><path d="M62,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">=1</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H32 M4,30 H32 M26,6 Q40,6 64,22 Q40,38 26,38 Q36,22 26,6 Z"/><path d="M20,6 Q30,22 20,38"/><path d="M64,22 H92"/></g></svg></td><td class="expr">\(Y=A\oplus B\)</td><td class="mono">0 1 1 0</td></tr>
+        <tr><td><b>XNOR</b></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><rect x="26" y="4" width="36" height="36"/><path d="M4,14 H26 M4,30 H26"/><circle cx="66" cy="22" r="4"/><path d="M70,22 H92"/></g><text x="44" y="27" fill="#e8875b" font-size="13" text-anchor="middle" font-family="JetBrains Mono, monospace">=1</text></svg></td><td><svg viewBox="0 0 96 44" aria-hidden="true"><g fill="none" stroke="#ededee" stroke-width="1.6"><path d="M4,14 H32 M4,30 H32 M26,6 Q40,6 64,22 Q40,38 26,38 Q36,22 26,6 Z"/><path d="M20,6 Q30,22 20,38"/><circle cx="68" cy="22" r="4"/><path d="M72,22 H92"/></g></svg></td><td class="expr">\(Y=\overline{A\oplus B}\)</td><td class="mono">1 0 0 1</td></tr>
+      </table>
+      </div>
+
+      <section class="tool">
+        <div class="tool-label">Gate tester</div>
+        <h3>Toggle the inputs</h3>
+        <div class="row" style="display:flex;gap:8px;margin:10px 0 0"><button type="button" class="toggle switch" id="g-A">A = 0</button><button type="button" class="toggle switch" id="g-B">B = 0</button></div>
+        <div class="readout" id="g-out"></div>
+      </section>
+
+      <h2 class="section-title">Boolean algebra <span class="count">+ is OR, · is AND, A′ = NOT A</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Identity and null</h3><div class="eq">\[A+0=A,\quad A\cdot1=A,\quad A+1=1,\quad A\cdot0=0\]</div><p></p></div>
+        <div class="formula wide"><h3>Idempotence and complement</h3><div class="eq">\[A+A=A,\quad AA=A,\quad A+\overline A=1,\quad A\overline A=0,\quad \overline{\overline A}=A\]</div><p></p></div>
+        <div class="formula wide"><h3>Commutative, associative</h3><div class="eq">\[A+B=B+A,\quad AB=BA,\quad (A+B)+C=A+(B+C)\]</div><p></p></div>
+        <div class="formula wide"><h3>Distributive (both ways!)</h3><div class="eq">\[A(B+C)=AB+AC,\qquad A+BC=(A+B)(A+C)\]</div><p>The second one has no counterpart in ordinary algebra.</p></div>
+        <div class="formula"><h3>Absorption</h3><div class="eq">\[A+AB=A,\quad A(A+B)=A,\quad A+\overline AB=A+B\]</div><p>The workhorses of hand simplification.</p></div>
+        <div class="formula"><h3>De Morgan</h3><div class="eq">\[\overline{A+B}=\overline A\,\overline B,\qquad \overline{AB}=\overline A+\overline B\]</div><p>“Break the bar, change the sign.” This is why NAND alone (or NOR alone) can build everything.</p></div>
+        <div class="formula"><h3>Consensus</h3><div class="eq">\[AB+\overline AC+BC=AB+\overline AC\]</div><p>The term \(BC\) is redundant.</p></div>
+        <div class="formula"><h3>XOR</h3><div class="eq">\[A\oplus B=A\overline B+\overline AB,\qquad \overline{A\oplus B}=AB+\overline A\,\overline B\]</div><p>\(A\oplus0=A\), \(A\oplus1=\overline A\), \(A\oplus A=0\). XOR is 1 for an odd number of 1s.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Canonical forms <span class="count">from a truth table</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Sum of products (SOP, disjunctive)</h3><div class="eq">\[f=\sum m(\ldots)\]</div><p>One minterm (AND of all variables) for each row where \(f=1\). A variable is complemented where it is 0 in that row. Row 5 of \(ABC\) = 101 → \(A\overline BC\).</p></div>
+        <div class="formula"><h3>Product of sums (POS, conjunctive)</h3><div class="eq">\[f=\prod M(\ldots)\]</div><p>One maxterm (OR of all variables) for each row where \(f=0\). A variable is complemented where it is 1 in that row. Row 5 → \((\overline A+B+\overline C)\).</p></div>
+        <div class="formula"><h3>Counting</h3><div class="eq">\[n\text{ variables}\Rightarrow 2^n\text{ rows},\quad 2^{2^n}\text{ functions}\]</div><p>Minterm number = the row read as a binary number, first variable most significant.</p></div>
+        <div class="formula"><h3>NAND-only and NOR-only</h3><div class="eq">\[f=\overline{\overline{P_1}\cdot\overline{P_2}\cdots}\ \ (\text{SOP}\to\text{NAND–NAND})\]</div><p>A minimal SOP maps directly onto two levels of NAND. A minimal POS maps onto two levels of NOR.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Karnaugh maps <span class="count">minimisation</span></h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Layout</h3><div class="eq">\[\text{rows and columns in Gray code: }00,\ 01,\ 11,\ 10\]</div><p>Neighbouring cells differ in one variable, including across the edges (the map wraps round like a torus).</p></div>
+        <div class="formula"><h3>Grouping rules</h3><div class="eq">\[\text{group size}=1,2,4,8,\ldots\ (2^k)\]</div><p>Rectangles only; as large as possible; as few as possible; groups may overlap. Don’t-cares (X) may be included when they help, never required.</p></div>
+        <div class="formula"><h3>Reading a group</h3><div class="eq">\[2^k\text{ cells}\Rightarrow n-k\text{ literals}\]</div><p>Keep the variables that are constant over the group, drop those that change. For POS, group the 0s and write complemented sums.</p></div>
+        <div class="formula"><h3>Prime and essential implicants</h3><div class="eq">\[\text{essential}=\text{only group covering some }1\]</div><p>Take all essential primes first, then cover what is left with as few others as possible.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <section class="tool">
+        <div class="tool-label">Minimiser</div>
+        <h3>Karnaugh map solver</h3>
+        <p>Click a cell to cycle 0 → 1 → X (don’t care), or type the minterms. You get the minimal SOP, POS and NAND–NAND forms. The small number in each cell is its minterm index.</p>
+        <div class="tool-grid">
+          <div>
+            <div class="chips" id="km-vars"><button type="button" class="chip" data-n="2" aria-pressed="false">2 variables</button><button type="button" class="chip" data-n="3" aria-pressed="false">3 variables</button><button type="button" class="chip" data-n="4" aria-pressed="true">4 variables</button></div>
+            <div class="inputs" style="margin-top:10px"><label>Minterms (1s)<input id="km-list" type="text" inputmode="numeric" autocomplete="off"></label></div>
+            <button type="button" class="btn" id="km-clear" style="margin-top:10px">Clear map</button>
+            <div class="table-wrap" id="km-map" style="margin-top:12px"></div>
+          </div>
+          <div class="readout wide" id="km-out"></div>
+        </div>
+      </section>
+
+      <h2 class="section-title">Standard combinational blocks</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Half adder</h3><div class="eq">\[S=A\oplus B,\qquad C=AB\]</div><p>One XOR and one AND.</p></div>
+        <div class="formula"><h3>Full adder</h3><div class="eq">\[S=A\oplus B\oplus C_{in},\qquad C_{out}=AB+C_{in}(A\oplus B)\]</div><p>Two half adders plus an OR. Chain \(n\) of them for an \(n\)-bit ripple-carry adder.</p></div>
+        <div class="formula"><h3>Multiplexer 2:1 and 4:1</h3><div class="eq">\[Y=\overline SI_0+SI_1,\qquad Y=\sum_{k=0}^{3}m_k(S_1S_0)\,I_k\]</div><p>A \(2^n{:}1\) multiplexer realises any function of \(n\) variables: tie the inputs to 0 or 1 from the truth table.</p></div>
+        <div class="formula"><h3>Decoder 2→4</h3><div class="eq">\[Y_k=m_k:\ Y_0=\overline A\,\overline B,\ Y_1=\overline AB,\ Y_2=A\overline B,\ Y_3=AB\]</div><p>A decoder plus an OR of the right outputs realises any SOP.</p></div>
+        <div class="formula wide"><h3>Comparator (1-bit)</h3><div class="eq">\[(A&gt;B)=A\overline B,\quad (A&lt;B)=\overline AB,\quad (A=B)=\overline{A\oplus B}\]</div><p></p></div>
+        <div class="formula"><h3>Parity generator</h3><div class="eq">\[P=A\oplus B\oplus C\oplus\ldots\]</div><p>1 when the number of 1s is odd.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <h2 class="section-title">Analysis and synthesis, step by step</h2>
+      <div class="graph-pair">
+        <div class="formula"><h3>Analysis (circuit → function)</h3><ol class="steps-list" style="grid-template-columns:1fr">
+          <li>Label every gate output with an intermediate name.</li>
+          <li>Write each intermediate as a Boolean expression of the gate inputs, from inputs to output.</li>
+          <li>Substitute to get \(f\) of the inputs only; simplify with the laws.</li>
+          <li>Fill the truth table and describe in words what the circuit does.</li>
+        </ol></div>
+        <div class="formula"><h3>Synthesis (specification → circuit)</h3><ol class="steps-list" style="grid-template-columns:1fr">
+          <li>Name the inputs and outputs; write the truth table from the description (mark impossible combinations as X).</li>
+          <li>Fill a Karnaugh map for each output.</li>
+          <li>Group to get the minimal SOP (or POS).</li>
+          <li>Draw the gates; convert to NAND-only or NOR-only if the task asks.</li>
+        </ol></div>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="js/logic-tool.js"></script>
+</body>
+</html>

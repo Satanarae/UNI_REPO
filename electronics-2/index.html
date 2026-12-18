@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="index">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page">
+<header class="hero single">
+        <div>
+          <div class="eyebrow"><span>Electronics 2</span><span>Formula pages</span><span>Syllabus 1–5</span></div>
+          <h1>Electronics 2, <em>every formula you need</em></h1>
+          <p class="lede">Built from the course syllabus: Laplace (operator) analysis, Fourier series, circuits with periodic excitation, two-ports and logic circuits, plus the complex-number toolbox they all rely on. Each page has formulas, graphs and an interactive tool.</p>
+          <div class="stats"><div><b>6</b><span>topic pages</span></div><div><b>5</b><span>interactive tools</span></div><div><b>1</b><span>formula sheet</span></div></div>
+        </div>
+      </header>
+
+      <h2 class="section-title">Syllabus <span class="count">how it maps to the pages</span></h2>
+      <ol class="syllabus">
+        <li><span>1</span><div><a href="laplace.html">Analysis of electric circuits by the operator method (Laplace transform)</a><i>Analiza obwodów elektrycznych metodą operatorową</i></div></li>
+        <li><span>2</span><div><a href="fourier.html">Expanding periodic functions into a Fourier series</a><i>Rozwijanie funkcji okresowych w szereg Fouriera</i></div></li>
+        <li><span>3</span><div><a href="periodic-excitation.html">Circuit analysis with periodic excitation</a><i>Analiza obwodów przy pobudzeniach okresowych</i></div></li>
+        <li><span>4</span><div><a href="two-ports.html">Image (own) and working parameters of two-ports</a><i>Wyznaczanie parametrów własnych i roboczych czwórników</i></div></li>
+        <li><span>5</span><div><a href="logic.html">Analysis and synthesis of elementary logic circuits</a><i>Analiza i synteza elementarnych obwodów logicznych</i></div></li>
+      </ol>
+
+      <h2 class="section-title">Pages <span class="count">07</span></h2>
+      <div class="card-grid">
+      <a class="card" href="complex-numbers.html">
+        <span class="card-num"><span>01 · Toolbox</span><span class="arr">→</span></span>
+        <span class="card-title">Complex numbers &amp; phasors</span>
+        <span class="card-math">\(a+jb=r\angle\varphi=re^{j\varphi}\)</span>
+        <span class="card-desc">Polar ⇄ rectangular with the quadrant rule, arithmetic, Euler, impedance, complex power. Live converter.</span>
+      </a>
+      <a class="card" href="laplace.html">
+        <span class="card-num"><span>02 · Syllabus 1</span><span class="arr">→</span></span>
+        <span class="card-title">Laplace transform</span>
+        <span class="card-math">\(F(s)=\int_0^\infty f(t)e^{-st}dt\)</span>
+        <span class="card-desc">Transform table, properties, operator models of L and C, Heaviside expansion, RC and RLC responses, poles.</span>
+      </a>
+      <a class="card" href="fourier.html">
+        <span class="card-num"><span>03 · Syllabus 2</span><span class="arr">→</span></span>
+        <span class="card-title">Fourier series</span>
+        <span class="card-math">\(f=a_0+\sum a_n\cos n\omega_0t+b_n\sin n\omega_0t\)</span>
+        <span class="card-desc">Coefficients, symmetry shortcuts, standard series, Parseval. Harmonic synthesiser with spectrum.</span>
+      </a>
+      <a class="card" href="periodic-excitation.html">
+        <span class="card-num"><span>04 · Syllabus 3</span><span class="arr">→</span></span>
+        <span class="card-title">Periodic excitation</span>
+        <span class="card-math">\(U=\sqrt{U_0^2+\textstyle\sum U_n^2}\)</span>
+        <span class="card-desc">Harmonic-by-harmonic analysis, rms, power, THD, form and crest factors. Square wave through an RC filter.</span>
+      </a>
+      <a class="card" href="two-ports.html">
+        <span class="card-num"><span>05 · Syllabus 4</span><span class="arr">→</span></span>
+        <span class="card-title">Two-ports</span>
+        <span class="card-math">\(Z_{in}=\frac{AZ_L+B}{CZ_L+D}\)</span>
+        <span class="card-desc">Z, Y, H, A parameters, conversions, connections, working parameters and image parameters.</span>
+      </a>
+      <a class="card" href="logic.html">
+        <span class="card-num"><span>06 · Syllabus 5</span><span class="arr">→</span></span>
+        <span class="card-title">Logic circuits</span>
+        <span class="card-math">\(\overline{AB}=\overline A+\overline B\)</span>
+        <span class="card-desc">Gates, Boolean laws, canonical forms, Karnaugh maps, adders and multiplexers. Gate tester and K-map solver.</span>
+      </a>
+      <a class="card" href="formula-sheet.html">
+        <span class="card-num"><span>∑ · Reference</span><span class="arr">→</span></span>
+        <span class="card-title">Formula sheet</span>
+        <span class="card-desc">Every formula card from every page, on one page, for the last read before the exam.</span>
+      </a>
+      </div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+</body>
+</html>

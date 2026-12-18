@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Periodic excitation · Electronics 2 · Uni Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+  <link rel="stylesheet" href="../../assets/css/base.css">
+  <link rel="stylesheet" href="../../assets/css/layout.css">
+  <link rel="stylesheet" href="../../assets/css/components.css">
+  <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="css/electronics-2.css">
+</head>
+<body data-root="../../" data-course="electronics-2" data-page="periodic-excitation">
+<div class="app">
+  <aside class="sidebar" id="sidebar"></aside>
+  <main class="content">
+    <article class="page wide">
+<header class="page-head">
+        <div class="eyebrow"><span>04</span><span>Syllabus 3</span><span>Pobudzenia okresowe</span></div>
+        <h1>Circuits with <em>periodic excitation</em></h1>
+        <p class="lede">When a source is periodic but not sinusoidal (square, rectified, sawtooth), expand it in a Fourier series, solve the circuit once per harmonic with phasors, and add the results back in the time domain.</p>
+      </header>
+
+      <h2 class="section-title">The method <span class="count">superposition of harmonics</span></h2>
+      <ol class="steps-list">
+        <li>Expand the source into a Fourier series: \(e(t)=E_0+\sum E_{mn}\sin(n\omega_0t+\psi_n)\).</li>
+        <li>DC term (\(n=0\)): \(L\) is a short, \(C\) is an open circuit. Solve the resistive circuit.</li>
+        <li>Each harmonic \(n\): use \(Z_L=jn\omega_0L\) and \(Z_C=\tfrac1{jn\omega_0C}\), then solve with phasors exactly as in AC analysis.</li>
+        <li>Turn every phasor back into a time function at its own frequency, then add: \(i(t)=I_0+\sum I_{mn}\sin(n\omega_0t+\psi_n+\varphi_n)\).</li>
+        <li>Never add phasors of different frequencies. Rms values combine as a root sum of squares (below).</li>
+      </ol>
+
+      <div class="formula-grid" style="margin-top:22px">
+        <div class="formula"><h3>Impedances at harmonic n</h3><div class="eq">\[\underline{Z}_R=R,\quad \underline{Z}_L(n)=jn\omega_0L,\quad \underline{Z}_C(n)=\frac{1}{jn\omega_0C}\]</div><p>\(X_L\) grows with \(n\), \(X_C\) falls with \(n\). That is why inductors smooth current and capacitors smooth voltage.</p></div>
+        <div class="formula"><h3>Transfer function at each harmonic</h3><div class="eq">\[\underline{U}_{2n}=\underline{H}(jn\omega_0)\,\underline{U}_{1n}\]</div><p>The circuit scales and shifts each harmonic differently, so the output waveform changes shape.</p></div>
+        <div class="formula"><h3>Resonance at a harmonic</h3><div class="eq">\[n\omega_0=\frac{1}{\sqrt{LC}}\]</div><p>A series LC picks out (passes) the harmonic at its resonance; a parallel LC blocks it. This is how harmonic filters are built.</p></div>
+        <div class="formula"><h3>Low-pass RC as a smoothing filter</h3><div class="eq">\[|\underline{H}(jn\omega_0)|=\frac{1}{\sqrt{1+(n\omega_0\tau)^2}},\quad \tau=RC\]</div><p>For \(\omega_0\tau\gg1\) the harmonics shrink roughly as \(1/(n\omega_0\tau)\): the square turns into a triangle-like wave.</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <section class="tool">
+        <div class="tool-label">Harmonic solver</div>
+        <h3>Square wave through an RC filter</h3>
+        <p>The output is computed exactly as the method says: 76 odd harmonics, each multiplied by \(H(jn\omega_0)\), then added back. Move \(\omega_0\tau\) to see the filter smooth (low-pass) or differentiate (high-pass) the square.</p>
+        <div class="inputs">
+          <label>Filter<select id="pe-type"><option value="lp">RC low-pass (output across C)</option><option value="hp">RC high-pass (output across R)</option></select></label>
+          <label><span class="row">ω₀τ <b id="pe-k-v"></b></span><input id="pe-k" type="range" min="-1.3" max="1.3" step="0.01" value="0.2"></label>
+        </div>
+        <div class="tool-plot" id="pe-plot"></div>
+        <div class="table-wrap"><table class="data" id="pe-table"></table></div>
+        <div class="readout" id="pe-out"></div>
+      </section>
+
+      <h2 class="section-title">Rms, mean and power of non-sinusoidal waveforms</h2>
+      <div class="formula-grid">
+        <div class="formula"><h3>Rms value</h3><div class="eq">\[U=\sqrt{U_0^2+U_1^2+U_2^2+\dots}=\sqrt{U_0^2+\sum\frac{U_{mn}^2}{2}}\]</div><p>\(U_n\) are rms values of the harmonics, \(U_{mn}\) the peaks. A true-rms meter measures this.</p></div>
+        <div class="formula"><h3>Mean and rectified mean</h3><div class="eq">\[U_0=\frac1T\int_0^Tu\,dt,\qquad U_{\text{avg}}=\frac1T\int_0^T|u|\,dt\]</div><p>A moving-coil meter shows \(U_0\). Average-responding AC meters scale \(U_\text{avg}\) by 1.11 and are wrong for non-sine waves.</p></div>
+        <div class="formula"><h3>Active power</h3><div class="eq">\[P=U_0I_0+\sum_{n=1}^\infty U_nI_n\cos\varphi_n\]</div><p>Only voltage and current harmonics of the same order produce power. A voltage harmonic with no matching current harmonic gives no power.</p></div>
+        <div class="formula wide"><h3>Reactive, apparent and distortion power</h3><div class="eq">\[Q=\sum U_nI_n\sin\varphi_n,\quad S=UI,\quad D=\sqrt{S^2-P^2-Q^2}\]</div><p>Budeanu’s definitions. With distortion, \(S^2\ne P^2+Q^2\); the rest is \(D\).</p></div>
+        <div class="formula"><h3>Power factor</h3><div class="eq">\[\lambda=\frac PS\le1\]</div><p>For sinusoids \(\lambda=\cos\varphi\). With harmonics \(\lambda&lt;\cos\varphi_1\) even when the fundamental is in phase.</p></div>
+        <div class="formula"><h3>Total harmonic distortion</h3><div class="eq">\[\text{THD}=\frac{\sqrt{U_2^2+U_3^2+\dots}}{U_1}\cdot100\%\]</div><p>Square wave: 48.3 %. Triangle: 12.1 %. Pure sine: 0 %.</p></div>
+        <div class="formula"><h3>Form and crest factors</h3><div class="eq">\[k_f=\frac{U}{U_{\text{avg}}},\qquad k_a=\frac{U_{\max}}{U}\]</div><p>Sine: \(k_f=\tfrac{\pi}{2\sqrt2}\approx1.11\), \(k_a=\sqrt2\). Square: \(k_f=k_a=1\). Triangle: \(k_f=\tfrac2{\sqrt3}\approx1.155\), \(k_a=\sqrt3\).</p></div>
+        <div class="formula wide"><h3>Rms of common waveforms (peak A)</h3><div class="eq">\[\text{sine }\tfrac{A}{\sqrt2},\ \ \text{square }A,\ \ \text{triangle }\tfrac{A}{\sqrt3},\ \ \text{half-wave }\tfrac A2,\ \ \text{full-wave }\tfrac A{\sqrt2}\]</div><p>Pulse train 0/A with duty \(D\): rms \(A\sqrt D\), mean \(AD\).</p></div>
+      </div>
+      <!-- /formulas -->
+
+      <div class="note"><b>Typical trap</b>Adding harmonic currents as phasors, or adding their rms values directly. Add the time functions, or add the squared rms values.</div>
+    </article>
+  </main>
+</div>
+
+<script src="../../assets/js/courses.js"></script>
+<script src="../../assets/js/shell.js"></script>
+<script src="../../assets/vendor/katex/katex.min.js"></script>
+<script src="../../assets/vendor/katex/auto-render.min.js"></script>
+<script src="../../assets/js/math.js"></script>
+<script src="js/graphs.js"></script>
+<script src="js/periodic-tool.js"></script>
+</body>
+</html>
