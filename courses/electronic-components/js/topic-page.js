@@ -1,6 +1,6 @@
 /* =========================================================
    Electronic Components · topic-page.js
-   Builds the exercise cards for the topic named on the page:
+   Builds the topic method and the exercise cards for the topic named on the page:
      <div id="exercises" data-topic="div"></div>
    then keeps graphs and readouts in step with the sliders.
    ========================================================= */
@@ -8,6 +8,30 @@
   const box = document.getElementById('exercises');
   const topic = box.dataset.topic;
   const list = EXERCISES.filter(e => e.cat === topic);
+
+  /* ---------- general method for the topic ---------- */
+  const tm = METHODS.topics[topic];
+  if (tm) {
+    document.getElementById('topic-method').innerHTML = `<section class="method-card">
+      <div class="method-label">Method</div>
+      <h2>${tm.title}</h2>
+      <ol>${tm.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    </section>`;
+  }
+
+  /* "How to solve it" for one exercise: the approach, without the numbers */
+  const howTo = m =>
+    !m
+      ? ''
+      : `<details class="how-to">
+      <summary><span>How to solve it</span><small>method only, no answers</small></summary>
+      <div class="how-to-body">
+        <p class="idea">${m.idea}</p>
+        <h5>Steps</h5><ol>${m.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+        ${m.check ? `<h5>Check your answer</h5><ul>${m.check.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
+        ${m.traps ? `<h5>Common mistakes</h5><ul class="traps-list">${m.traps.map(s => `<li>${s}</li>`).join('')}</ul>` : ''}
+      </div>
+    </details>`;
 
   /* ---------- cards ---------- */
   box.innerHTML = list
@@ -30,6 +54,7 @@
           <div class="ro"></div>
         </div>
       </div>
+      ${howTo(METHODS.exercises[e.id])}
       <div class="ex-solutions"><h4>Solutions</h4>${e.s
         .map(
           ([q, a], i) =>

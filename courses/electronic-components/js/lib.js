@@ -220,3 +220,12 @@ function readCtl(card, c) {
 
 /* every topic file adds its exercises to this list */
 const EXERCISES = [];
+
+/* every methods/<topic>.js file adds its "how to solve it" guides here:
+   METHODS.topics[cat] = general approach, METHODS.exercises[id] = one exercise */
+const METHODS = { topics: {}, exercises: {} };
+function addMethods(cat, data) {
+  const { topic, ...exercises } = data;
+  if (topic) METHODS.topics[cat] = topic;
+  Object.assign(METHODS.exercises, exercises);
+}
